@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter Deep Study Guide — Weeks 7–12</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:13.5px;color:#1a1a2e;background:#fff;line-height:1.7;}
+.cover{background:#0f172a;color:#fff;padding:70px 60px;text-align:center;}
+.cover .tag{background:#a78bfa;color:#0f172a;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 20px;border-radius:20px;display:inline-block;margin-bottom:20px;}
+.cover h1{font-size:40px;font-weight:900;line-height:1.1;margin-bottom:10px;}
+.cover h1 span{color:#a78bfa;}
+.cover p{font-size:15px;color:#94a3b8;margin-top:8px;}
+.week-cover{padding:50px 60px 30px;border-bottom:3px solid #e2e8f0;page-break-before:always;}
+.week-cover .wnum{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#a78bfa;margin-bottom:8px;}
+.week-cover h2{font-size:30px;font-weight:900;color:#0f172a;}
+.week-cover .subtitle{font-size:14px;color:#64748b;margin-top:6px;}
+.week-cover .goals{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.week-cover .goal-badge{background:#ede9fe;border:1px solid #c4b5fd;color:#5b21b6;font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;}
+.content{padding:36px 60px;}
+.topic{margin-bottom:40px;}
+.topic-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.topic-num{background:#0f172a;color:#a78bfa;font-size:12px;font-weight:700;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.topic-header h3{font-size:18px;font-weight:800;color:#0f172a;}
+.topic-header .difficulty{font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;}
+.d-basic{background:#dcfce7;color:#14532d;}.d-inter{background:#fef9c3;color:#713f12;}.d-adv{background:#fee2e2;color:#7f1d1d;}
+.theory{background:#f8fafc;border-left:4px solid #a78bfa;border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:14px;font-size:13px;color:#334155;}
+.theory strong{color:#0f172a;display:block;margin-bottom:6px;font-size:14px;}
+.code-wrap{margin-bottom:16px;}
+.code-label{background:#1e293b;color:#a78bfa;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:8px 8px 0 0;display:inline-block;}
+pre{background:#0f172a;color:#e2e8f0;padding:18px 20px;border-radius:0 8px 8px 8px;font-family:'Courier New',monospace;font-size:12px;line-height:1.8;overflow-x:auto;white-space:pre-wrap;margin-bottom:0;}
+.kw{color:#c792ea;}.fn{color:#82aaff;}.str{color:#c3e88d;}.cm{color:#546e7a;font-style:italic;}.nm{color:#f78c6c;}.tp{color:#ffcb6b;}.op{color:#89ddff;}
+.callout{border-radius:10px;padding:14px 18px;margin-bottom:16px;display:flex;gap:12px;}
+.callout.tip{background:#eff6ff;border-left:4px solid #3b82f6;}
+.callout.warn{background:#fffbeb;border-left:4px solid #f59e0b;}
+.callout.danger{background:#fef2f2;border-left:4px solid #ef4444;}
+.callout.pro{background:#f0fdf4;border-left:4px solid #22c55e;}
+.callout-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.callout-body strong{font-size:13px;display:block;margin-bottom:3px;}
+.callout-body p,.callout-body li{font-size:12px;color:#475569;}
+.callout-body ul{padding-left:16px;}
+.qa-section{background:#0f172a;border-radius:12px;padding:24px;margin:24px 0;}
+.qa-section h3{color:#a78bfa;font-size:16px;font-weight:700;margin-bottom:16px;border-bottom:1px solid #1e293b;padding-bottom:10px;}
+.qa-item{margin-bottom:14px;border-bottom:1px solid #1e293b;padding-bottom:14px;}
+.qa-item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0;}
+.qa-q{color:#c084fc;font-size:13px;font-weight:600;margin-bottom:6px;}
+.qa-a{color:#cbd5e1;font-size:12px;line-height:1.7;}
+.qa-a code{background:#1e293b;color:#a78bfa;padding:1px 6px;border-radius:4px;font-family:'Courier New',monospace;}
+.ref-table{width:100%;border-collapse:collapse;margin-bottom:16px;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);}
+.ref-table th{background:#1e293b;color:#a78bfa;padding:10px 14px;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+.ref-table td{padding:10px 14px;border-bottom:1px solid #f1f5f9;font-size:12px;vertical-align:top;}
+.ref-table tr:last-child td{border-bottom:none;}
+.summary{background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:12px;padding:22px 26px;margin:24px 0;color:#fff;}
+.summary h4{color:#a78bfa;font-size:15px;font-weight:700;margin-bottom:12px;}
+.summary ul{padding-left:18px;}
+.summary li{color:#cbd5e1;font-size:12px;padding:4px 0;}
+/* Interview Top 30 */
+.iq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:24px;}
+.iq-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;}
+.iq-card .qnum{color:#a78bfa;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:6px;}
+.iq-card .qtext{font-size:13px;font-weight:600;color:#0f172a;margin-bottom:8px;}
+.iq-card .atext{font-size:12px;color:#475569;line-height:1.6;}
+.iq-card code{background:#e2e8f0;padding:1px 5px;border-radius:3px;font-family:'Courier New',monospace;font-size:11px;}
+/* Sprint plan */
+.sprint-table{width:100%;border-collapse:collapse;margin-bottom:20px;}
+.sprint-table th{background:#1e293b;color:#a78bfa;padding:10px 14px;font-size:11px;letter-spacing:1px;text-transform:uppercase;text-align:left;}
+.sprint-table td{padding:11px 14px;border-bottom:1px solid #f1f5f9;font-size:12px;vertical-align:top;}
+.sprint-table tr:hover td{background:#f8fafc;}
+.badge-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;display:inline-block;}
+.bg-blue{background:#dbeafe;color:#1e40af;}
+.bg-green{background:#dcfce7;color:#14532d;}
+.bg-orange{background:#fed7aa;color:#9a3412;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="tag">Deep Study Guide · Part 3 of 3</div>
+  <h1>Advanced UI · Testing<br><span>Final Project · Career</span></h1>
+  <p>Weeks 7–12 · Animations · Maps · Testing · ShopEase · Interview Q&A</p>
+</div>
+
+<!-- ═══════════════════════════ WEEK 7 ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Week 7</div>
+  <h2>Advanced UI — Animations & Custom Widgets</h2>
+  <div class="subtitle">Implicit Animations · Explicit Animations · Hero · Responsive Design</div>
+  <div class="goals">
+    <span class="goal-badge">Add polished animations</span>
+    <span class="goal-badge">Build Hero transitions</span>
+    <span class="goal-badge">Draw custom widgets</span>
+    <span class="goal-badge">Responsive layouts</span>
+  </div>
+</div>
+<div class="content">
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h3>Implicit Animations — Easiest Animations</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="theory">
+    <strong>Implicit animations automatically animate between old and new values</strong>
+    You just change a value and Flutter smoothly animates from old to new. No AnimationController needed. Use these for 90% of animation needs.
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — All Implicit Animation Widgets</div>
+    <pre><span class="cm">// ── AnimatedContainer (most used) ────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">AnimatedBoxDemo</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> { ... }
+<span class="kw">class</span> <span class="tp">_AnimatedBoxDemoState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">AnimatedBoxDemo</span>&gt; {
+  <span class="tp">bool</span> _expanded = <span class="kw">false</span>;
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">GestureDetector</span>(
+      onTap: () => <span class="fn">setState</span>(() => _expanded = !_expanded),
+      child: <span class="tp">AnimatedContainer</span>(
+        duration: <span class="kw">const</span> <span class="tp">Duration</span>(milliseconds: <span class="nm">400</span>),
+        curve: <span class="tp">Curves</span>.easeInOut,
+        width: _expanded ? <span class="nm">300</span> : <span class="nm">100</span>,
+        height: _expanded ? <span class="nm">300</span> : <span class="nm">100</span>,
+        decoration: <span class="tp">BoxDecoration</span>(
+          color: _expanded ? <span class="tp">Colors</span>.blue : <span class="tp">Colors</span>.red,
+          borderRadius: <span class="tp">BorderRadius</span>.circular(_expanded ? <span class="nm">50</span> : <span class="nm">8</span>),
+        ),
+      ),
+    );
+  }
+}
+
+<span class="cm">// ── AnimatedOpacity ───────────────────────────────────────────</span>
+<span class="tp">AnimatedOpacity</span>(
+  opacity: _isVisible ? <span class="nm">1.0</span> : <span class="nm">0.0</span>,
+  duration: <span class="kw">const</span> <span class="tp">Duration</span>(milliseconds: <span class="nm">300</span>),
+  child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Fade me!'</span>),
+)
+
+<span class="cm">// ── AnimatedSwitcher (swap between widgets with animation) ────</span>
+<span class="tp">AnimatedSwitcher</span>(
+  duration: <span class="kw">const</span> <span class="tp">Duration</span>(milliseconds: <span class="nm">300</span>),
+  transitionBuilder: (<span class="tp">Widget</span> child, <span class="tp">Animation</span>&lt;<span class="tp">double</span>&gt; animation) {
+    <span class="kw">return</span> <span class="tp">FadeTransition</span>(opacity: animation, child: child);
+  },
+  child: _isLoading
+    ? <span class="kw">const</span> <span class="tp">CircularProgressIndicator</span>(key: <span class="tp">ValueKey</span>(<span class="str">'loader'</span>))
+    : <span class="tp">Text</span>(_data, key: <span class="tp">ValueKey</span>(<span class="str">'data'</span>)),  <span class="cm">// key required!</span>
+)
+
+<span class="cm">// ── TweenAnimationBuilder (custom value ranges) ───────────────</span>
+<span class="tp">TweenAnimationBuilder</span>&lt;<span class="tp">double</span>&gt;(
+  tween: <span class="tp">Tween</span>(begin: <span class="nm">0.0</span>, end: _progress),
+  duration: <span class="kw">const</span> <span class="tp">Duration</span>(milliseconds: <span class="nm">600</span>),
+  builder: (_, value, __) => <span class="tp">LinearProgressIndicator</span>(value: value),
+)</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h3>Explicit Animations — Full Control</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — AnimationController (Rotating Logo)</div>
+    <pre><span class="kw">class</span> <span class="tp">RotatingLogo</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> { <span class="kw">const</span> <span class="tp">RotatingLogo</span>({<span class="kw">super</span>.key}); <span class="op">@override</span> <span class="tp">State</span>&lt;<span class="tp">RotatingLogo</span>&gt; <span class="fn">createState</span>() => <span class="tp">_RotatingLogoState</span>(); }
+
+<span class="kw">class</span> <span class="tp">_RotatingLogoState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">RotatingLogo</span>&gt;
+    <span class="kw">with</span> <span class="tp">SingleTickerProviderStateMixin</span> {  <span class="cm">// required for vsync</span>
+
+  <span class="kw">late</span> <span class="tp">AnimationController</span> _controller;
+  <span class="kw">late</span> <span class="tp">Animation</span>&lt;<span class="tp">double</span>&gt;  _rotation;
+  <span class="kw">late</span> <span class="tp">Animation</span>&lt;<span class="tp">double</span>&gt;  _scale;
+
+  <span class="op">@override</span>
+  <span class="tp">void</span> <span class="fn">initState</span>() {
+    <span class="kw">super</span>.<span class="fn">initState</span>();
+    <span class="cm">// Controller: the "clock" that drives all animations</span>
+    _controller = <span class="tp">AnimationController</span>(
+      vsync: <span class="kw">this</span>,                              <span class="cm">// sync to screen refresh</span>
+      duration: <span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">2</span>),
+    ).<span class="fn">repeat</span>(reverse: <span class="kw">true</span>);                   <span class="cm">// loop back and forth</span>
+
+    <span class="cm">// Tween: defines the value range</span>
+    _rotation = <span class="tp">Tween</span>&lt;<span class="tp">double</span>&gt;(begin: <span class="nm">0</span>, end: <span class="nm">2</span> * <span class="nm">3.14159</span>)
+      .<span class="fn">animate</span>(<span class="tp">CurvedAnimation</span>(parent: _controller, curve: <span class="tp">Curves</span>.easeInOut));
+
+    _scale = <span class="tp">Tween</span>&lt;<span class="tp">double</span>&gt;(begin: <span class="nm">0.5</span>, end: <span class="nm">1.5</span>)
+      .<span class="fn">animate</span>(<span class="tp">CurvedAnimation</span>(parent: _controller, curve: <span class="tp">Curves</span>.bounceOut));
+  }
+
+  <span class="op">@override</span>
+  <span class="tp">void</span> <span class="fn">dispose</span>() {
+    _controller.<span class="fn">dispose</span>();  <span class="cm">// MUST dispose to stop the ticker</span>
+    <span class="kw">super</span>.<span class="fn">dispose</span>();
+  }
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="cm">// AnimatedBuilder rebuilds only when animation value changes</span>
+    <span class="kw">return</span> <span class="tp">AnimatedBuilder</span>(
+      animation: _controller,
+      builder: (_, child) {
+        <span class="kw">return</span> <span class="tp">Transform</span>.rotate(
+          angle: _rotation.value,
+          child: <span class="tp">Transform</span>.scale(
+            scale: _scale.value,
+            child: child,
+          ),
+        );
+      },
+      child: <span class="kw">const</span> <span class="tp">FlutterLogo</span>(size: <span class="nm">80</span>),  <span class="cm">// child doesn't rebuild</span>
+    );
+  }
+}</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <h3>Hero Animations — Shared Element Transitions</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Hero Animation (Image flies to detail screen)</div>
+    <pre><span class="cm">// ── Screen A: List screen ─────────────────────────────────────</span>
+<span class="tp">GestureDetector</span>(
+  onTap: () => <span class="tp">Navigator</span>.<span class="fn">push</span>(context,
+    <span class="tp">MaterialPageRoute</span>(builder: (_) => <span class="tp">ProductDetail</span>(product: product)),
+  ),
+  child: <span class="tp">Hero</span>(
+    tag: <span class="str">'product-image-</span><span class="op">${product.id}</span><span class="str">'</span>,  <span class="cm">// tag MUST be unique</span>
+    child: <span class="tp">ClipRRect</span>(
+      borderRadius: <span class="tp">BorderRadius</span>.circular(<span class="nm">8</span>),
+      child: <span class="tp">Image</span>.network(product.imageUrl, width: <span class="nm">80</span>, height: <span class="nm">80</span>, fit: <span class="tp">BoxFit</span>.cover),
+    ),
+  ),
+)
+
+<span class="cm">// ── Screen B: Detail screen ───────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">ProductDetail</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">final</span> <span class="tp">Product</span> product;
+  <span class="kw">const</span> <span class="tp">ProductDetail</span>({<span class="kw">super</span>.key, <span class="kw">required</span> <span class="kw">this</span>.product});
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      body: <span class="tp">CustomScrollView</span>(
+        slivers: [
+          <span class="tp">SliverAppBar</span>(
+            expandedHeight: <span class="nm">300</span>,
+            flexibleSpace: <span class="tp">FlexibleSpaceBar</span>(
+              background: <span class="tp">Hero</span>(
+                tag: <span class="str">'product-image-</span><span class="op">${product.id}</span><span class="str">'</span>,  <span class="cm">// same tag!</span>
+                child: <span class="tp">Image</span>.network(product.imageUrl, fit: <span class="tp">BoxFit</span>.cover),
+              ),
+            ),
+          ),
+          <span class="tp">SliverToBoxAdapter</span>(
+            child: <span class="tp">Padding</span>(
+              padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">16</span>),
+              child: <span class="tp">Text</span>(product.name, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">24</span>, fontWeight: <span class="tp">FontWeight</span>.bold)),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">4</div>
+    <h3>Responsive Design</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Responsive Layout Patterns</div>
+    <pre><span class="cm">// ── MediaQuery — screen dimensions ───────────────────────────</span>
+<span class="kw">final</span> size   = <span class="tp">MediaQuery</span>.of(context).size;
+<span class="kw">final</span> width  = size.width;
+<span class="kw">final</span> height = size.height;
+<span class="kw">final</span> isPhone  = width < <span class="nm">600</span>;
+<span class="kw">final</span> isTablet = width >= <span class="nm">600</span> &amp;&amp; width < <span class="nm">1200</span>;
+
+<span class="cm">// ── LayoutBuilder — parent constraints ───────────────────────</span>
+<span class="tp">LayoutBuilder</span>(
+  builder: (context, constraints) {
+    <span class="kw">if</span> (constraints.maxWidth < <span class="nm">600</span>) {
+      <span class="kw">return</span> <span class="tp">ListView</span>( ... );           <span class="cm">// phone layout</span>
+    }
+    <span class="kw">return</span> <span class="tp">GridView</span>.count(crossAxisCount: <span class="nm">3</span>, ... );  <span class="cm">// tablet layout</span>
+  },
+)
+
+<span class="cm">// ── ThemeData — dark/light mode ───────────────────────────────</span>
+<span class="tp">MaterialApp</span>(
+  themeMode: themeProvider.themeMode,
+  theme: <span class="tp">ThemeData</span>(
+    colorScheme: <span class="tp">ColorScheme</span>.fromSeed(
+      seedColor: <span class="tp">Colors</span>.blue,
+      brightness: <span class="tp">Brightness</span>.light,
+    ),
+    useMaterial3: <span class="kw">true</span>,
+    <span class="cm">// Custom text styles</span>
+    textTheme: <span class="kw">const</span> <span class="tp">TextTheme</span>(
+      headlineLarge: <span class="tp">TextStyle</span>(fontSize: <span class="nm">32</span>, fontWeight: <span class="tp">FontWeight</span>.bold),
+      bodyMedium:    <span class="tp">TextStyle</span>(fontSize: <span class="nm">14</span>, color: <span class="tp">Colors</span>.grey),
+    ),
+  ),
+  darkTheme: <span class="tp">ThemeData</span>(
+    colorScheme: <span class="tp">ColorScheme</span>.fromSeed(
+      seedColor: <span class="tp">Colors</span>.blue,
+      brightness: <span class="tp">Brightness</span>.dark,
+    ),
+    useMaterial3: <span class="kw">true</span>,
+  ),
+)
+
+<span class="cm">// ── Access theme colors anywhere ──────────────────────────────</span>
+<span class="tp">Container</span>(
+  color: <span class="tp">Theme</span>.of(context).colorScheme.primary,   <span class="cm">// adapts to theme</span>
+  child: <span class="tp">Text</span>(<span class="str">'Title'</span>,
+    style: <span class="tp">Theme</span>.of(context).textTheme.headlineLarge,
+  ),
+)</pre>
+  </div>
+</div>
+
+<div class="qa-section">
+  <h3>Week 7 — Interview Questions & Answers</h3>
+  <div class="qa-item">
+    <div class="qa-q">Q1. What is the difference between implicit and explicit animations?</div>
+    <div class="qa-a">Implicit animations (AnimatedContainer, AnimatedOpacity) automatically animate when a value changes — no controller needed. Explicit animations (AnimationController + Tween) give full control: start, stop, pause, reverse, loop, sequence. Use implicit for simple state-based transitions, explicit for complex coordinated animations.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q2. What is a Hero animation? What is required for it to work?</div>
+    <div class="qa-a">A Hero animation creates a "shared element transition" where a widget appears to fly from one screen to another. Requirements: (1) Wrap the widget in a <code>Hero</code> widget on BOTH screens. (2) Use the SAME <code>tag</code> value on both screens. (3) The tag must be unique per item (use item ID in tag).</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q3. Why is SingleTickerProviderStateMixin needed?</div>
+    <div class="qa-a">AnimationController needs a <code>vsync</code> (vertical sync) parameter to sync animations with the screen's refresh rate (60/120 fps). <code>SingleTickerProviderStateMixin</code> makes the State class provide this ticker. Use <code>TickerProviderStateMixin</code> (without "Single") when you have multiple AnimationControllers.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════ WEEK 9 ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Week 9</div>
+  <h2>Testing, CI/CD & App Performance</h2>
+  <div class="subtitle">Unit Tests · Widget Tests · DevTools Profiling · GitHub Actions · Signed APK</div>
+  <div class="goals">
+    <span class="goal-badge">Write unit & widget tests</span>
+    <span class="goal-badge">Profile app performance</span>
+    <span class="goal-badge">Set up CI/CD</span>
+    <span class="goal-badge">Generate signed APK</span>
+  </div>
+</div>
+<div class="content">
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h3>Unit Testing — Test Your Business Logic</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Unit Tests (test/cart_test.dart)</div>
+    <pre><span class="kw">import</span> <span class="str">'package:flutter_test/flutter_test.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:myapp/features/cart/cart_provider.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:myapp/features/products/product_model.dart'</span>;
+
+<span class="tp">void</span> <span class="fn">main</span>() {
+  <span class="cm">// group() organises related tests</span>
+  <span class="fn">group</span>(<span class="str">'CartProvider'</span>, () {
+    <span class="kw">late</span> <span class="tp">CartProvider</span> cart;
+
+    <span class="cm">// setUp() runs before EACH test</span>
+    <span class="fn">setUp</span>(() {
+      cart = <span class="tp">CartProvider</span>();
+    });
+
+    <span class="fn">test</span>(<span class="str">'starts empty'</span>, () {
+      <span class="fn">expect</span>(cart.count, <span class="fn">equals</span>(<span class="nm">0</span>));
+      <span class="fn">expect</span>(cart.total, <span class="fn">equals</span>(<span class="nm">0.0</span>));
+      <span class="fn">expect</span>(cart.items, <span class="fn">isEmpty</span>);
+    });
+
+    <span class="fn">test</span>(<span class="str">'addItem increases count'</span>, () {
+      <span class="kw">final</span> p = <span class="tp">Product</span>(id: <span class="str">'1'</span>, name: <span class="str">'Apple'</span>, price: <span class="nm">50.0</span>);
+      cart.<span class="fn">addItem</span>(p);
+      <span class="fn">expect</span>(cart.count, <span class="fn">equals</span>(<span class="nm">1</span>));
+      <span class="fn">expect</span>(cart.total, <span class="fn">equals</span>(<span class="nm">50.0</span>));
+    });
+
+    <span class="fn">test</span>(<span class="str">'adding same product increases quantity not count'</span>, () {
+      <span class="kw">final</span> p = <span class="tp">Product</span>(id: <span class="str">'1'</span>, name: <span class="str">'Apple'</span>, price: <span class="nm">50.0</span>);
+      cart.<span class="fn">addItem</span>(p);
+      cart.<span class="fn">addItem</span>(p);
+      <span class="fn">expect</span>(cart.count,      <span class="fn">equals</span>(<span class="nm">1</span>));     <span class="cm">// still 1 unique product</span>
+      <span class="fn">expect</span>(cart.items[<span class="nm">0</span>].quantity, <span class="fn">equals</span>(<span class="nm">2</span>));
+      <span class="fn">expect</span>(cart.total, <span class="fn">equals</span>(<span class="nm">100.0</span>));
+    });
+
+    <span class="fn">test</span>(<span class="str">'removeItem decreases count'</span>, () {
+      <span class="kw">final</span> p = <span class="tp">Product</span>(id: <span class="str">'1'</span>, name: <span class="str">'Apple'</span>, price: <span class="nm">50.0</span>);
+      cart.<span class="fn">addItem</span>(p);
+      cart.<span class="fn">removeItem</span>(<span class="str">'1'</span>);
+      <span class="fn">expect</span>(cart.count, <span class="fn">equals</span>(<span class="nm">0</span>));
+    });
+
+    <span class="fn">test</span>(<span class="str">'clearCart empties everything'</span>, () {
+      cart.<span class="fn">addItem</span>(<span class="tp">Product</span>(id: <span class="str">'1'</span>, name: <span class="str">'A'</span>, price: <span class="nm">10</span>));
+      cart.<span class="fn">addItem</span>(<span class="tp">Product</span>(id: <span class="str">'2'</span>, name: <span class="str">'B'</span>, price: <span class="nm">20</span>));
+      cart.<span class="fn">clearCart</span>();
+      <span class="fn">expect</span>(cart.items, <span class="fn">isEmpty</span>);
+      <span class="fn">expect</span>(cart.total, <span class="fn">equals</span>(<span class="nm">0.0</span>));
+    });
+  });
+}
+
+<span class="cm">// Run tests: flutter test</span>
+<span class="cm">// Run with coverage: flutter test --coverage</span>
+<span class="cm">// View coverage report: open coverage/lcov.info in LCOV viewer</span></pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h3>Widget Testing — Test UI Behaviour</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Widget Tests (test/login_test.dart)</div>
+    <pre><span class="kw">import</span> <span class="str">'package:flutter/material.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:flutter_test/flutter_test.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:myapp/features/auth/screens/login_screen.dart'</span>;
+
+<span class="tp">void</span> <span class="fn">main</span>() {
+  <span class="fn">group</span>(<span class="str">'LoginScreen'</span>, () {
+
+    <span class="cm">// pumpWidget() renders the widget in test environment</span>
+    <span class="fn">testWidgets</span>(<span class="str">'shows email and password fields'</span>, (tester) <span class="kw">async</span> {
+      <span class="kw">await</span> tester.<span class="fn">pumpWidget</span>(
+        <span class="kw">const</span> <span class="tp">MaterialApp</span>(home: <span class="tp">LoginScreen</span>()),
+      );
+      <span class="fn">expect</span>(<span class="fn">find</span>.<span class="fn">byType</span>(<span class="tp">TextFormField</span>), <span class="fn">findsNWidgets</span>(<span class="nm">2</span>));
+      <span class="fn">expect</span>(<span class="fn">find</span>.<span class="fn">text</span>(<span class="str">'Login'</span>),         <span class="fn">findsOneWidget</span>);
+    });
+
+    <span class="fn">testWidgets</span>(<span class="str">'shows error when submitted empty'</span>, (tester) <span class="kw">async</span> {
+      <span class="kw">await</span> tester.<span class="fn">pumpWidget</span>(
+        <span class="kw">const</span> <span class="tp">MaterialApp</span>(home: <span class="tp">LoginScreen</span>()),
+      );
+
+      <span class="cm">// Find and tap the Login button</span>
+      <span class="kw">await</span> tester.<span class="fn">tap</span>(<span class="fn">find</span>.<span class="fn">text</span>(<span class="str">'Login'</span>));
+      <span class="kw">await</span> tester.<span class="fn">pump</span>();  <span class="cm">// rebuild after tap</span>
+
+      <span class="cm">// Expect validation error messages</span>
+      <span class="fn">expect</span>(<span class="fn">find</span>.<span class="fn">text</span>(<span class="str">'Email is required'</span>),    <span class="fn">findsOneWidget</span>);
+      <span class="fn">expect</span>(<span class="fn">find</span>.<span class="fn">text</span>(<span class="str">'Password is required'</span>), <span class="fn">findsOneWidget</span>);
+    });
+
+    <span class="fn">testWidgets</span>(<span class="str">'shows error for invalid email'</span>, (tester) <span class="kw">async</span> {
+      <span class="kw">await</span> tester.<span class="fn">pumpWidget</span>(
+        <span class="kw">const</span> <span class="tp">MaterialApp</span>(home: <span class="tp">LoginScreen</span>()),
+      );
+
+      <span class="cm">// Enter text in a field</span>
+      <span class="kw">await</span> tester.<span class="fn">enterText</span>(<span class="fn">find</span>.<span class="fn">byType</span>(<span class="tp">TextFormField</span>).<span class="fn">first</span>, <span class="str">'notanemail'</span>);
+      <span class="kw">await</span> tester.<span class="fn">tap</span>(<span class="fn">find</span>.<span class="fn">text</span>(<span class="str">'Login'</span>));
+      <span class="kw">await</span> tester.<span class="fn">pump</span>();
+
+      <span class="fn">expect</span>(<span class="fn">find</span>.<span class="fn">text</span>(<span class="str">'Enter a valid email'</span>), <span class="fn">findsOneWidget</span>);
+    });
+  });
+}</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <h3>Performance Optimization</h3>
+    <span class="difficulty d-adv">Advanced</span>
+  </div>
+  <table class="ref-table">
+    <tr><th>Issue</th><th>Symptom</th><th>Fix</th></tr>
+    <tr><td>Excessive rebuilds</td><td>Widget rebuilds when parent setState is called</td><td>Use <code>const</code> constructor, or extract to separate StatelessWidget, or use <code>Selector</code></td></tr>
+    <tr><td>Jank in list</td><td>List scrolling stutters</td><td>Use <code>ListView.builder</code> (not <code>ListView</code>), use <code>const</code> list items, cache images</td></tr>
+    <tr><td>Image loading slow</td><td>Images flicker/reload</td><td>Use <code>cached_network_image</code> package for automatic caching</td></tr>
+    <tr><td>Slow build</td><td>build() does heavy computation</td><td>Move computation outside build() — compute once in initState or provider</td></tr>
+    <tr><td>Memory leak</td><td>App slows over time</td><td>Dispose controllers, cancel subscriptions, close streams in dispose()</td></tr>
+  </table>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Performance Best Practices</div>
+    <pre><span class="cm">// ── Use const wherever possible ───────────────────────────────</span>
+<span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Hello'</span>)           <span class="cm">// ✓ never rebuilds</span>
+<span class="tp">Text</span>(<span class="str">'Hello'</span>)                 <span class="cm">// ✗ rebuilds even when identical</span>
+
+<span class="cm">// ── Use keys for lists ────────────────────────────────────────</span>
+<span class="tp">ListView</span>.<span class="fn">builder</span>(
+  itemBuilder: (_, i) => <span class="tp">ProductCard</span>(
+    key: <span class="tp">ValueKey</span>(products[i].id),  <span class="cm">// helps Flutter track items</span>
+    product: products[i],
+  ),
+)
+
+<span class="cm">// ── Cache network images ──────────────────────────────────────</span>
+<span class="cm">// pubspec.yaml: cached_network_image: ^3.3.0</span>
+<span class="tp">CachedNetworkImage</span>(
+  imageUrl: product.imageUrl,
+  placeholder: (_, __) => <span class="kw">const</span> <span class="tp">CircularProgressIndicator</span>(),
+  errorWidget: (_, __, ___) => <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.error),
+)
+
+<span class="cm">// ── Extract stateless child widgets ──────────────────────────</span>
+<span class="cm">// BAD: Large build() method</span>
+<span class="cm">// GOOD: Extract reusable parts as separate widgets</span>
+<span class="kw">class</span> <span class="tp">ProductPrice</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">final</span> <span class="tp">double</span> price;
+  <span class="kw">const</span> <span class="tp">ProductPrice</span>({<span class="kw">super</span>.key, <span class="kw">required</span> <span class="kw">this</span>.price});
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) =>
+    <span class="tp">Text</span>(<span class="str">'₹</span><span class="op">${price.toStringAsFixed(2)}</span><span class="str">'</span>, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">16</span>, fontWeight: <span class="tp">FontWeight</span>.bold));
+}</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">4</div>
+    <h3>GitHub Actions CI/CD</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">YAML — .github/workflows/flutter_ci.yml</div>
+    <pre>name: Flutter CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.19.0'
+          channel: 'stable'
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Analyze code
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test --coverage
+
+      - name: Build APK
+        run: flutter build apk --release</pre>
+  </div>
+</div>
+
+<div class="qa-section">
+  <h3>Week 9 — Interview Questions & Answers</h3>
+  <div class="qa-item">
+    <div class="qa-q">Q1. What is the difference between unit tests and widget tests?</div>
+    <div class="qa-a">Unit tests test pure Dart code (models, providers, services) with no Flutter/UI. Fast, no device needed. Widget tests render a widget in a test environment and simulate user interactions (tap, scroll, type). Slower but tests UI behavior. Integration tests test the whole app running end-to-end on a real or simulated device.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q2. Why should we use const constructors for performance?</div>
+    <div class="qa-a">When a widget is declared as <code>const</code>, Flutter creates it at compile time and caches the instance. When the parent rebuilds, Flutter checks if it's the same const widget and skips rebuilding it entirely. A complex app with many const widgets can reduce rebuild count by 50-80%, making scrolling and animations much smoother.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q3. How do you generate a signed APK for Play Store?</div>
+    <div class="qa-a">1. Generate a keystore: <code>keytool -genkey -v -keystore upload-keystore.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload</code>. 2. Create <code>android/key.properties</code> with keystore path and passwords. 3. Update <code>android/app/build.gradle</code> to reference the keystore. 4. Run: <code>flutter build appbundle</code> (for Play Store). Never commit the keystore or key.properties to Git.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════ WEEKS 10-12 PROJECT ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Weeks 10–12</div>
+  <h2>Final Project — ShopEase Sprint Guide</h2>
+  <div class="subtitle">Day-by-day implementation plan for your portfolio project</div>
+  <div class="goals">
+    <span class="goal-badge">Sprint planning</span>
+    <span class="goal-badge">Full-stack mobile app</span>
+    <span class="goal-badge">Deployment ready</span>
+    <span class="goal-badge">Portfolio quality</span>
+  </div>
+</div>
+<div class="content">
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h3>Architecture Setup — Before Writing Any Feature Code</h3>
+    <span class="difficulty d-adv">Advanced</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — ShopEase main.dart (Complete Setup)</div>
+    <pre><span class="kw">import</span> <span class="str">'package:firebase_core/firebase_core.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:provider/provider.dart'</span>;
+<span class="kw">import</span> <span class="str">'firebase_options.dart'</span>;
+
+<span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">main</span>() <span class="kw">async</span> {
+  <span class="tp">WidgetsFlutterBinding</span>.<span class="fn">ensureInitialized</span>();
+  <span class="kw">await</span> <span class="tp">Firebase</span>.<span class="fn">initializeApp</span>(options: <span class="tp">DefaultFirebaseOptions</span>.currentPlatform);
+  <span class="fn">runApp</span>(<span class="kw">const</span> <span class="tp">ShopEaseApp</span>());
+}
+
+<span class="kw">class</span> <span class="tp">ShopEaseApp</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">ShopEaseApp</span>({<span class="kw">super</span>.key});
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">MultiProvider</span>(
+      providers: [
+        <span class="tp">ChangeNotifierProvider</span>(create: (_) => <span class="tp">ThemeProvider</span>()..loadTheme()),
+        <span class="tp">ChangeNotifierProvider</span>(create: (_) => <span class="tp">CartProvider</span>()),
+        <span class="tp">ChangeNotifierProvider</span>(create: (_) => <span class="tp">WishlistProvider</span>()),
+      ],
+      child: <span class="tp">Consumer</span>&lt;<span class="tp">ThemeProvider</span>&gt;(
+        builder: (_, theme, __) => <span class="tp">MaterialApp</span>(
+          title: <span class="str">'ShopEase'</span>,
+          debugShowCheckedModeBanner: <span class="kw">false</span>,
+          themeMode: theme.themeMode,
+          theme: <span class="tp">AppTheme</span>.light,
+          darkTheme: <span class="tp">AppTheme</span>.dark,
+          home: <span class="kw">const</span> <span class="tp">AuthWrapper</span>(),
+        ),
+      ),
+    );
+  }
+}
+
+<span class="cm">// Auth wrapper — decides which screen to show</span>
+<span class="kw">class</span> <span class="tp">AuthWrapper</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">AuthWrapper</span>({<span class="kw">super</span>.key});
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">StreamBuilder</span>(
+      stream: <span class="tp">AuthService</span>().<span class="fn">authStateChanges</span>(),
+      builder: (_, snapshot) {
+        <span class="kw">if</span> (snapshot.connectionState == <span class="tp">ConnectionState</span>.waiting) {
+          <span class="kw">return</span> <span class="kw">const</span> <span class="tp">SplashScreen</span>();
+        }
+        <span class="kw">return</span> snapshot.hasData ? <span class="kw">const</span> <span class="tp">HomeScreen</span>() : <span class="kw">const</span> <span class="tp">LoginScreen</span>();
+      },
+    );
+  }
+}</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h3>Sprint Checklist — Day by Day</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <h4 style="margin-bottom:10px;color:#1d4ed8;">Sprint 1 — Week 10 (Foundation)</h4>
+  <table class="sprint-table" style="border-radius:10px;overflow:hidden;margin-bottom:20px;">
+    <tr><th>Day</th><th>Task</th><th>Screen / Feature</th><th>Done?</th></tr>
+    <tr><td>D1</td><td>Project setup, Firebase connect, wireframes</td><td>main.dart, Firebase, folder structure</td><td>☐</td></tr>
+    <tr><td>D2</td><td>Register screen with form validation</td><td>RegisterScreen + AuthService</td><td>☐</td></tr>
+    <tr><td>D3</td><td>Login screen + auth guard (AuthWrapper)</td><td>LoginScreen + AuthWrapper</td><td>☐</td></tr>
+    <tr><td>D4</td><td>Product model + Firestore products + GridView</td><td>ProductListScreen + ProductService</td><td>☐</td></tr>
+    <tr><td>D5</td><td>Product detail screen + search + category filter</td><td>ProductDetailScreen + search bar</td><td>☐</td></tr>
+  </table>
+
+  <h4 style="margin-bottom:10px;color:#9a3412;">Sprint 2 — Week 11 (Core Features)</h4>
+  <table class="sprint-table" style="border-radius:10px;overflow:hidden;margin-bottom:20px;">
+    <tr><th>Day</th><th>Task</th><th>Screen / Feature</th><th>Done?</th></tr>
+    <tr><td>D1</td><td>Cart Provider + Add to cart + CartScreen</td><td>CartProvider, CartScreen, badge count</td><td>☐</td></tr>
+    <tr><td>D2</td><td>Checkout flow + address form + order model</td><td>CheckoutScreen, OrderService</td><td>☐</td></tr>
+    <tr><td>D3</td><td>Razorpay integration + order saved to Firestore</td><td>Payment flow, order status</td><td>☐</td></tr>
+    <tr><td>D4</td><td>Profile screen + photo upload + order history</td><td>ProfileScreen, Firebase Storage</td><td>☐</td></tr>
+    <tr><td>D5</td><td>Wishlist + order notification + responsive fixes</td><td>WishlistProvider, local notification</td><td>☐</td></tr>
+  </table>
+
+  <h4 style="margin-bottom:10px;color:#7c3aed;">Sprint 3 — Week 12 (Polish + Deploy)</h4>
+  <table class="sprint-table" style="border-radius:10px;overflow:hidden;margin-bottom:20px;">
+    <tr><th>Day</th><th>Task</th><th>Done?</th></tr>
+    <tr><td>D1</td><td>Add shimmer loading to product list + empty states for cart + Hero transitions</td><td>☐</td></tr>
+    <tr><td>D2</td><td>Run Flutter DevTools → fix top 3 performance issues → measure before/after</td><td>☐</td></tr>
+    <tr><td>D3</td><td>Write unit tests (cart logic, auth service) + widget tests (2) + generate signed APK + README</td><td>☐</td></tr>
+    <tr><td>D4</td><td>5-minute app demo + mock interview Q&A practice</td><td>☐</td></tr>
+    <tr><td>D5</td><td>Fill 90-day personal learning roadmap + final submission</td><td>☐</td></tr>
+  </table>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════ TOP 30 INTERVIEW Q&A ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Week 12 · Interview Prep</div>
+  <h2>Top 30 Flutter Interview Questions</h2>
+  <div class="subtitle">With concise, interview-ready answers</div>
+</div>
+<div class="content">
+
+<div class="iq-grid">
+  <div class="iq-card">
+    <div class="qnum">Q 01</div>
+    <div class="qtext">What is Flutter? How is it different from React Native?</div>
+    <div class="atext">Flutter uses its own rendering engine (Skia/Impeller) — it draws every pixel itself. React Native uses native widgets via a bridge. Flutter is faster and more consistent across platforms, but app size is larger.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 02</div>
+    <div class="qtext">What is the Widget tree?</div>
+    <div class="atext">A hierarchical structure of widgets that describes the UI. Flutter reads this tree and renders pixels. When setState is called, only the affected subtree is rebuilt — not the whole tree.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 03</div>
+    <div class="qtext">StatelessWidget vs StatefulWidget?</div>
+    <div class="atext">StatelessWidget = immutable, built once. StatefulWidget = has mutable state in a separate State object, can rebuild via setState(). Use StatelessWidget for static UI, StatefulWidget for interactive UI.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 04</div>
+    <div class="qtext">What are the lifecycle methods of StatefulWidget?</div>
+    <div class="atext"><code>createState()</code> → <code>initState()</code> (once, setup) → <code>build()</code> (every rebuild) → <code>didUpdateWidget()</code> → <code>dispose()</code> (cleanup). initState and dispose are the most important.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 05</div>
+    <div class="qtext">What is BuildContext?</div>
+    <div class="atext">BuildContext is a handle to the widget's location in the widget tree. It is used to look up parent widgets (Theme.of(context), Navigator.of(context), Provider.of(context)). Each widget has its own context.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 06</div>
+    <div class="qtext">What is the difference between hot reload and hot restart?</div>
+    <div class="atext">Hot reload injects new code into the running VM while preserving state — takes ~1 second. Hot restart re-runs the app from scratch — state is lost. Use hot reload during development; hot restart when you change the app's initial state.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 07</div>
+    <div class="qtext">What is null safety? Name 4 null-aware operators.</div>
+    <div class="atext">Variables cannot be null by default. Operators: <code>?</code> (nullable type), <code>??</code> (default if null), <code>?.</code> (null-safe call), <code>!</code> (assert not null), <code>??=</code> (assign if null).</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 08</div>
+    <div class="qtext">var vs final vs const?</div>
+    <div class="atext"><code>var</code> = mutable, type inferred. <code>final</code> = set once, runtime value. <code>const</code> = compile-time constant. Use const for Flutter widgets that never change (improves rebuild performance).</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 09</div>
+    <div class="qtext">What is Future? What is Stream?</div>
+    <div class="atext"><code>Future</code> = one async value delivered once (like a single API call). <code>Stream</code> = multiple values over time (like live Firebase data, websocket). Use FutureBuilder/StreamBuilder to show async data in UI.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 10</div>
+    <div class="qtext">What is async/await?</div>
+    <div class="atext">Syntax sugar for Future. <code>async</code> marks a function as asynchronous. <code>await</code> pauses execution until the Future completes — without blocking the UI thread. Always wrap in try/catch for error handling.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 11</div>
+    <div class="qtext">What is Provider? Why use it over setState?</div>
+    <div class="atext">Provider stores state above the widget tree so ANY widget below can access it. setState only works within one widget. Provider enables shared state across screens and separates business logic from UI.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 12</div>
+    <div class="qtext">context.watch vs context.read?</div>
+    <div class="atext"><code>context.watch</code> — use in build() to read AND rebuild when state changes. <code>context.read</code> — use in callbacks (onPressed) to access methods without watching. Never call context.watch inside a button callback.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 13</div>
+    <div class="qtext">What is notifyListeners()?</div>
+    <div class="atext">A method on ChangeNotifier. Calling it tells all Consumer/context.watch widgets listening to this provider to rebuild with the updated state. Always call it after modifying state in a provider method.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 14</div>
+    <div class="qtext">What is FutureBuilder?</div>
+    <div class="atext">A widget that rebuilds based on the state of a Future. Provides a snapshot with connectionState (waiting/done), hasError, and data. Always handle all 4 states: loading, error, empty, and data.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 15</div>
+    <div class="qtext">Why store Future in a variable, not inside build()?</div>
+    <div class="atext">If you put <code>future: myService.fetchData()</code> in FutureBuilder directly, a NEW network call is made every time setState() is called. Store the Future in initState so it runs only once.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 16</div>
+    <div class="qtext">What is ListView.builder? Why is it better than ListView?</div>
+    <div class="atext">ListView.builder creates list items lazily — only visible items are built. ListView builds ALL items at once. For 1000 items, ListView creates 1000 widgets; ListView.builder creates ~15 (visible ones). Always use .builder for dynamic lists.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 17</div>
+    <div class="qtext">What is Firestore? How is it different from a SQL database?</div>
+    <div class="atext">Firestore is a NoSQL document database. Data is in Collections → Documents → Fields (JSON-like). No fixed schema. Supports real-time listeners. Differs from SQL: no JOINs, no complex queries, but scales automatically and syncs in real-time across devices.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 18</div>
+    <div class="qtext">What is FieldValue.serverTimestamp()?</div>
+    <div class="atext">Tells Firestore to set the timestamp using the SERVER's clock when the document is written — not the client's clock. This ensures consistent ordering and prevents manipulation. Use for createdAt, updatedAt fields.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 19</div>
+    <div class="qtext">How do Firestore security rules work?</div>
+    <div class="atext">Rules are server-side conditions that control read/write access. They use <code>request.auth.uid</code> to verify the logged-in user and <code>resource.data</code> to check document fields. Without rules, your entire database is public.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 20</div>
+    <div class="qtext">What is the difference between Navigator.push and pushReplacement?</div>
+    <div class="atext"><code>push</code> adds a screen to the stack (user can go back). <code>pushReplacement</code> replaces current screen (user cannot go back). Use pushReplacement after successful login so user can't go back to login.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 21</div>
+    <div class="qtext">What is the difference between Hero and regular navigation?</div>
+    <div class="atext">Regular navigation: screen fades in. Hero navigation: a specific widget appears to physically fly from the old screen to the new one. Requires same <code>tag</code> on both screens. Creates a polished "shared element transition" effect.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 22</div>
+    <div class="qtext">What is implicit vs explicit animation?</div>
+    <div class="atext">Implicit (AnimatedContainer, AnimatedOpacity): automatically animate between value changes, no controller needed. Explicit (AnimationController + Tween): full manual control — start, stop, loop, reverse, sequence. Use implicit for 90% of animations.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 23</div>
+    <div class="qtext">Why must we call dispose() on AnimationController?</div>
+    <div class="atext">An AnimationController creates a Ticker that fires 60 times per second. If not disposed when the widget is removed, the ticker keeps running in the background consuming CPU and battery. Always dispose in the widget's <code>dispose()</code> method.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 24</div>
+    <div class="qtext">What is MediaQuery?</div>
+    <div class="atext">MediaQuery provides information about the current device: screen size (width, height), pixel density, text scale factor, safe area padding (notch, home bar), and keyboard height. Used for responsive layouts and keyboard-aware forms.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 25</div>
+    <div class="qtext">What is SharedPreferences? When NOT to use it?</div>
+    <div class="atext">Key-value storage that persists across app restarts. Don't use for: large data (use Hive/SQLite), sensitive data like tokens/passwords (use flutter_secure_storage), complex objects (serialize as JSON or use Hive).</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 26</div>
+    <div class="qtext">What is a mixin in Dart?</div>
+    <div class="atext">A mixin adds capabilities to a class without using inheritance. A class can use multiple mixins with <code>with</code>. Example: <code>SingleTickerProviderStateMixin</code> adds a Ticker to your State class. Useful when you want to share behavior across unrelated classes.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 27</div>
+    <div class="qtext">What are keys in Flutter?</div>
+    <div class="atext">Keys help Flutter identify and preserve widget state across rebuilds. <code>ValueKey</code> (based on a value), <code>GlobalKey</code> (access widget state from anywhere), <code>UniqueKey</code> (always unique). Use ValueKey in list items to help Flutter track reordering.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 28</div>
+    <div class="qtext">What is the difference between Expanded and Flexible?</div>
+    <div class="atext">Both work inside Row/Column. <code>Expanded</code> forces the child to fill all remaining space. <code>Flexible</code> allows the child to be smaller than the remaining space — it occupies only what it needs, up to the available space. Expanded = <code>Flexible(fit: FlexFit.tight)</code>.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 29</div>
+    <div class="qtext">How do you handle errors in async Dart?</div>
+    <div class="atext">Use try/catch/finally. For specific exceptions: <code>on SocketException catch (e)</code> for network errors, <code>on FirebaseAuthException catch (e)</code> for auth errors. Always catch errors at the service layer and convert to user-friendly messages before displaying.</div>
+  </div>
+  <div class="iq-card">
+    <div class="qnum">Q 30</div>
+    <div class="qtext">What is AppBundle vs APK? Which to use for Play Store?</div>
+    <div class="atext">APK = complete app package for direct install. AppBundle (.aab) = smaller, optimized; Play Store builds device-specific APKs from it. Always submit AppBundle to Play Store (smaller download size for users). Use APK for direct sharing/testing. Command: <code>flutter build appbundle</code>.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════ CAREER ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Career Section</div>
+  <h2>90-Day Career Action Plan</h2>
+  <div class="subtitle">What to do after completing the 12-week program</div>
+</div>
+<div class="content">
+
+<table class="sprint-table" style="border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);margin-bottom:24px;">
+  <tr><th>Days</th><th>Goal</th><th>Daily Actions</th><th>Target Output</th></tr>
+  <tr>
+    <td><span class="badge-tag bg-green">1–15</span></td>
+    <td>Polish & Apply</td>
+    <td>Polish ShopEase README with screenshots; update LinkedIn; apply to 3 companies/day</td>
+    <td>45 job applications sent</td>
+  </tr>
+  <tr>
+    <td><span class="badge-tag bg-blue">16–45</span></td>
+    <td>Learn BLoC or Riverpod</td>
+    <td>Rebuild the Notes App using BLoC; watch 30 min/day; practice 1 hour/day</td>
+    <td>Notes App rebuilt with BLoC</td>
+  </tr>
+  <tr>
+    <td><span class="badge-tag bg-orange">46–75</span></td>
+    <td>Build 2nd Portfolio Project</td>
+    <td>Build a Chat App (Firebase + real-time messages + image sharing) from scratch</td>
+    <td>Chat App on GitHub with README</td>
+  </tr>
+  <tr>
+    <td><span class="badge-tag bg-green">76–90</span></td>
+    <td>Interview Preparation</td>
+    <td>Practice the 30 Q&A daily; do 1 mock interview per week; contribute to 1 open source repo</td>
+    <td>Ready for any Flutter interview</td>
+  </tr>
+</table>
+
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
+  <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:18px;">
+    <div style="font-size:20px;margin-bottom:8px;">📁</div>
+    <div style="font-weight:700;color:#14532d;margin-bottom:6px;">GitHub Portfolio Checklist</div>
+    <div style="font-size:11px;color:#166534;line-height:1.8;">
+      ☐ ShopEase with 20+ commits<br>
+      ☐ Proper README with screenshots<br>
+      ☐ Setup instructions<br>
+      ☐ Tech stack listed<br>
+      ☐ APK download link<br>
+      ☐ No secrets in code (.env)
+    </div>
+  </div>
+  <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:18px;">
+    <div style="font-size:20px;margin-bottom:8px;">📄</div>
+    <div style="font-weight:700;color:#1e3a8a;margin-bottom:6px;">Resume Tips for Freshers</div>
+    <div style="font-size:11px;color:#1d4ed8;line-height:1.8;">
+      ☐ 1 page only<br>
+      ☐ ShopEase as first project<br>
+      ☐ Add GitHub + LinkedIn links<br>
+      ☐ List tech: Flutter, Firebase, Dart, REST APIs<br>
+      ☐ Write impact, not just tools used<br>
+      ☐ "Built 12 features serving X users"
+    </div>
+  </div>
+  <div style="background:#fdf4ff;border:1px solid #e9d5ff;border-radius:10px;padding:18px;">
+    <div style="font-size:20px;margin-bottom:8px;">🚀</div>
+    <div style="font-weight:700;color:#581c87;margin-bottom:6px;">What to Learn Next</div>
+    <div style="font-size:11px;color:#7c3aed;line-height:1.8;">
+      → BLoC / Riverpod (state management)<br>
+      → Flutter Web deployment<br>
+      → Push notifications (FCM deep)<br>
+      → App performance monitoring<br>
+      → Clean Architecture (SOLID)<br>
+      → Dart isolates for heavy computation
+    </div>
+  </div>
+</div>
+
+<div class="summary">
+  <h4>Complete Program Summary — You Are Now a Flutter Developer</h4>
+  <ul>
+    <li><strong>Dart:</strong> Types, null safety, OOP, async/await, functional programming</li>
+    <li><strong>Flutter Basics:</strong> Widget tree, StatelessWidget, StatefulWidget, lifecycle, layout</li>
+    <li><strong>Core UI:</strong> Forms, navigation, ListView, dialogs, SnackBars</li>
+    <li><strong>API:</strong> HTTP package, JSON parsing, model classes, FutureBuilder, error handling</li>
+    <li><strong>State:</strong> Provider, ChangeNotifier, Consumer, Selector, SharedPreferences</li>
+    <li><strong>Firebase:</strong> Auth, Firestore CRUD, real-time streams, Storage, Security Rules</li>
+    <li><strong>Advanced UI:</strong> Implicit/explicit animations, Hero, responsive design, dark mode</li>
+    <li><strong>Device:</strong> Maps, local notifications, image picker, Razorpay payments, Dio+offline</li>
+    <li><strong>Quality:</strong> Unit tests, widget tests, DevTools profiling, GitHub Actions CI/CD</li>
+    <li><strong>Deployment:</strong> Signed APK, Play Store listing, app icon, splash screen</li>
+    <li><strong>Project:</strong> ShopEase — full e-commerce app: auth, products, cart, payment, profile</li>
+    <li><strong>Career:</strong> 30 interview Q&A, GitHub portfolio, resume, 90-day learning plan</li>
+  </ul>
+</div>
+
+</div>
+
+<div style="background:#0f172a;padding:24px 60px;text-align:center;">
+  <div style="font-size:24px;margin-bottom:10px;">🎓</div>
+  <div style="color:#a78bfa;font-size:18px;font-weight:700;margin-bottom:8px;">You Have Everything You Need to Get Hired</div>
+  <div style="color:#64748b;font-size:12px;">Flutter Deep Study Guide · Part 3 of 3 · Complete Program Reference</div>
+</div>
+
+</body>
+</html>

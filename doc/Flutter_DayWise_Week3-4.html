@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flutter Day-Wise Teaching Guide — Weeks 3 & 4</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#1a1a2e;background:#f8fafc;line-height:1.7;}
+.cover{background:#0f172a;color:#fff;padding:60px;text-align:center;}
+.cover h1{font-size:38px;font-weight:900;color:#10b981;}
+.cover p{color:#94a3b8;font-size:15px;margin-top:8px;}
+.cover .tag{background:#10b981;color:#0f172a;font-size:11px;font-weight:700;padding:5px 16px;border-radius:20px;display:inline-block;margin-bottom:16px;letter-spacing:2px;text-transform:uppercase;}
+.day{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.07);margin:24px 40px;overflow:hidden;page-break-inside:avoid;}
+.day-header{padding:18px 24px;display:flex;align-items:center;justify-content:space-between;}
+.day-header .left .day-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.8;margin-bottom:4px;}
+.day-header .left h2{font-size:20px;font-weight:900;color:#fff;}
+.day-header .right .duration{font-size:11px;color:rgba(255,255,255,.7);}
+.day-header .right .week-tag{font-size:10px;font-weight:700;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:10px;color:#fff;margin-top:4px;display:inline-block;}
+.w3d1{background:linear-gradient(135deg,#10b981,#059669);}
+.w3d2{background:linear-gradient(135deg,#0ea5e9,#0284c7);}
+.w3d3{background:linear-gradient(135deg,#8b5cf6,#7c3aed);}
+.w3d4{background:linear-gradient(135deg,#f59e0b,#d97706);}
+.w3d5{background:linear-gradient(135deg,#ef4444,#dc2626);}
+.w4d1{background:linear-gradient(135deg,#f97316,#ea580c);}
+.w4d2{background:linear-gradient(135deg,#06b6d4,#0891b2);}
+.w4d3{background:linear-gradient(135deg,#6366f1,#4f46e5);}
+.w4d4{background:linear-gradient(135deg,#a855f7,#9333ea);}
+.w4d5{background:linear-gradient(135deg,#14b8a6,#0d9488);}
+.day-body{padding:0 24px 20px;}
+.section{margin-top:16px;}
+.section-label{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.section-label .icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.section-label h3{font-size:13px;font-weight:700;color:#1e293b;}
+.ic-obj{background:#dbeafe;}.ic-warm{background:#fef9c3;}.ic-theory{background:#f0fdf4;}.ic-code{background:#ede9fe;}.ic-task{background:#fef2f2;}.ic-mistake{background:#fff7ed;}.ic-wrap{background:#f0f9ff;}
+.obj-list{display:flex;flex-wrap:wrap;gap:6px;}
+.obj-badge{background:#d1fae5;border:1px solid #6ee7b7;color:#065f46;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;}
+.warm-box{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px 16px;}
+.warm-box .q{font-size:12px;color:#78350f;padding:3px 0;}
+.warm-box .q::before{content:"Q: ";font-weight:700;color:#d97706;}
+.theory-block{background:#f8fafc;border-left:3px solid #10b981;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:8px;}
+.theory-block strong{display:block;font-size:13px;color:#0f172a;margin-bottom:4px;}
+.theory-block p{font-size:12px;color:#475569;}
+.theory-block ul{padding-left:16px;font-size:12px;color:#475569;}
+.theory-block li{padding:2px 0;}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 18px;border-radius:8px;font-family:'Courier New',monospace;font-size:11.5px;line-height:1.8;overflow-x:auto;white-space:pre-wrap;margin:6px 0;}
+.code-title{background:#1e293b;color:#10b981;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px 6px 0 0;display:inline-block;margin-top:8px;}
+pre{border-radius:0 8px 8px 8px;margin-top:0;}
+.kw{color:#c792ea;}.fn{color:#82aaff;}.str{color:#c3e88d;}.cm{color:#546e7a;font-style:italic;}.nm{color:#f78c6c;}.tp{color:#ffcb6b;}
+.task-box{background:#fff5f5;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;}
+.task-box .task-title{font-size:13px;font-weight:700;color:#b91c1c;margin-bottom:6px;}
+.task-box ul{padding-left:16px;font-size:12px;color:#7f1d1d;}
+.task-box li{padding:2px 0;}
+.task-box .hint{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;margin-top:8px;font-size:11px;color:#92400e;}
+.task-box .hint::before{content:"💡 Hint: ";font-weight:700;}
+.mistake-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:12px 16px;}
+.mistake-box .m{font-size:12px;color:#9a3412;padding:2px 0;}
+.mistake-box .m::before{content:"⚠ ";font-weight:700;}
+.wrap-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
+.wrap-box .summary{font-size:12px;color:#0c4a6e;flex:1;}
+.wrap-box .preview{background:#10b981;color:#fff;font-size:11px;font-weight:700;padding:6px 14px;border-radius:8px;text-align:center;white-space:nowrap;}
+.week-divider{background:#0f172a;color:#10b981;padding:20px 40px;margin:32px 0 0;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="tag">Day-Wise Teaching Guide</div>
+  <h1>Weeks 3 & 4 — Days 11–20</h1>
+  <p>State Management · Forms · Navigation · Async · API Integration</p>
+</div>
+
+<div class="week-divider">▸ Week 3 — State Management & Core UI</div>
+
+<!-- DAY 11 -->
+<div class="day">
+  <div class="day-header w3d1">
+    <div class="left"><div class="day-label">Week 3 · Day 1</div><h2>StatefulWidget, setState & Widget Lifecycle</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">State Management</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up + Weekend Assignment Review (0:00 – 0:15)</h3></div>
+      <div class="warm-box">
+        <div class="q">Ask 2 students to show their Digital Resume app. Praise specific good UI choices.</div>
+        <div class="q">What is the difference between StatelessWidget and StatefulWidget?</div>
+        <div class="q">Can a StatelessWidget show different content based on user interaction? Why not?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory (0:15 – 0:30)</h3></div>
+      <div class="theory-block">
+        <strong>The problem StatefulWidget solves</strong>
+        <p>StatelessWidget builds once and never changes. But what if a user taps a button and you want the count to go up? You need a widget that can store mutable data and REBUILD when that data changes. That's StatefulWidget.</p>
+      </div>
+      <div class="theory-block">
+        <strong>Lifecycle — 5 stages to memorize</strong>
+        <ul>
+          <li><code>createState()</code> — Flutter calls this once to create the State object</li>
+          <li><code>initState()</code> — Called once when widget is inserted. Setup code here: fetch data, start timers, init controllers</li>
+          <li><code>build()</code> — Called every time setState() is called. Returns the UI tree</li>
+          <li><code>didUpdateWidget()</code> — Called when parent rebuilds with new config (advanced)</li>
+          <li><code>dispose()</code> — Called when widget is removed. Cleanup here: dispose controllers, cancel timers</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:30 – 1:05)</h3></div>
+      <div class="code-title">Counter + Theme Toggle — showing lifecycle</div>
+      <pre><span class="kw">class</span> <span class="tp">CounterScreen</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> {
+  <span class="kw">const</span> <span class="tp">CounterScreen</span>({<span class="kw">super</span>.key});
+  <span class="kw">@override</span>
+  <span class="tp">State</span>&lt;<span class="tp">CounterScreen</span>&gt; <span class="fn">createState</span>() => <span class="tp">_CounterScreenState</span>();
+}
+
+<span class="kw">class</span> <span class="tp">_CounterScreenState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">CounterScreen</span>&gt; {
+  <span class="tp">int</span>  _count   = <span class="nm">0</span>;
+  <span class="tp">bool</span> _isDark  = <span class="kw">false</span>;
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">initState</span>() {
+    <span class="kw">super</span>.<span class="fn">initState</span>();  <span class="cm">// ALWAYS call super first</span>
+    <span class="fn">print</span>(<span class="str">'initState called — widget inserted into tree'</span>);
+    <span class="cm">// Good place: fetch initial data, start timers, init controllers</span>
+  }
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">dispose</span>() {
+    <span class="fn">print</span>(<span class="str">'dispose called — widget removed from tree'</span>);
+    <span class="cm">// Good place: dispose controllers, cancel timers</span>
+    <span class="kw">super</span>.<span class="fn">dispose</span>();   <span class="cm">// ALWAYS call super last</span>
+  }
+
+  <span class="kw">void</span> <span class="fn">_increment</span>() {
+    <span class="fn">setState</span>(() {     <span class="cm">// tells Flutter: state changed, rebuild build()</span>
+      _count++;       <span class="cm">// change happens INSIDE setState callback</span>
+    });
+  }
+
+  <span class="kw">void</span> <span class="fn">_toggleTheme</span>() => <span class="fn">setState</span>(() => _isDark = !_isDark);
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="fn">print</span>(<span class="str">'build() called — count: $_count'</span>); <span class="cm">// show it rebuilds</span>
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      backgroundColor: _isDark ? <span class="kw">const</span> <span class="tp">Color</span>(<span class="nm">0xFF1E293B</span>) : <span class="tp">Colors</span>.white,
+      appBar: <span class="tp">AppBar</span>(
+        title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Counter'</span>),
+        actions: [
+          <span class="tp">IconButton</span>(
+            icon: <span class="tp">Icon</span>(_isDark ? <span class="tp">Icons</span>.light_mode : <span class="tp">Icons</span>.dark_mode),
+            onPressed: <span class="fn">_toggleTheme</span>,
+          ),
+        ],
+      ),
+      body: <span class="tp">Center</span>(
+        child: <span class="tp">Column</span>(mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center, children: [
+          <span class="tp">Text</span>(<span class="str">'$_count'</span>,
+            style: <span class="tp">TextStyle</span>(fontSize: <span class="nm">72</span>, fontWeight: <span class="tp">FontWeight</span>.bold,
+              color: _isDark ? <span class="tp">Colors</span>.white : <span class="tp">Colors</span>.black)),
+          <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">24</span>),
+          <span class="tp">Row</span>(mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center, children: [
+            <span class="tp">FloatingActionButton</span>(onPressed: () => <span class="fn">setState</span>(() => _count--), child: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.remove)),
+            <span class="kw">const</span> <span class="tp">SizedBox</span>(width: <span class="nm">24</span>),
+            <span class="tp">FloatingActionButton</span>(onPressed: <span class="fn">_increment</span>,             child: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.add)),
+          ]),
+          <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">12</span>),
+          <span class="tp">TextButton</span>(onPressed: () => <span class="fn">setState</span>(() => _count = <span class="nm">0</span>), child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Reset'</span>)),
+        ]),
+      ),
+    );
+  }
+}</pre>
+      <div class="theory-block">
+        <strong>Show in terminal/debug console: print statements from initState, build, dispose</strong>
+        <p>Navigate to the screen → "initState called". Press + → "build() called". Navigate back → "dispose called". This visual proof helps students understand the lifecycle deeply.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:05 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Stopwatch App</div>
+        <ul>
+          <li>Show elapsed seconds (int _seconds = 0)</li>
+          <li>Start button: use Timer.periodic to increment _seconds every 1 second</li>
+          <li>Stop button: cancel the timer</li>
+          <li>Reset button: set _seconds = 0</li>
+          <li>Display formatted time: MM:SS (e.g., "01:45")</li>
+          <li>Dispose the timer in dispose() — very important!</li>
+        </ul>
+        <div class="hint">Import dart:async for Timer. In initState, DON'T start the timer — start only when Start is pressed. In dispose(), call _timer?.cancel() to clean up. Format: <code>'${(_seconds~/60).toString().padLeft(2,'0')}:${(_seconds%60).toString().padLeft(2,'0')}'</code></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-mistake">⚠️</div><h3>Common Mistakes</h3></div>
+      <div class="mistake-box">
+        <div class="m">Changing state variable OUTSIDE setState: <code>_count++; setState((){})</code> — works but wrong pattern. Change INSIDE setState always.</div>
+        <div class="m">Forgetting super.initState() or super.dispose() — subtle bugs can occur</div>
+        <div class="m">Not disposing Timer — memory leak, timer keeps running even after screen is closed</div>
+        <div class="m">"setState() called after dispose()" — classic error when async operation completes after screen closed. Show: always check <code>if (mounted)</code></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> StatefulWidget two-class structure, createState, initState, build, dispose, setState with callback. Theme toggle as real example.<br><strong>Golden rule:</strong> setState tells Flutter to call build() again. Never call setState after dispose(). Always check <code>if (mounted)</code> in async callbacks.</div>
+        <div class="preview">Tomorrow → Forms, TextFormField, Validation, TextEditingController</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 12 -->
+<div class="day">
+  <div class="day-header w3d2">
+    <div class="left"><div class="day-label">Week 3 · Day 2</div><h2>Forms, Validation & TextEditingController</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">User Input</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What is the difference between initState and build?</div>
+        <div class="q">When is dispose() called? What should you put there?</div>
+        <div class="q">What happens if you call setState() after dispose()?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory (0:10 – 0:25)</h3></div>
+      <div class="theory-block">
+        <strong>Form widgets in Flutter — 3 key pieces</strong>
+        <ul>
+          <li><code>Form</code> widget — wraps all fields. Uses GlobalKey to access its state.</li>
+          <li><code>TextFormField</code> — input field with built-in validator support</li>
+          <li><code>GlobalKey&lt;FormState&gt;</code> — lets you call validate() from a button outside the form</li>
+          <li><code>TextEditingController</code> — reads the text typed by user. Must be disposed.</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <strong>Validation flow:</strong>
+        <ul>
+          <li>User taps Submit → <code>_formKey.currentState!.validate()</code> is called</li>
+          <li>Flutter calls each field's <code>validator</code> function</li>
+          <li>If any returns a non-null String → shows error, returns false</li>
+          <li>If all return null → validation passed, returns true</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code: Complete Login Form (0:25 – 1:05)</h3></div>
+      <div class="code-title">Production-ready Login Form</div>
+      <pre><span class="kw">class</span> <span class="tp">LoginScreen</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> {
+  <span class="kw">const</span> <span class="tp">LoginScreen</span>({<span class="kw">super</span>.key});
+  <span class="kw">@override</span>
+  <span class="tp">State</span>&lt;<span class="tp">LoginScreen</span>&gt; <span class="fn">createState</span>() => <span class="tp">_LoginScreenState</span>();
+}
+
+<span class="kw">class</span> <span class="tp">_LoginScreenState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">LoginScreen</span>&gt; {
+  <span class="kw">final</span> _formKey        = <span class="tp">GlobalKey</span>&lt;<span class="tp">FormState</span>&gt;();
+  <span class="kw">final</span> _emailCtrl      = <span class="tp">TextEditingController</span>();
+  <span class="kw">final</span> _passwordCtrl   = <span class="tp">TextEditingController</span>();
+  <span class="tp">bool</span> _showPass        = <span class="kw">false</span>;
+  <span class="tp">bool</span> _loading         = <span class="kw">false</span>;
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">dispose</span>() {
+    _emailCtrl.<span class="fn">dispose</span>();     <span class="cm">// MUST dispose — memory leak if not</span>
+    _passwordCtrl.<span class="fn">dispose</span>();
+    <span class="kw">super</span>.<span class="fn">dispose</span>();
+  }
+
+  <span class="kw">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">_submit</span>() <span class="kw">async</span> {
+    <span class="kw">if</span> (!_formKey.currentState!.<span class="fn">validate</span>()) <span class="kw">return</span>; <span class="cm">// stop if invalid</span>
+    <span class="fn">setState</span>(() => _loading = <span class="kw">true</span>);
+    <span class="kw">await</span> <span class="tp">Future</span>.<span class="fn">delayed</span>(<span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">2</span>)); <span class="cm">// simulate API</span>
+    <span class="kw">if</span> (!mounted) <span class="kw">return</span>;                             <span class="cm">// check before setState</span>
+    <span class="fn">setState</span>(() => _loading = <span class="kw">false</span>);
+    <span class="tp">ScaffoldMessenger</span>.of(context).<span class="fn">showSnackBar</span>(
+      <span class="kw">const</span> <span class="tp">SnackBar</span>(content: <span class="tp">Text</span>(<span class="str">'Login successful!'</span>), backgroundColor: <span class="tp">Colors</span>.green),
+    );
+  }
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      body: <span class="tp">SafeArea</span>(
+        child: <span class="tp">SingleChildScrollView</span>(
+          padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">24</span>),
+          child: <span class="tp">Form</span>(
+            key: _formKey,
+            child: <span class="tp">Column</span>(crossAxisAlignment: <span class="tp">CrossAxisAlignment</span>.stretch, children: [
+              <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">60</span>),
+              <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Welcome Back'</span>, style: <span class="tp">TextStyle</span>(fontSize: <span class="nm">28</span>, fontWeight: <span class="tp">FontWeight</span>.bold)),
+              <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">32</span>),
+
+              <span class="cm">// Email field</span>
+              <span class="tp">TextFormField</span>(
+                controller: _emailCtrl,
+                keyboardType: <span class="tp">TextInputType</span>.emailAddress,
+                decoration: <span class="kw">const</span> <span class="tp">InputDecoration</span>(
+                  labelText: <span class="str">'Email'</span>,
+                  prefixIcon: <span class="tp">Icon</span>(<span class="tp">Icons</span>.email_outlined),
+                  border: <span class="tp">OutlineInputBorder</span>(),
+                ),
+                validator: (v) {
+                  <span class="kw">if</span> (v == <span class="kw">null</span> || v.isEmpty)     <span class="kw">return</span> <span class="str">'Email is required'</span>;
+                  <span class="kw">if</span> (!v.contains(<span class="str">'@'</span>))           <span class="kw">return</span> <span class="str">'Enter a valid email'</span>;
+                  <span class="kw">return null</span>; <span class="cm">// null = passed!</span>
+                },
+              ),
+              <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">16</span>),
+
+              <span class="cm">// Password field</span>
+              <span class="tp">TextFormField</span>(
+                controller: _passwordCtrl,
+                obscureText: !_showPass,
+                decoration: <span class="tp">InputDecoration</span>(
+                  labelText: <span class="str">'Password'</span>,
+                  prefixIcon: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.lock_outlined),
+                  border: <span class="kw">const</span> <span class="tp">OutlineInputBorder</span>(),
+                  suffixIcon: <span class="tp">IconButton</span>(
+                    icon: <span class="tp">Icon</span>(_showPass ? <span class="tp">Icons</span>.visibility_off : <span class="tp">Icons</span>.visibility),
+                    onPressed: () => <span class="fn">setState</span>(() => _showPass = !_showPass),
+                  ),
+                ),
+                validator: (v) {
+                  <span class="kw">if</span> (v == <span class="kw">null</span> || v.isEmpty) <span class="kw">return</span> <span class="str">'Password is required'</span>;
+                  <span class="kw">if</span> (v.length < <span class="nm">6</span>)           <span class="kw">return</span> <span class="str">'Minimum 6 characters'</span>;
+                  <span class="kw">return null</span>;
+                },
+              ),
+              <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">24</span>),
+
+              <span class="cm">// Submit button with loading state</span>
+              <span class="tp">SizedBox</span>(
+                height: <span class="nm">52</span>,
+                child: <span class="tp">ElevatedButton</span>(
+                  onPressed: _loading ? <span class="kw">null</span> : <span class="fn">_submit</span>,
+                  style: <span class="tp">ElevatedButton</span>.<span class="fn">styleFrom</span>(
+                    backgroundColor: <span class="tp">Colors</span>.indigo,
+                    shape: <span class="tp">RoundedRectangleBorder</span>(borderRadius: <span class="tp">BorderRadius</span>.circular(<span class="nm">12</span>)),
+                  ),
+                  child: _loading
+                    ? <span class="kw">const</span> <span class="tp">SizedBox</span>(width: <span class="nm">24</span>, height: <span class="nm">24</span>,
+                        child: <span class="tp">CircularProgressIndicator</span>(color: <span class="tp">Colors</span>.white, strokeWidth: <span class="nm">2</span>))
+                    : <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Login'</span>, style: <span class="tp">TextStyle</span>(fontSize: <span class="nm">16</span>, color: <span class="tp">Colors</span>.white)),
+                ),
+              ),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}</pre>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:05 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Registration Form</div>
+        <ul>
+          <li>Fields: Full Name, Email, Phone (10 digits), Password, Confirm Password</li>
+          <li>Validation: Name (required, min 3 chars), Email (required, valid format), Phone (exactly 10 digits), Password (min 8, must have uppercase + number), Confirm Password (must match Password)</li>
+          <li>Show password strength: Weak / Medium / Strong as user types</li>
+          <li>Submit button disabled while loading</li>
+          <li>On success: show SnackBar "Registered Successfully!"</li>
+        </ul>
+        <div class="hint">For confirm password validation, read the password controller value: <code>if (v != _passwordCtrl.text) return 'Passwords do not match'</code>. For phone: <code>if (v!.length != 10 || int.tryParse(v) == null)</code>.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-mistake">⚠️</div><h3>Common Mistakes</h3></div>
+      <div class="mistake-box">
+        <div class="m">Not wrapping fields in a Form widget — validator won't work without Form + GlobalKey</div>
+        <div class="m">Validator returning empty string "" instead of null for success — must return null for pass</div>
+        <div class="m">Forgetting to dispose TextEditingController — memory leak every screen navigation</div>
+        <div class="m">Accessing _emailCtrl.text before the controller is attached to a field — gives empty string</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> Form, GlobalKey, TextFormField, validator (return null=pass, String=fail), TextEditingController, obscureText toggle, loading state on submit button.<br><strong>Key rule:</strong> Validator returns null for success, a String message for failure. Always dispose controllers in dispose().</div>
+        <div class="preview">Tomorrow → Navigation: push, pop, named routes, passing data between screens</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 13 -->
+<div class="day">
+  <div class="day-header w3d3">
+    <div class="left"><div class="day-label">Week 3 · Day 3</div><h2>Navigation — Screens, Routes & Data Passing</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Screen Navigation</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What does validator return when validation PASSES? When it FAILS?</div>
+        <div class="q">Why must we dispose TextEditingController?</div>
+        <div class="q">What does GlobalKey&lt;FormState&gt; allow you to do?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory (0:10 – 0:25)</h3></div>
+      <div class="theory-block">
+        <strong>Navigator — the screen stack</strong>
+        <ul>
+          <li>Flutter uses a stack of screens. push = add on top. pop = remove top.</li>
+          <li>Like a stack of papers: you always see the top one. Pop removes it to reveal the one below.</li>
+          <li>Named routes: define routes in MaterialApp → navigate by name from anywhere</li>
+          <li>After login: use pushReplacement so user can't go back to login screen</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:25 – 1:05)</h3></div>
+      <div class="code-title">2-Screen App: Product List → Product Detail</div>
+      <pre><span class="cm">// ── Model ────────────────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">Product</span> {
+  <span class="kw">final</span> <span class="tp">int</span>    id;
+  <span class="kw">final</span> <span class="tp">String</span> name, description;
+  <span class="kw">final</span> <span class="tp">double</span> price;
+  <span class="kw">const</span> <span class="tp">Product</span>({<span class="kw">required</span> <span class="kw">this</span>.id, <span class="kw">required</span> <span class="kw">this</span>.name,
+    <span class="kw">required</span> <span class="kw">this</span>.description, <span class="kw">required</span> <span class="kw">this</span>.price});
+}
+
+<span class="cm">// ── Screen 1: Product List ───────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">ProductListScreen</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">ProductListScreen</span>({<span class="kw">super</span>.key});
+
+  <span class="kw">static</span> <span class="kw">final</span> _products = [
+    <span class="kw">const</span> <span class="tp">Product</span>(id: <span class="nm">1</span>, name: <span class="str">'Phone'</span>,  description: <span class="str">'Latest smartphone'</span>, price: <span class="nm">25000</span>),
+    <span class="kw">const</span> <span class="tp">Product</span>(id: <span class="nm">2</span>, name: <span class="str">'Laptop'</span>, description: <span class="str">'Pro laptop for devs'</span>, price: <span class="nm">75000</span>),
+    <span class="kw">const</span> <span class="tp">Product</span>(id: <span class="nm">3</span>, name: <span class="str">'Watch'</span>,  description: <span class="str">'Smart fitness watch'</span>, price: <span class="nm">12000</span>),
+  ];
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Products'</span>)),
+      body: <span class="tp">ListView</span>.<span class="fn">builder</span>(
+        itemCount: _products.length,
+        itemBuilder: (ctx, i) {
+          <span class="kw">final</span> p = _products[i];
+          <span class="kw">return</span> <span class="tp">ListTile</span>(
+            title: <span class="tp">Text</span>(p.name),
+            subtitle: <span class="tp">Text</span>(<span class="str">'₹${p.price}'</span>),
+            trailing: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.arrow_forward_ios),
+            onTap: () {
+              <span class="cm">// Method 1: Direct push (anonymous route)</span>
+              <span class="tp">Navigator</span>.<span class="fn">push</span>(ctx, <span class="tp">MaterialPageRoute</span>(
+                builder: (_) => <span class="tp">ProductDetailScreen</span>(product: p),
+              ));
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+<span class="cm">// ── Screen 2: Product Detail ─────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">ProductDetailScreen</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">final</span> <span class="tp">Product</span> product;
+  <span class="kw">const</span> <span class="tp">ProductDetailScreen</span>({<span class="kw">super</span>.key, <span class="kw">required</span> <span class="kw">this</span>.product});
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="tp">Text</span>(product.name)),
+      body: <span class="tp">Padding</span>(
+        padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">16</span>),
+        child: <span class="tp">Column</span>(crossAxisAlignment: <span class="tp">CrossAxisAlignment</span>.start, children: [
+          <span class="tp">Text</span>(product.name, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">24</span>, fontWeight: <span class="tp">FontWeight</span>.bold)),
+          <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">8</span>),
+          <span class="tp">Text</span>(product.description, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(color: <span class="tp">Colors</span>.grey)),
+          <span class="kw">const</span> <span class="tp">Spacer</span>(),
+          <span class="tp">Text</span>(<span class="str">'₹${product.price}'</span>, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">28</span>, color: <span class="tp">Colors</span>.green, fontWeight: <span class="tp">FontWeight</span>.bold)),
+          <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">12</span>),
+          <span class="tp">SizedBox</span>(width: <span class="kw">double</span>.infinity, height: <span class="nm">52</span>,
+            child: <span class="tp">ElevatedButton</span>(
+              onPressed: () {
+                <span class="tp">Navigator</span>.<span class="fn">pop</span>(context);   <span class="cm">// go back</span>
+                <span class="cm">// OR: Navigator.pop(context, 'added'); to return data</span>
+              },
+              child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Add to Cart'</span>),
+            )),
+        ]),
+      ),
+    );
+  }
+}
+
+<span class="cm">// ── Method 2: Named routes (in MaterialApp) ──────────────────</span>
+<span class="tp">MaterialApp</span>(
+  initialRoute: <span class="str">'/'</span>,
+  routes: {
+    <span class="str">'/'</span>       : (_) => <span class="kw">const</span> <span class="tp">ProductListScreen</span>(),
+    <span class="str">'/login'</span>  : (_) => <span class="kw">const</span> <span class="tp">LoginScreen</span>(),
+  },
+)
+<span class="cm">// Navigate: Navigator.pushNamed(context, '/login');</span>
+<span class="cm">// Replace:  Navigator.pushReplacementNamed(context, '/home');</span>
+<span class="cm">// Clear:    Navigator.pushNamedAndRemoveUntil(context, '/home', (_) => false);</span></pre>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:05 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Quiz App with 3 Screens</div>
+        <ul>
+          <li>Screen 1 (Home): App title, high score display, "Start Quiz" button</li>
+          <li>Screen 2 (Quiz): Current question, 4 answer buttons, question counter (Q 3/10), score</li>
+          <li>Screen 3 (Result): Final score, grade, "Play Again" button</li>
+          <li>Pass score between screens using constructor params</li>
+          <li>Play Again → pushReplacement back to Home (or restart quiz)</li>
+        </ul>
+        <div class="hint">Pass data forward: <code>Navigator.push(ctx, MaterialPageRoute(builder: (_) => ResultScreen(score: _score)))</code>. ResultScreen receives score in constructor.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> Navigator push/pop, MaterialPageRoute, passing data via constructor, named routes, pushReplacement, pushNamedAndRemoveUntil.<br><strong>Key rule:</strong> Use push when user should be able to go back. Use pushReplacement when they shouldn't (after login).</div>
+        <div class="preview">Tomorrow → ListView.builder, GridView, Search Filter pattern</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 14 -->
+<div class="day">
+  <div class="day-header w3d4">
+    <div class="left"><div class="day-label">Week 3 · Day 4</div><h2>ListView, GridView & Search Filter</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Scrollable Lists</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What is the difference between Navigator.push and Navigator.pushReplacement?</div>
+        <div class="q">How do you pass data from Screen A to Screen B?</div>
+        <div class="q">What does Navigator.pop(context, value) do?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory (0:10 – 0:20)</h3></div>
+      <div class="theory-block">
+        <strong>ListView.builder — why it's critical for performance</strong>
+        <p>Regular ListView builds ALL items at once. ListView.builder builds only visible items. For 1000 contacts, ListView creates 1000 widgets. ListView.builder creates ~15 (those on screen). Always use .builder for any list with more than 20 items.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:20 – 1:05)</h3></div>
+      <div class="code-title">Contacts List with Search + Grid View</div>
+      <pre><span class="kw">class</span> <span class="tp">ContactsScreen</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> {
+  <span class="kw">const</span> <span class="tp">ContactsScreen</span>({<span class="kw">super</span>.key});
+  <span class="kw">@override</span>
+  <span class="tp">State</span>&lt;<span class="tp">ContactsScreen</span>&gt; <span class="fn">createState</span>() => <span class="tp">_ContactsScreenState</span>();
+}
+
+<span class="kw">class</span> <span class="tp">_ContactsScreenState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">ContactsScreen</span>&gt; {
+  <span class="kw">final</span> <span class="tp">List</span>&lt;<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">String</span>&gt;&gt; _all = [
+    {<span class="str">'name'</span>: <span class="str">'Amit Sharma'</span>,   <span class="str">'phone'</span>: <span class="str">'9876543210'</span>},
+    {<span class="str">'name'</span>: <span class="str">'Priya Mehta'</span>,   <span class="str">'phone'</span>: <span class="str">'9123456789'</span>},
+    {<span class="str">'name'</span>: <span class="str">'Raj Patel'</span>,     <span class="str">'phone'</span>: <span class="str">'9988776655'</span>},
+    {<span class="str">'name'</span>: <span class="str">'Sunita Singh'</span>,  <span class="str">'phone'</span>: <span class="str">'9000112233'</span>},
+    {<span class="str">'name'</span>: <span class="str">'Vikram Rao'</span>,    <span class="str">'phone'</span>: <span class="str">'9111222333'</span>},
+  ];
+
+  <span class="tp">List</span>&lt;<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">String</span>&gt;&gt; _filtered = [];
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">initState</span>() {
+    <span class="kw">super</span>.<span class="fn">initState</span>();
+    _filtered = _all;  <span class="cm">// show all initially</span>
+  }
+
+  <span class="kw">void</span> <span class="fn">_search</span>(<span class="tp">String</span> query) {
+    <span class="fn">setState</span>(() {
+      _filtered = _all
+        .<span class="fn">where</span>((c) => c[<span class="str">'name'</span>]!.toLowerCase().<span class="fn">contains</span>(query.toLowerCase()))
+        .<span class="fn">toList</span>();
+    });
+  }
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Contacts'</span>)),
+      body: <span class="tp">Column</span>(children: [
+        <span class="tp">Padding</span>(
+          padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">12</span>),
+          child: <span class="tp">TextField</span>(
+            onChanged: <span class="fn">_search</span>,
+            decoration: <span class="kw">const</span> <span class="tp">InputDecoration</span>(
+              hintText: <span class="str">'Search by name...'</span>,
+              prefixIcon: <span class="tp">Icon</span>(<span class="tp">Icons</span>.search),
+              border: <span class="tp">OutlineInputBorder</span>(),
+              contentPadding: <span class="tp">EdgeInsets</span>.symmetric(vertical: <span class="nm">0</span>),
+            ),
+          ),
+        ),
+        <span class="tp">Expanded</span>(
+          child: _filtered.isEmpty
+            ? <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">Text</span>(<span class="str">'No contacts found'</span>)) <span class="cm">// empty state</span>
+            : <span class="tp">ListView</span>.<span class="fn">builder</span>(
+                itemCount: _filtered.length,
+                itemBuilder: (_, i) {
+                  <span class="kw">final</span> c = _filtered[i];
+                  <span class="kw">return</span> <span class="tp">ListTile</span>(
+                    leading: <span class="tp">CircleAvatar</span>(child: <span class="tp">Text</span>(c[<span class="str">'name'</span>]![<span class="nm">0</span>])),
+                    title: <span class="tp">Text</span>(c[<span class="str">'name'</span>]!),
+                    subtitle: <span class="tp">Text</span>(c[<span class="str">'phone'</span>]!),
+                    trailing: <span class="tp">IconButton</span>(
+                      icon: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.phone, color: <span class="tp">Colors</span>.green),
+                      onPressed: () {},
+                    ),
+                  );
+                },
+              ),
+        ),
+      ]),
+    );
+  }
+}</pre>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:05 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Add GridView + Pull-to-Refresh</div>
+        <ul>
+          <li>Add a toggle button in AppBar: "List View" ↔ "Grid View"</li>
+          <li>When grid: show contacts as CircleAvatar cards in GridView.builder (2 columns)</li>
+          <li>When list: show the ListView from class demo</li>
+          <li>Wrap ListView/GridView in RefreshIndicator → onRefresh: add a new fake contact</li>
+          <li>Swipe down → new contact appears in the list</li>
+        </ul>
+        <div class="hint">Use a bool <code>_isGrid</code> state variable. In body, show GridView or ListView based on _isGrid. For RefreshIndicator, the onRefresh callback must return a Future: <code>onRefresh: () async { setState(() { _all.add({...}); _filtered = _all; }); }</code></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> ListView.builder, GridView.builder, empty state handling, search filter with .where(), RefreshIndicator.<br><strong>Key rule:</strong> Always use .builder variants for dynamic data. Always handle the empty state — never show a blank screen.</div>
+        <div class="preview">Tomorrow → UI Polish: SnackBar, AlertDialog, BottomSheet, Loading Indicators</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 15 -->
+<div class="day">
+  <div class="day-header w3d5">
+    <div class="left"><div class="day-label">Week 3 · Day 5</div><h2>UI Polish — SnackBar, Dialog, BottomSheet & Loading</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">UX Components</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What is the difference between ListView and ListView.builder?</div>
+        <div class="q">How do you implement a search filter on a list? What method do you use?</div>
+        <div class="q">What does RefreshIndicator do?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:10 – 1:00)</h3></div>
+      <div class="code-title">All UX Feedback Widgets</div>
+      <pre><span class="cm">// ── SnackBar ──────────────────────────────────────────────────</span>
+<span class="tp">ElevatedButton</span>(
+  onPressed: () {
+    <span class="tp">ScaffoldMessenger</span>.of(context).<span class="fn">showSnackBar</span>(
+      <span class="tp">SnackBar</span>(
+        content: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Item deleted!'</span>),
+        backgroundColor: <span class="tp">Colors</span>.red,
+        duration: <span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">3</span>),
+        action: <span class="tp">SnackBarAction</span>(
+          label: <span class="str">'UNDO'</span>,
+          textColor: <span class="tp">Colors</span>.white,
+          onPressed: () { <span class="cm">/* undo logic */</span> },
+        ),
+      ),
+    );
+  },
+  child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Delete'</span>),
+),
+
+<span class="cm">// ── AlertDialog ───────────────────────────────────────────────</span>
+<span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">_showDeleteDialog</span>() <span class="kw">async</span> {
+  <span class="kw">final</span> confirmed = <span class="kw">await</span> <span class="fn">showDialog</span>&lt;<span class="tp">bool</span>&gt;(
+    context: context,
+    builder: (ctx) => <span class="tp">AlertDialog</span>(
+      title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Delete Contact?'</span>),
+      content: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'This cannot be undone.'</span>),
+      actions: [
+        <span class="tp">TextButton</span>(
+          onPressed: () => <span class="tp">Navigator</span>.<span class="fn">pop</span>(ctx, <span class="kw">false</span>),
+          child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Cancel'</span>),
+        ),
+        <span class="tp">ElevatedButton</span>(
+          onPressed: () => <span class="tp">Navigator</span>.<span class="fn">pop</span>(ctx, <span class="kw">true</span>),
+          style: <span class="tp">ElevatedButton</span>.<span class="fn">styleFrom</span>(backgroundColor: <span class="tp">Colors</span>.red),
+          child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Delete'</span>, style: <span class="tp">TextStyle</span>(color: <span class="tp">Colors</span>.white)),
+        ),
+      ],
+    ),
+  );
+  <span class="kw">if</span> (confirmed == <span class="kw">true</span>) {
+    <span class="cm">// do delete</span>
+  }
+}
+
+<span class="cm">// ── Modal BottomSheet ─────────────────────────────────────────</span>
+<span class="tp">void</span> <span class="fn">_showSortOptions</span>() {
+  <span class="fn">showModalBottomSheet</span>(
+    context: context,
+    shape: <span class="kw">const</span> <span class="tp">RoundedRectangleBorder</span>(
+      borderRadius: <span class="tp">BorderRadius</span>.vertical(top: <span class="tp">Radius</span>.circular(<span class="nm">20</span>)),
+    ),
+    builder: (_) => <span class="tp">Column</span>(mainAxisSize: <span class="tp">MainAxisSize</span>.min, children: [
+      <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">8</span>),
+      <span class="kw">const</span> <span class="tp">ListTile</span>(leading: <span class="tp">Icon</span>(<span class="tp">Icons</span>.sort_by_alpha), title: <span class="tp">Text</span>(<span class="str">'Sort A to Z'</span>)),
+      <span class="kw">const</span> <span class="tp">ListTile</span>(leading: <span class="tp">Icon</span>(<span class="tp">Icons</span>.access_time),  title: <span class="tp">Text</span>(<span class="str">'Sort by Recent'</span>)),
+      <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">16</span>),
+    ]),
+  );
+}
+
+<span class="cm">// ── Loading Overlay ───────────────────────────────────────────</span>
+<span class="kw">if</span> (_loading) ...[
+  <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">20</span>),
+  <span class="kw">const</span> <span class="tp">CircularProgressIndicator</span>(),
+  <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">8</span>),
+  <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Loading...'</span>, style: <span class="tp">TextStyle</span>(color: <span class="tp">Colors</span>.grey)),
+],</pre>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task + Weekend Assignment (1:00 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Weekend Assignment: Multi-Screen Quiz App</div>
+        <ul>
+          <li>10 static questions with 4 options each</li>
+          <li>Score tracking with setState</li>
+          <li>Each answer: correct = green SnackBar + auto-advance after 1 sec</li>
+          <li>Wrong = red SnackBar showing correct answer + auto-advance after 1 sec</li>
+          <li>Progress bar showing current question (LinearProgressIndicator)</li>
+          <li>Quit mid-quiz: show AlertDialog "Are you sure you want to quit?"</li>
+          <li>Result screen with grade and "Play Again" button</li>
+        </ul>
+        <div class="hint">Use Future.delayed(Duration(seconds: 1), () { if (mounted) setState(() { _nextQuestion(); }); }) for auto-advance. Use _isAnswered bool to disable buttons after first tap.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Week 3 Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Week 3 Complete:</strong> StatefulWidget lifecycle, setState, forms+validation, navigation (push/pop/named), ListView.builder, GridView, search filter, SnackBar, AlertDialog, BottomSheet, loading indicators.<br><strong>Weekend:</strong> Build full Quiz App — 3 screens, SnackBars, AlertDialog, Progress bar.</div>
+        <div class="preview">Monday → Async Dart: Future, async/await, then/catchError</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════ WEEK 4 ══════════════════════ -->
+<div class="week-divider">▸ Week 4 — Async Dart + API Integration</div>
+
+<!-- DAY 16 -->
+<div class="day">
+  <div class="day-header w4d1">
+    <div class="left"><div class="day-label">Week 4 · Day 1</div><h2>Async Dart — Future, async/await, Event Loop</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Asynchronous Dart</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up + Weekend Review (0:00 – 0:15)</h3></div>
+      <div class="warm-box">
+        <div class="q">Ask students to demo their Quiz App. Focus on: Does the SnackBar show correctly? Does auto-advance work?</div>
+        <div class="q">What does showDialog return? How do you get the result the user chose?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory (0:15 – 0:30)</h3></div>
+      <div class="theory-block">
+        <strong>Why async? The single thread problem.</strong>
+        <ul>
+          <li>Dart runs on ONE thread. If you do a 3-second network call synchronously, the UI freezes for 3 seconds. The app feels broken.</li>
+          <li>Async lets the thread continue drawing the UI while waiting for the slow operation to complete in the background.</li>
+          <li>A Future is a "promise": "I'll give you the value eventually — go do other things meanwhile."</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <strong>Real-world analogy (use in class)</strong>
+        <p>Ordering food at a restaurant. You order (start the Future), waiter goes to kitchen (background work). You don't sit frozen staring at the kitchen — you talk with friends (UI continues). When food arrives (Future completes), waiter brings it to you (callback runs).</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:30 – 1:05)</h3></div>
+      <div class="code-title">Future demo — sequential vs parallel</div>
+      <pre><span class="kw">import</span> <span class="str">'dart:async'</span>;
+
+<span class="cm">// Simulate slow operations</span>
+<span class="tp">Future</span>&lt;<span class="tp">String</span>&gt; <span class="fn">fetchUserName</span>() <span class="kw">async</span> {
+  <span class="kw">await</span> <span class="tp">Future</span>.<span class="fn">delayed</span>(<span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">2</span>));
+  <span class="kw">return</span> <span class="str">'rahul_dev'</span>;
+}
+
+<span class="tp">Future</span>&lt;<span class="tp">List</span>&lt;<span class="tp">String</span>&gt;&gt; <span class="fn">fetchOrders</span>() <span class="kw">async</span> {
+  <span class="kw">await</span> <span class="tp">Future</span>.<span class="fn">delayed</span>(<span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">2</span>));
+  <span class="kw">return</span> [<span class="str">'Order #101'</span>, <span class="str">'Order #102'</span>];
+}
+
+<span class="kw">void</span> <span class="fn">main</span>() <span class="kw">async</span> {
+  <span class="fn">print</span>(<span class="str">'App started — this runs IMMEDIATELY'</span>);
+
+  <span class="cm">// Sequential — 4 seconds total (2+2)</span>
+  <span class="kw">final</span> name   = <span class="kw">await</span> <span class="fn">fetchUserName</span>();  <span class="cm">// waits 2s</span>
+  <span class="kw">final</span> orders = <span class="kw">await</span> <span class="fn">fetchOrders</span>();   <span class="cm">// waits 2 more</span>
+  <span class="fn">print</span>(<span class="str">'Sequential: $name, $orders'</span>);
+
+  <span class="cm">// Parallel — 2 seconds total (both run at same time)</span>
+  <span class="kw">final</span> results = <span class="kw">await</span> <span class="tp">Future</span>.<span class="fn">wait</span>([<span class="fn">fetchUserName</span>(), <span class="fn">fetchOrders</span>()]);
+  <span class="fn">print</span>(<span class="str">'Parallel: ${results[0]}, ${results[1]}'</span>);
+
+  <span class="cm">// Error handling with try/catch</span>
+  <span class="kw">try</span> {
+    <span class="kw">final</span> user = <span class="kw">await</span> <span class="fn">fetchUserName</span>();
+    <span class="fn">print</span>(<span class="str">'Got user: $user'</span>);
+  } <span class="kw">on</span> <span class="tp">TimeoutException</span> {
+    <span class="fn">print</span>(<span class="str">'Request timed out!'</span>);
+  } <span class="kw">catch</span> (e) {
+    <span class="fn">print</span>(<span class="str">'Error: $e'</span>);
+  }
+}</pre>
+      <div class="code-title">In Flutter — show async in a StatefulWidget</div>
+      <pre><span class="kw">class</span> <span class="tp">_DataScreenState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">DataScreen</span>&gt; {
+  <span class="tp">String?</span> _data;
+  <span class="tp">bool</span>   _loading = <span class="kw">false</span>;
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">initState</span>() {
+    <span class="kw">super</span>.<span class="fn">initState</span>();
+    <span class="fn">_load</span>();  <span class="cm">// call async function from initState</span>
+  }
+
+  <span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">_load</span>() <span class="kw">async</span> {
+    <span class="fn">setState</span>(() => _loading = <span class="kw">true</span>);
+    <span class="kw">final</span> name = <span class="kw">await</span> <span class="fn">fetchUserName</span>();
+    <span class="kw">if</span> (!mounted) <span class="kw">return</span>;           <span class="cm">// IMPORTANT: check after await</span>
+    <span class="fn">setState</span>(() { _data = name; _loading = <span class="kw">false</span>; });
+  }
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">if</span> (_loading) <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">CircularProgressIndicator</span>());
+    <span class="kw">return</span> <span class="tp">Center</span>(child: <span class="tp">Text</span>(<span class="str">'User: ${_data ?? "none"}'</span>));
+  }
+}</pre>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:05 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Dashboard Loader</div>
+        <ul>
+          <li>3 simulated async functions: fetchProfile() (1s), fetchPosts() (2s), fetchNotifications() (1.5s)</li>
+          <li>Load all 3 in PARALLEL using Future.wait</li>
+          <li>Show loading spinner while waiting, then show all data</li>
+          <li>Add a "Refresh" button that re-fetches all 3</li>
+          <li>Add try/catch — simulate an error (throw Exception) in one function and show error message in UI</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> Future, async/await, sequential vs parallel (Future.wait), try/catch for async errors, if (mounted) check after await.<br><strong>Key rule:</strong> ALWAYS check <code>if (!mounted) return</code> after any await in a State method.</div>
+        <div class="preview">Tomorrow → HTTP package: real API calls, GET/POST, status codes</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 17 -->
+<div class="day">
+  <div class="day-header w4d2">
+    <div class="left"><div class="day-label">Week 4 · Day 2</div><h2>HTTP Requests — Real API Calls</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">API Integration</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What is a Future? What does async/await do?</div>
+        <div class="q">What is the difference between sequential awaits and Future.wait?</div>
+        <div class="q">Why do we check <code>if (!mounted)</code> after an await?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory (0:10 – 0:25)</h3></div>
+      <div class="theory-block">
+        <strong>Before coding: Test the API in Postman first!</strong>
+        <ul>
+          <li>Open Postman → GET https://jsonplaceholder.typicode.com/users</li>
+          <li>Show the JSON response — students see what they'll receive</li>
+          <li>Stress: "In real companies, the backend developer gives you the API docs. You test it in Postman first, THEN write Flutter code."</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <strong>HTTP status codes — know these</strong>
+        <ul>
+          <li>200 OK — success. 201 Created — new resource created.</li>
+          <li>400 Bad Request — you sent wrong data. 401 Unauthorized — not logged in.</li>
+          <li>404 Not Found — wrong URL. 500 Server Error — backend bug.</li>
+          <li><strong>Important:</strong> The http package does NOT throw for 4xx/5xx. Always check statusCode!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:25 – 1:05)</h3></div>
+      <div class="theory-block"><strong>Step 1: Add to pubspec.yaml:</strong> <code>http: ^1.2.0</code> then <code>flutter pub get</code></div>
+      <div class="code-title">User List from JSONPlaceholder API</div>
+      <pre><span class="kw">import</span> <span class="str">'dart:convert'</span>;
+<span class="kw">import</span> <span class="str">'package:http/http.dart'</span> <span class="kw">as</span> http;
+<span class="kw">import</span> <span class="str">'package:flutter/material.dart'</span>;
+
+<span class="cm">// ── 1. Model class ────────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">User</span> {
+  <span class="kw">final</span> <span class="tp">int</span>    id;
+  <span class="kw">final</span> <span class="tp">String</span> name, email, phone;
+
+  <span class="kw">const</span> <span class="tp">User</span>({<span class="kw">required</span> <span class="kw">this</span>.id, <span class="kw">required</span> <span class="kw">this</span>.name,
+    <span class="kw">required</span> <span class="kw">this</span>.email, <span class="kw">required</span> <span class="kw">this</span>.phone});
+
+  <span class="cm">// Factory: JSON map → User object</span>
+  <span class="kw">factory</span> <span class="tp">User</span>.<span class="fn">fromJson</span>(<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="kw">dynamic</span>&gt; json) {
+    <span class="kw">return</span> <span class="tp">User</span>(
+      id:    json[<span class="str">'id'</span>]    <span class="kw">as</span> <span class="tp">int</span>,
+      name:  json[<span class="str">'name'</span>]  <span class="kw">as</span> <span class="tp">String</span>,
+      email: json[<span class="str">'email'</span>] <span class="kw">as</span> <span class="tp">String</span>,
+      phone: json[<span class="str">'phone'</span>] <span class="kw">as</span> <span class="tp">String</span>,
+    );
+  }
+}
+
+<span class="cm">// ── 2. Service class ──────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">UserService</span> {
+  <span class="kw">static</span> <span class="kw">const</span> _base = <span class="str">'https://jsonplaceholder.typicode.com'</span>;
+
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">List</span>&lt;<span class="tp">User</span>&gt;&gt; <span class="fn">fetchUsers</span>() <span class="kw">async</span> {
+    <span class="kw">final</span> res = <span class="kw">await</span> http
+      .<span class="fn">get</span>(<span class="tp">Uri</span>.<span class="fn">parse</span>(<span class="str">'$_base/users'</span>))
+      .<span class="fn">timeout</span>(<span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">10</span>));
+
+    <span class="kw">if</span> (res.statusCode != <span class="nm">200</span>) {           <span class="cm">// ALWAYS check status code!</span>
+      <span class="kw">throw</span> <span class="tp">Exception</span>(<span class="str">'Failed: ${res.statusCode}'</span>);
+    }
+
+    <span class="kw">final</span> <span class="tp">List</span>&lt;<span class="kw">dynamic</span>&gt; data = <span class="fn">jsonDecode</span>(res.body);
+    <span class="kw">return</span> data.<span class="fn">map</span>((json) => <span class="tp">User</span>.<span class="fn">fromJson</span>(json)).<span class="fn">toList</span>();
+  }
+}
+
+<span class="cm">// ── 3. Screen ─────────────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">UserListScreen</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> {
+  <span class="kw">const</span> <span class="tp">UserListScreen</span>({<span class="kw">super</span>.key});
+  <span class="kw">@override</span>
+  <span class="tp">State</span>&lt;<span class="tp">UserListScreen</span>&gt; <span class="fn">createState</span>() => <span class="tp">_UserListScreenState</span>();
+}
+
+<span class="kw">class</span> <span class="tp">_UserListScreenState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">UserListScreen</span>&gt; {
+  <span class="kw">late</span> <span class="tp">Future</span>&lt;<span class="tp">List</span>&lt;<span class="tp">User</span>&gt;&gt; _future;
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">initState</span>() { <span class="kw">super</span>.<span class="fn">initState</span>(); _future = <span class="tp">UserService</span>.<span class="fn">fetchUsers</span>(); }
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Users'</span>)),
+      body: <span class="tp">FutureBuilder</span>&lt;<span class="tp">List</span>&lt;<span class="tp">User</span>&gt;&gt;(
+        future: _future,
+        builder: (_, snap) {
+          <span class="kw">if</span> (snap.connectionState == <span class="tp">ConnectionState</span>.waiting)
+            <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">CircularProgressIndicator</span>());
+          <span class="kw">if</span> (snap.hasError)
+            <span class="kw">return</span> <span class="tp">Center</span>(child: <span class="tp">Text</span>(<span class="str">'Error: ${snap.error}'</span>));
+          <span class="kw">final</span> users = snap.data!;
+          <span class="kw">return</span> <span class="tp">ListView</span>.<span class="fn">builder</span>(
+            itemCount: users.length,
+            itemBuilder: (_, i) => <span class="tp">ListTile</span>(
+              leading: <span class="tp">CircleAvatar</span>(child: <span class="tp">Text</span>(<span class="str">'${users[i].id}'</span>)),
+              title: <span class="tp">Text</span>(users[i].name),
+              subtitle: <span class="tp">Text</span>(users[i].email),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}</pre>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:05 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Fetch and Display Posts</div>
+        <ul>
+          <li>Fetch from: https://jsonplaceholder.typicode.com/posts</li>
+          <li>Create a Post model: id, userId, title, body</li>
+          <li>Show posts in a ListView with userId as CircleAvatar, title in bold, body as subtitle (2 lines max)</li>
+          <li>Add a search bar that filters posts by title</li>
+          <li>Tap a post → detail screen showing full body text</li>
+          <li>Handle all 3 states: loading, error, data</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-mistake">⚠️</div><h3>Common Mistakes</h3></div>
+      <div class="mistake-box">
+        <div class="m">Not checking statusCode: API returns 404 but code tries to parse it as valid JSON → crash</div>
+        <div class="m">Putting Future directly in FutureBuilder instead of storing in initState → new request on every rebuild</div>
+        <div class="m">Forgetting <code>as</code> cast in fromJson: <code>json['id']</code> returns dynamic, must cast to int</div>
+        <div class="m">Forgetting .toList() after .map() — .map() returns an Iterable, not a List</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> http package, GET request, check statusCode, jsonDecode, model.fromJson(), FutureBuilder with all 3 states.<br><strong>Key workflow:</strong> Test in Postman → Create model → Write service → Use FutureBuilder in screen.</div>
+        <div class="preview">Tomorrow → JSON Parsing deep dive + Nested JSON + Model classes</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 18 -->
+<div class="day">
+  <div class="day-header w4d3">
+    <div class="left"><div class="day-label">Week 4 · Day 3</div><h2>JSON Parsing — Model Classes, Nested JSON</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Data Models</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What does jsonDecode return for a JSON object? For a JSON array?</div>
+        <div class="q">Why do we always check response.statusCode before parsing?</div>
+        <div class="q">In fromJson, why do we cast: <code>json['id'] as int</code> instead of just <code>json['id']</code>?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:10 – 1:00)</h3></div>
+      <div class="theory-block">
+        <strong>Show the raw REST Countries JSON first (in Postman/browser), then build the model</strong>
+      </div>
+      <div class="code-title">Nested JSON — REST Countries Model</div>
+      <pre><span class="cm">// API JSON structure (nested objects):
+// { "name": {"common": "India"}, "capital": ["New Delhi"],
+//   "population": 1380004385, "flag": "🇮🇳",
+//   "currencies": {"INR": {"name": "Indian rupee", "symbol": "₹"}},
+//   "languages": {"hin": "Hindi"} }</span>
+
+<span class="kw">class</span> <span class="tp">Country</span> {
+  <span class="kw">final</span> <span class="tp">String</span>  name, flag, region;
+  <span class="kw">final</span> <span class="tp">String?</span> capital;
+  <span class="kw">final</span> <span class="tp">int</span>     population;
+
+  <span class="kw">const</span> <span class="tp">Country</span>({<span class="kw">required</span> <span class="kw">this</span>.name, <span class="kw">required</span> <span class="kw">this</span>.flag,
+    <span class="kw">required</span> <span class="kw">this</span>.region, <span class="kw">required</span> <span class="kw">this</span>.population, <span class="kw">this</span>.capital});
+
+  <span class="kw">factory</span> <span class="tp">Country</span>.<span class="fn">fromJson</span>(<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="kw">dynamic</span>&gt; json) {
+    <span class="cm">// Nested object: json['name']['common']</span>
+    <span class="kw">final</span> nameObj = json[<span class="str">'name'</span>] <span class="kw">as</span> <span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="kw">dynamic</span>&gt;;
+
+    <span class="cm">// Nullable array: capital might not exist or be empty</span>
+    <span class="kw">final</span> capitals = json[<span class="str">'capital'</span>] <span class="kw">as</span> <span class="tp">List</span>?;
+
+    <span class="kw">return</span> <span class="tp">Country</span>(
+      name:       nameObj[<span class="str">'common'</span>] <span class="kw">as</span> <span class="tp">String</span>,
+      flag:       json[<span class="str">'flag'</span>]       <span class="kw">as</span> <span class="tp">String</span>? ?? <span class="str">'🏳'</span>,
+      region:     json[<span class="str">'region'</span>]     <span class="kw">as</span> <span class="tp">String</span>? ?? <span class="str">'Unknown'</span>,
+      population: json[<span class="str">'population'</span>] <span class="kw">as</span> <span class="tp">int</span>? ?? <span class="nm">0</span>,
+      capital:    (capitals != <span class="kw">null</span> && capitals.isNotEmpty)
+                    ? capitals[<span class="nm">0</span>] <span class="kw">as</span> <span class="tp">String</span>
+                    : <span class="kw">null</span>,
+    );
+  }
+}
+
+<span class="cm">// Service</span>
+<span class="kw">class</span> <span class="tp">CountryService</span> {
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Country</span>&gt;&gt; <span class="fn">fetchAll</span>() <span class="kw">async</span> {
+    <span class="kw">final</span> res = <span class="kw">await</span> http.<span class="fn">get</span>(<span class="tp">Uri</span>.<span class="fn">parse</span>(<span class="str">'https://restcountries.com/v3.1/all?fields=name,flag,region,population,capital'</span>));
+    <span class="kw">if</span> (res.statusCode != <span class="nm">200</span>) <span class="kw">throw</span> <span class="tp">Exception</span>(<span class="str">'API error'</span>);
+    <span class="kw">final</span> data = <span class="fn">jsonDecode</span>(res.body) <span class="kw">as</span> <span class="tp">List</span>;
+    <span class="kw">return</span> data.<span class="fn">map</span>((e) => <span class="tp">Country</span>.<span class="fn">fromJson</span>(e)).<span class="fn">toList</span>();
+  }
+}</pre>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:00 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: REST Countries Explorer</div>
+        <ul>
+          <li>Fetch all countries (fields: name, flag, region, population, capital)</li>
+          <li>Show in ListView: flag emoji, name, population (formatted: 1.3B)</li>
+          <li>Search bar filters by country name</li>
+          <li>Tap → detail screen: name, capital, region, population, flag large</li>
+          <li>Add a "Sort by population" button (high to low)</li>
+        </ul>
+        <div class="hint">Format population: if pop > 1000000000 → '${(pop/1e9).toStringAsFixed(1)}B'. Use .sort() on the list with custom comparator.</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> Nested JSON parsing, nullable fields with ?? defaults, List to typed model, safe casting.<br><strong>Pattern to remember:</strong> Always use ?? for nullable fields from API. Never trust an API to always send every field.</div>
+        <div class="preview">Tomorrow → FutureBuilder deep dive: all 4 states + retry pattern</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 19 -->
+<div class="day">
+  <div class="day-header w4d4">
+    <div class="left"><div class="day-label">Week 4 · Day 4</div><h2>FutureBuilder — All States, Retry & StreamBuilder Intro</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Async UI</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What are the 3 states you must handle in FutureBuilder?</div>
+        <div class="q">Why should you never put your Future inside the FutureBuilder's future parameter directly in build()?</div>
+        <div class="q">What is ConnectionState.waiting?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:10 – 1:05)</h3></div>
+      <div class="code-title">Production FutureBuilder with Retry + Empty State</div>
+      <pre><span class="kw">class</span> <span class="tp">_PostsState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">PostsScreen</span>&gt; {
+  <span class="kw">late</span> <span class="tp">Future</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Post</span>&gt;&gt; _future;  <span class="cm">// stored here, NOT in build()</span>
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">initState</span>() { <span class="kw">super</span>.<span class="fn">initState</span>(); _future = <span class="fn">_load</span>(); }
+
+  <span class="tp">Future</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Post</span>&gt;&gt; <span class="fn">_load</span>() => <span class="tp">PostService</span>.<span class="fn">fetchPosts</span>();
+
+  <span class="kw">void</span> <span class="fn">_retry</span>() => <span class="fn">setState</span>(() => _future = <span class="fn">_load</span>()); <span class="cm">// re-fetch</span>
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Posts'</span>),
+        actions: [<span class="tp">IconButton</span>(icon: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.refresh), onPressed: <span class="fn">_retry</span>)]),
+      body: <span class="tp">FutureBuilder</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Post</span>&gt;&gt;(
+        future: _future,
+        builder: (_, snap) {
+          <span class="cm">// State 1: LOADING</span>
+          <span class="kw">if</span> (snap.connectionState == <span class="tp">ConnectionState</span>.waiting) {
+            <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">CircularProgressIndicator</span>());
+          }
+          <span class="cm">// State 2: ERROR</span>
+          <span class="kw">if</span> (snap.hasError) {
+            <span class="kw">return</span> <span class="tp">Center</span>(child: <span class="tp">Column</span>(mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center, children: [
+              <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.wifi_off, size: <span class="nm">64</span>, color: <span class="tp">Colors</span>.grey),
+              <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">12</span>),
+              <span class="tp">Text</span>(<span class="str">'Something went wrong\n${snap.error}'</span>, textAlign: <span class="tp">TextAlign</span>.center),
+              <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">16</span>),
+              <span class="tp">ElevatedButton</span>(onPressed: <span class="fn">_retry</span>, child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Try Again'</span>)),
+            ]));
+          }
+          <span class="cm">// State 3: EMPTY</span>
+          <span class="kw">if</span> (!snap.hasData || snap.data!.isEmpty) {
+            <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">Column</span>(mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center, children: [
+              <span class="tp">Icon</span>(<span class="tp">Icons</span>.inbox, size: <span class="nm">64</span>, color: <span class="tp">Colors</span>.grey),
+              <span class="tp">Text</span>(<span class="str">'No posts yet'</span>),
+            ]));
+          }
+          <span class="cm">// State 4: DATA</span>
+          <span class="kw">final</span> posts = snap.data!;
+          <span class="kw">return</span> <span class="tp">RefreshIndicator</span>(
+            onRefresh: () <span class="kw">async</span> { <span class="fn">setState</span>(() => _future = <span class="fn">_load</span>()); },
+            child: <span class="tp">ListView</span>.<span class="fn">builder</span>(
+              itemCount: posts.length,
+              itemBuilder: (_, i) => <span class="tp">ListTile</span>(
+                leading: <span class="tp">CircleAvatar</span>(child: <span class="tp">Text</span>(<span class="str">'${posts[i].id}'</span>)),
+                title: <span class="tp">Text</span>(posts[i].title, maxLines: <span class="nm">1</span>, overflow: <span class="tp">TextOverflow</span>.ellipsis),
+                subtitle: <span class="tp">Text</span>(posts[i].body, maxLines: <span class="nm">2</span>, overflow: <span class="tp">TextOverflow</span>.ellipsis),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}</pre>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:05 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Improve Countries App with All States + Retry</div>
+        <ul>
+          <li>Add proper loading state (CircularProgressIndicator centered)</li>
+          <li>Add error state with friendly message + "Retry" button</li>
+          <li>Add empty state (no country matches search)</li>
+          <li>Add pull-to-refresh (RefreshIndicator)</li>
+          <li>To test error: temporarily change the URL to a wrong one</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> FutureBuilder 4 states (waiting/error/empty/data), retry pattern, RefreshIndicator, storing Future in initState.<br><strong>Production rule:</strong> Every screen that loads data MUST handle all 4 states. A blank white screen on error = bad UX.</div>
+        <div class="preview">Tomorrow → Weather App: real public API with API key, end-to-end integration</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 20 -->
+<div class="day">
+  <div class="day-header w4d5">
+    <div class="left"><div class="day-label">Week 4 · Day 5</div><h2>Real Public API — Weather App End-to-End</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Real API Project</div></div>
+  </div>
+  <div class="day-body">
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What is the correct order to check FutureBuilder states? (Which comes first?)</div>
+        <div class="q">How do you trigger a retry in a FutureBuilder?</div>
+        <div class="q">What is the difference between FutureBuilder and StreamBuilder?</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Setup (0:10 – 0:20)</h3></div>
+      <div class="theory-block">
+        <strong>API Key setup (do this BEFORE class):</strong>
+        <ul>
+          <li>Go to openweathermap.org → Sign up → Get free API key</li>
+          <li>Store in a constants file: <code>const String apiKey = 'YOUR_KEY';</code></li>
+          <li>NEVER commit API keys to GitHub — show .gitignore</li>
+          <li>For production: use --dart-define or a .env file</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Build: Weather App (0:20 – 1:10)</h3></div>
+      <div class="code-title">Weather App — Full Build</div>
+      <pre><span class="kw">class</span> <span class="tp">WeatherData</span> {
+  <span class="kw">final</span> <span class="tp">String</span> city, description, icon;
+  <span class="kw">final</span> <span class="tp">double</span> temp, feelsLike;
+  <span class="kw">final</span> <span class="tp">int</span>    humidity;
+
+  <span class="kw">const</span> <span class="tp">WeatherData</span>({<span class="kw">required</span> <span class="kw">this</span>.city, <span class="kw">required</span> <span class="kw">this</span>.description,
+    <span class="kw">required</span> <span class="kw">this</span>.icon, <span class="kw">required</span> <span class="kw">this</span>.temp,
+    <span class="kw">required</span> <span class="kw">this</span>.feelsLike, <span class="kw">required</span> <span class="kw">this</span>.humidity});
+
+  <span class="kw">factory</span> <span class="tp">WeatherData</span>.<span class="fn">fromJson</span>(<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="kw">dynamic</span>&gt; json) => <span class="tp">WeatherData</span>(
+    city:        json[<span class="str">'name'</span>] <span class="kw">as</span> <span class="tp">String</span>,
+    description: (json[<span class="str">'weather'</span>][<span class="nm">0</span>][<span class="str">'description'</span>] <span class="kw">as</span> <span class="tp">String</span>).toUpperCase(),
+    icon:        json[<span class="str">'weather'</span>][<span class="nm">0</span>][<span class="str">'icon'</span>] <span class="kw">as</span> <span class="tp">String</span>,
+    temp:        (json[<span class="str">'main'</span>][<span class="str">'temp'</span>] <span class="kw">as</span> <span class="tp">num</span>).toDouble() - <span class="nm">273.15</span>,
+    feelsLike:   (json[<span class="str">'main'</span>][<span class="str">'feels_like'</span>] <span class="kw">as</span> <span class="tp">num</span>).toDouble() - <span class="nm">273.15</span>,
+    humidity:    json[<span class="str">'main'</span>][<span class="str">'humidity'</span>] <span class="kw">as</span> <span class="tp">int</span>,
+  );
+}
+
+<span class="kw">class</span> <span class="tp">WeatherService</span> {
+  <span class="kw">static</span> <span class="kw">const</span> _key = <span class="str">'YOUR_API_KEY'</span>;
+
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">WeatherData</span>&gt; <span class="fn">fetch</span>(<span class="tp">String</span> city) <span class="kw">async</span> {
+    <span class="kw">final</span> url = <span class="tp">Uri</span>.<span class="fn">parse</span>(<span class="str">'https://api.openweathermap.org/data/2.5/weather?q=$city&appid=$_key'</span>);
+    <span class="kw">final</span> res = <span class="kw">await</span> http.<span class="fn">get</span>(url).<span class="fn">timeout</span>(<span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">10</span>));
+    <span class="kw">if</span> (res.statusCode == <span class="nm">404</span>) <span class="kw">throw</span> <span class="tp">Exception</span>(<span class="str">'City not found'</span>);
+    <span class="kw">if</span> (res.statusCode != <span class="nm">200</span>) <span class="kw">throw</span> <span class="tp">Exception</span>(<span class="str">'API error'</span>);
+    <span class="kw">return</span> <span class="tp">WeatherData</span>.<span class="fn">fromJson</span>(<span class="fn">jsonDecode</span>(res.body));
+  }
+}
+
+<span class="cm">// Screen with city search field + FutureBuilder</span>
+<span class="kw">class</span> <span class="tp">_WeatherState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">WeatherScreen</span>&gt; {
+  <span class="kw">final</span> _ctrl = <span class="tp">TextEditingController</span>();
+  <span class="tp">Future</span>&lt;<span class="tp">WeatherData</span>&gt;? _future;   <span class="cm">// nullable — no fetch until city typed</span>
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">dispose</span>() { _ctrl.<span class="fn">dispose</span>(); <span class="kw">super</span>.<span class="fn">dispose</span>(); }
+
+  <span class="kw">void</span> <span class="fn">_search</span>() {
+    <span class="kw">if</span> (_ctrl.text.trim().isEmpty) <span class="kw">return</span>;
+    <span class="fn">setState</span>(() => _future = <span class="tp">WeatherService</span>.<span class="fn">fetch</span>(_ctrl.text.trim()));
+  }
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      body: <span class="tp">Padding</span>(padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">16</span>), child: <span class="tp">Column</span>(children: [
+        <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">50</span>),
+        <span class="tp">Row</span>(children: [
+          <span class="tp">Expanded</span>(child: <span class="tp">TextField</span>(controller: _ctrl,
+            decoration: <span class="kw">const</span> <span class="tp">InputDecoration</span>(hintText: <span class="str">'Enter city name'</span>, border: <span class="tp">OutlineInputBorder</span>()))),
+          <span class="kw">const</span> <span class="tp">SizedBox</span>(width: <span class="nm">8</span>),
+          <span class="tp">ElevatedButton</span>(onPressed: <span class="fn">_search</span>, child: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.search)),
+        ]),
+        <span class="tp">Expanded</span>(child: _future == <span class="kw">null</span>
+          ? <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">Text</span>(<span class="str">'Search for a city'</span>))
+          : <span class="tp">FutureBuilder</span>&lt;<span class="tp">WeatherData</span>&gt;(
+              future: _future,
+              builder: (_, snap) {
+                <span class="kw">if</span> (snap.connectionState == <span class="tp">ConnectionState</span>.waiting) <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">CircularProgressIndicator</span>());
+                <span class="kw">if</span> (snap.hasError) <span class="kw">return</span> <span class="tp">Center</span>(child: <span class="tp">Text</span>(<span class="str">'Error: ${snap.error}'</span>));
+                <span class="kw">final</span> w = snap.data!;
+                <span class="kw">return</span> <span class="tp">Column</span>(mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center, children: [
+                  <span class="tp">Text</span>(w.city, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">32</span>, fontWeight: <span class="tp">FontWeight</span>.bold)),
+                  <span class="tp">Text</span>(<span class="str">'${w.temp.toStringAsFixed(1)}°C'</span>, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">64</span>)),
+                  <span class="tp">Text</span>(w.description),
+                  <span class="tp">Text</span>(<span class="str">'Feels like ${w.feelsLike.toStringAsFixed(1)}°C | Humidity: ${w.humidity}%'</span>),
+                ]);
+              },
+            )),
+      ])),
+    );
+  }
+}</pre>
+    </div>
+
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Week 4 Wrap-Up + Weekend Assignment</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Week 4 Complete:</strong> Future/async/await, HTTP GET/POST, statusCode checking, jsonDecode, model fromJson, FutureBuilder (all 4 states), retry, real public API integration.<br><strong>Weekend Assignment:</strong> REST Countries Explorer — full app with list, search, detail screen, all states handled.</div>
+        <div class="preview">Monday → Provider state management — why setState breaks at scale</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div style="background:#0f172a;padding:20px 40px;display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:20px;">
+  <span>Flutter Day-Wise Teaching Guide · Weeks 3–4 · Days 11–20</span>
+  <span>Continue: Week5-6_Days21-30.html →</span>
+</div>
+
+</body>
+</html>

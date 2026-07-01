@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter Deep Study Guide — Weeks 4–6</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:13.5px;color:#1a1a2e;background:#fff;line-height:1.7;}
+.cover{background:#0f172a;color:#fff;padding:70px 60px;text-align:center;}
+.cover .tag{background:#f59e0b;color:#0f172a;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 20px;border-radius:20px;display:inline-block;margin-bottom:20px;}
+.cover h1{font-size:40px;font-weight:900;line-height:1.1;margin-bottom:10px;}
+.cover h1 span{color:#f59e0b;}
+.cover p{font-size:15px;color:#94a3b8;margin-top:8px;}
+.week-cover{padding:50px 60px 30px;border-bottom:3px solid #e2e8f0;page-break-before:always;}
+.week-cover .wnum{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#f59e0b;margin-bottom:8px;}
+.week-cover h2{font-size:30px;font-weight:900;color:#0f172a;}
+.week-cover .subtitle{font-size:14px;color:#64748b;margin-top:6px;}
+.week-cover .goals{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;}
+.week-cover .goal-badge{background:#fef9c3;border:1px solid #fde68a;color:#92400e;font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;}
+.content{padding:36px 60px;}
+.topic{margin-bottom:40px;}
+.topic-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.topic-num{background:#0f172a;color:#f59e0b;font-size:12px;font-weight:700;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.topic-header h3{font-size:18px;font-weight:800;color:#0f172a;}
+.topic-header .difficulty{font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;}
+.d-basic{background:#dcfce7;color:#14532d;}
+.d-inter{background:#fef9c3;color:#713f12;}
+.d-adv  {background:#fee2e2;color:#7f1d1d;}
+.theory{background:#f8fafc;border-left:4px solid #f59e0b;border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:14px;font-size:13px;color:#334155;}
+.theory strong{color:#0f172a;display:block;margin-bottom:6px;font-size:14px;}
+.code-wrap{margin-bottom:16px;}
+.code-label{background:#1e293b;color:#f59e0b;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:8px 8px 0 0;display:inline-block;}
+pre{background:#0f172a;color:#e2e8f0;padding:18px 20px;border-radius:0 8px 8px 8px;font-family:'Courier New',monospace;font-size:12px;line-height:1.8;overflow-x:auto;white-space:pre-wrap;margin-bottom:0;}
+.kw{color:#c792ea;}.fn{color:#82aaff;}.str{color:#c3e88d;}.cm{color:#546e7a;font-style:italic;}.nm{color:#f78c6c;}.tp{color:#ffcb6b;}.op{color:#89ddff;}
+.output{background:#052e16;border:1px solid #166534;border-radius:8px;padding:14px 18px;font-family:'Courier New',monospace;font-size:12px;color:#86efac;margin-bottom:16px;}
+.output::before{content:"▶  Output";display:block;color:#4ade80;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;}
+.callout{border-radius:10px;padding:14px 18px;margin-bottom:16px;display:flex;gap:12px;}
+.callout.tip   {background:#eff6ff;border-left:4px solid #3b82f6;}
+.callout.warn  {background:#fffbeb;border-left:4px solid #f59e0b;}
+.callout.danger{background:#fef2f2;border-left:4px solid #ef4444;}
+.callout.pro   {background:#f0fdf4;border-left:4px solid #22c55e;}
+.callout-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.callout-body strong{font-size:13px;display:block;margin-bottom:3px;}
+.callout-body p,.callout-body li{font-size:12px;color:#475569;}
+.callout-body ul{padding-left:16px;}
+.exercise{background:#fafafa;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:16px;overflow:hidden;}
+.exercise-header{background:#1e293b;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:10px;}
+.exercise-header .ex-num{background:#f59e0b;color:#0f172a;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px;}
+.exercise-header h4{font-size:13px;font-weight:700;}
+.exercise-body{padding:16px 18px;font-size:13px;color:#334155;}
+.exercise-body ul{padding-left:18px;}
+.exercise-body li{padding:3px 0;}
+.hint{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:10px 14px;margin-top:10px;font-size:12px;color:#92400e;}
+.hint::before{content:"💡 Hint: ";font-weight:700;}
+.qa-section{background:#0f172a;border-radius:12px;padding:24px;margin:24px 0;}
+.qa-section h3{color:#f59e0b;font-size:16px;font-weight:700;margin-bottom:16px;border-bottom:1px solid #1e293b;padding-bottom:10px;}
+.qa-item{margin-bottom:14px;border-bottom:1px solid #1e293b;padding-bottom:14px;}
+.qa-item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0;}
+.qa-q{color:#fbbf24;font-size:13px;font-weight:600;margin-bottom:6px;}
+.qa-a{color:#cbd5e1;font-size:12px;line-height:1.7;}
+.qa-a code{background:#1e293b;color:#f59e0b;padding:1px 6px;border-radius:4px;font-family:'Courier New',monospace;}
+.ref-table{width:100%;border-collapse:collapse;margin-bottom:16px;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);}
+.ref-table th{background:#1e293b;color:#f59e0b;padding:10px 14px;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+.ref-table td{padding:10px 14px;border-bottom:1px solid #f1f5f9;font-size:12px;vertical-align:top;}
+.ref-table tr:last-child td{border-bottom:none;}
+.ref-table code{background:#f1f5f9;padding:1px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:11px;}
+.summary{background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:12px;padding:22px 26px;margin:24px 0;color:#fff;}
+.summary h4{color:#f59e0b;font-size:15px;font-weight:700;margin-bottom:12px;}
+.summary ul{padding-left:18px;}
+.summary li{color:#cbd5e1;font-size:12px;padding:4px 0;}
+h4.section-h{font-size:15px;font-weight:700;color:#0f172a;margin:20px 0 10px;border-bottom:2px solid #e2e8f0;padding-bottom:6px;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="tag">Deep Study Guide · Part 2 of 3</div>
+  <h1>Async · API · Provider<br><span>Firebase Integration</span></h1>
+  <p>Weeks 4–6 · Futures · HTTP · JSON · State Management · Firebase Auth + Firestore</p>
+</div>
+
+<!-- ═══════════════════════════ WEEK 4 ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Week 4</div>
+  <h2>Async Dart + API Integration</h2>
+  <div class="subtitle">Future · async/await · HTTP · JSON Parsing · FutureBuilder</div>
+  <div class="goals">
+    <span class="goal-badge">Understand async execution</span>
+    <span class="goal-badge">Make real API calls</span>
+    <span class="goal-badge">Parse JSON into models</span>
+    <span class="goal-badge">Handle loading/error/empty states</span>
+  </div>
+</div>
+<div class="content">
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h3>Async Dart — Future, async/await</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="theory">
+    <strong>Why async? The UI thread must never be blocked.</strong>
+    Dart runs on a single thread. If you do a slow operation (network call, file read) synchronously, the app freezes. Async lets the thread continue doing other work (drawing UI) while waiting for the slow operation. A <code>Future</code> is a promise: "I will give you a value later."
+  </div>
+
+  <div style="background:#0f172a;border-radius:10px;padding:18px 22px;margin-bottom:14px;font-family:'Courier New',monospace;font-size:12px;color:#e2e8f0;line-height:1.9;">
+    <div style="color:#f59e0b;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:8px;">EVENT LOOP — HOW DART HANDLES ASYNC</div>
+    <pre style="background:transparent;padding:0;font-size:12px;">Main code runs synchronously
+       ↓
+  Async operation starts (http call, timer)
+       ↓
+  Dart does NOT wait — continues running other code
+       ↓
+  When async operation finishes → callback queued
+       ↓
+  Event loop picks up callback → runs it</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Dart — Future and async/await Complete Guide</div>
+    <pre><span class="cm">// ── Future basics ─────────────────────────────────────────────</span>
+<span class="tp">Future</span>&lt;<span class="tp">String</span>&gt; <span class="fn">fetchUsername</span>() {
+  <span class="cm">// Simulates a 2-second network call</span>
+  <span class="kw">return</span> <span class="tp">Future</span>.<span class="fn">delayed</span>(
+    <span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">2</span>),
+    () => <span class="str">'rahul_dev'</span>,
+  );
+}
+
+<span class="cm">// ── Style 1: .then().catchError() ────────────────────────────</span>
+<span class="fn">fetchUsername</span>()
+  .<span class="fn">then</span>((username) => <span class="fn">print</span>(<span class="str">'Got: </span><span class="op">$username</span><span class="str">'</span>))
+  .<span class="fn">catchError</span>((error) => <span class="fn">print</span>(<span class="str">'Error: </span><span class="op">$error</span><span class="str">'</span>));
+<span class="fn">print</span>(<span class="str">'This runs BEFORE fetchUsername completes!'</span>);
+
+<span class="cm">// ── Style 2: async/await (much cleaner, preferred) ────────────</span>
+<span class="kw">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">loadUserData</span>() <span class="kw">async</span> {
+  <span class="fn">print</span>(<span class="str">'Loading...'</span>);
+  <span class="kw">try</span> {
+    <span class="cm">// await pauses execution HERE until Future completes</span>
+    <span class="kw">final</span> username = <span class="kw">await</span> <span class="fn">fetchUsername</span>();
+    <span class="fn">print</span>(<span class="str">'Username: </span><span class="op">$username</span><span class="str">'</span>);
+  } <span class="kw">on</span> <span class="tp">TimeoutException</span> {
+    <span class="fn">print</span>(<span class="str">'Request timed out'</span>);
+  } <span class="kw">catch</span> (e) {
+    <span class="fn">print</span>(<span class="str">'Unexpected error: </span><span class="op">$e</span><span class="str">'</span>);
+  }
+}
+
+<span class="cm">// ── Running multiple futures in parallel ─────────────────────</span>
+<span class="kw">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">loadDashboard</span>() <span class="kw">async</span> {
+  <span class="cm">// Sequential — takes 4 seconds (2+2)</span>
+  <span class="kw">final</span> user  = <span class="kw">await</span> <span class="fn">fetchUser</span>();
+  <span class="kw">final</span> posts = <span class="kw">await</span> <span class="fn">fetchPosts</span>();
+
+  <span class="cm">// Parallel — takes only 2 seconds</span>
+  <span class="kw">final</span> results = <span class="kw">await</span> <span class="tp">Future</span>.<span class="fn">wait</span>([<span class="fn">fetchUser</span>(), <span class="fn">fetchPosts</span>()]);
+  <span class="kw">final</span> userData  = results[<span class="nm">0</span>];
+  <span class="kw">final</span> postsData = results[<span class="nm">1</span>];
+}</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h3>HTTP Calls — Fetching Real Data</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="callout tip">
+    <div class="callout-icon">📦</div>
+    <div class="callout-body">
+      <strong>Add to pubspec.yaml</strong>
+      <p><code>http: ^1.2.0</code> — then run <code>flutter pub get</code></p>
+    </div>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Dart — Complete HTTP Service Pattern</div>
+    <pre><span class="kw">import</span> <span class="str">'dart:convert'</span>;
+<span class="kw">import</span> <span class="str">'package:http/http.dart'</span> <span class="kw">as</span> http;
+
+<span class="cm">// ── Model class (represents one Post from API) ────────────────</span>
+<span class="kw">class</span> <span class="tp">Post</span> {
+  <span class="kw">final</span> <span class="tp">int</span>    id;
+  <span class="kw">final</span> <span class="tp">int</span>    userId;
+  <span class="kw">final</span> <span class="tp">String</span> title;
+  <span class="kw">final</span> <span class="tp">String</span> body;
+
+  <span class="kw">const</span> <span class="tp">Post</span>({
+    <span class="kw">required</span> <span class="kw">this</span>.id,
+    <span class="kw">required</span> <span class="kw">this</span>.userId,
+    <span class="kw">required</span> <span class="kw">this</span>.title,
+    <span class="kw">required</span> <span class="kw">this</span>.body,
+  });
+
+  <span class="cm">// Factory constructor — creates Post from JSON map</span>
+  <span class="kw">factory</span> <span class="tp">Post</span>.<span class="fn">fromJson</span>(<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="kw">dynamic</span>&gt; json) {
+    <span class="kw">return</span> <span class="tp">Post</span>(
+      id:     json[<span class="str">'id'</span>]     <span class="kw">as</span> <span class="tp">int</span>,
+      userId: json[<span class="str">'userId'</span>] <span class="kw">as</span> <span class="tp">int</span>,
+      title:  json[<span class="str">'title'</span>]  <span class="kw">as</span> <span class="tp">String</span>,
+      body:   json[<span class="str">'body'</span>]   <span class="kw">as</span> <span class="tp">String</span>,
+    );
+  }
+
+  <span class="cm">// Convert Post back to JSON (for POST/PUT requests)</span>
+  <span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="kw">dynamic</span>&gt; <span class="fn">toJson</span>() => {
+    <span class="str">'id'</span>:     id,
+    <span class="str">'userId'</span>: userId,
+    <span class="str">'title'</span>:  title,
+    <span class="str">'body'</span>:   body,
+  };
+}
+
+<span class="cm">// ── API Service class ─────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">PostService</span> {
+  <span class="kw">static</span> <span class="kw">const</span> <span class="tp">String</span> _baseUrl = <span class="str">'https://jsonplaceholder.typicode.com'</span>;
+
+  <span class="cm">// GET — fetch all posts</span>
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Post</span>&gt;&gt; <span class="fn">fetchPosts</span>() <span class="kw">async</span> {
+    <span class="kw">final</span> url = <span class="tp">Uri</span>.<span class="fn">parse</span>(<span class="str">'</span><span class="op">$_baseUrl</span><span class="str">/posts'</span>);
+
+    <span class="kw">final</span> response = <span class="kw">await</span> http.<span class="fn">get</span>(url).<span class="fn">timeout</span>(
+      <span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">10</span>),    <span class="cm">// timeout after 10 seconds</span>
+    );
+
+    <span class="kw">if</span> (response.statusCode == <span class="nm">200</span>) {
+      <span class="cm">// jsonDecode converts JSON string → List&lt;dynamic&gt;</span>
+      <span class="kw">final</span> <span class="tp">List</span>&lt;<span class="kw">dynamic</span>&gt; data = <span class="fn">jsonDecode</span>(response.body);
+      <span class="cm">// Convert each map in the list to a Post object</span>
+      <span class="kw">return</span> data.<span class="fn">map</span>((json) => <span class="tp">Post</span>.<span class="fn">fromJson</span>(json)).<span class="fn">toList</span>();
+    } <span class="kw">else</span> {
+      <span class="kw">throw</span> <span class="tp">Exception</span>(<span class="str">'Failed to load posts: </span><span class="op">${response.statusCode}</span><span class="str">'</span>);
+    }
+  }
+
+  <span class="cm">// POST — create a new post</span>
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">Post</span>&gt; <span class="fn">createPost</span>(<span class="tp">Post</span> post) <span class="kw">async</span> {
+    <span class="kw">final</span> url = <span class="tp">Uri</span>.<span class="fn">parse</span>(<span class="str">'</span><span class="op">$_baseUrl</span><span class="str">/posts'</span>);
+    <span class="kw">final</span> response = <span class="kw">await</span> http.<span class="fn">post</span>(
+      url,
+      headers: {<span class="str">'Content-Type'</span>: <span class="str">'application/json'</span>},
+      body: <span class="fn">jsonEncode</span>(post.<span class="fn">toJson</span>()),
+    );
+    <span class="kw">if</span> (response.statusCode == <span class="nm">201</span>) {
+      <span class="kw">return</span> <span class="tp">Post</span>.<span class="fn">fromJson</span>(<span class="fn">jsonDecode</span>(response.body));
+    }
+    <span class="kw">throw</span> <span class="tp">Exception</span>(<span class="str">'Failed to create post'</span>);
+  }
+}</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <h3>FutureBuilder — Showing Async UI</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="theory">
+    <strong>FutureBuilder automatically handles 4 states</strong>
+    Waiting (loading), done with data, done with error, done with null data. You should ALWAYS handle all states in production apps. A spinner for loading, an error message for errors, an empty state for no data.
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Production-Ready FutureBuilder</div>
+    <pre><span class="kw">class</span> <span class="tp">PostListScreen</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> {
+  <span class="kw">const</span> <span class="tp">PostListScreen</span>({<span class="kw">super</span>.key});
+  <span class="op">@override</span>
+  <span class="tp">State</span>&lt;<span class="tp">PostListScreen</span>&gt; <span class="fn">createState</span>() => <span class="tp">_PostListScreenState</span>();
+}
+
+<span class="kw">class</span> <span class="tp">_PostListScreenState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">PostListScreen</span>&gt; {
+  <span class="cm">// Store Future in a variable — NOT inside build()</span>
+  <span class="cm">// If you put it in build(), a new Future is created every rebuild!</span>
+  <span class="kw">late</span> <span class="tp">Future</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Post</span>&gt;&gt; _postsFuture;
+
+  <span class="op">@override</span>
+  <span class="tp">void</span> <span class="fn">initState</span>() {
+    <span class="kw">super</span>.<span class="fn">initState</span>();
+    _postsFuture = <span class="tp">PostService</span>.<span class="fn">fetchPosts</span>();  <span class="cm">// fetch once</span>
+  }
+
+  <span class="tp">void</span> <span class="fn">_refresh</span>() {
+    <span class="fn">setState</span>(() {
+      _postsFuture = <span class="tp">PostService</span>.<span class="fn">fetchPosts</span>();  <span class="cm">// re-fetch</span>
+    });
+  }
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(
+        title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Posts'</span>),
+        actions: [
+          <span class="tp">IconButton</span>(icon: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.refresh), onPressed: <span class="fn">_refresh</span>),
+        ],
+      ),
+      body: <span class="tp">FutureBuilder</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Post</span>&gt;&gt;(
+        future: _postsFuture,
+        builder: (context, snapshot) {
+
+          <span class="cm">// State 1: Still waiting</span>
+          <span class="kw">if</span> (snapshot.connectionState == <span class="tp">ConnectionState</span>.waiting) {
+            <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">CircularProgressIndicator</span>());
+          }
+
+          <span class="cm">// State 2: Error occurred</span>
+          <span class="kw">if</span> (snapshot.hasError) {
+            <span class="kw">return</span> <span class="tp">Center</span>(
+              child: <span class="tp">Column</span>(
+                mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center,
+                children: [
+                  <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.error_outline, size: <span class="nm">60</span>, color: <span class="tp">Colors</span>.red),
+                  <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">12</span>),
+                  <span class="tp">Text</span>(<span class="str">'Error: </span><span class="op">${snapshot.error}</span><span class="str">'</span>),
+                  <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">12</span>),
+                  <span class="tp">ElevatedButton</span>(onPressed: <span class="fn">_refresh</span>, child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Retry'</span>)),
+                ],
+              ),
+            );
+          }
+
+          <span class="cm">// State 3: No data</span>
+          <span class="kw">if</span> (!snapshot.hasData || snapshot.data!.isEmpty) {
+            <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(
+              child: <span class="tp">Column</span>(
+                mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center,
+                children: [
+                  <span class="tp">Icon</span>(<span class="tp">Icons</span>.inbox, size: <span class="nm">60</span>, color: <span class="tp">Colors</span>.grey),
+                  <span class="tp">Text</span>(<span class="str">'No posts found'</span>),
+                ],
+              ),
+            );
+          }
+
+          <span class="cm">// State 4: Data loaded successfully</span>
+          <span class="kw">final</span> posts = snapshot.data!;
+          <span class="kw">return</span> <span class="tp">RefreshIndicator</span>(
+            onRefresh: () <span class="kw">async</span> => <span class="fn">_refresh</span>(),
+            child: <span class="tp">ListView</span>.<span class="fn">builder</span>(
+              itemCount: posts.length,
+              itemBuilder: (_, index) {
+                <span class="kw">final</span> post = posts[index];
+                <span class="kw">return</span> <span class="tp">Card</span>(
+                  margin: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">8</span>),
+                  child: <span class="tp">ListTile</span>(
+                    leading: <span class="tp">CircleAvatar</span>(child: <span class="tp">Text</span>(<span class="str">'</span><span class="op">${post.id}</span><span class="str">'</span>)),
+                    title: <span class="tp">Text</span>(post.title, maxLines: <span class="nm">1</span>, overflow: <span class="tp">TextOverflow</span>.ellipsis),
+                    subtitle: <span class="tp">Text</span>(post.body, maxLines: <span class="nm">2</span>, overflow: <span class="tp">TextOverflow</span>.ellipsis),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}</pre>
+  </div>
+  <div class="callout danger">
+    <div class="callout-icon">🚨</div>
+    <div class="callout-body">
+      <strong>Never put your Future inside build()</strong>
+      <p>If you write <code>future: PostService.fetchPosts()</code> directly in the FutureBuilder, a new network request is sent every time setState() is called anywhere in the widget. Always store the Future in a <code>late</code> field and initialize it in <code>initState()</code>.</p>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header"><div class="ex-num">Exercise 4</div><h4>REST Countries Explorer</h4></div>
+    <div class="exercise-body">
+      Build a countries browser app:
+      <ul>
+        <li>Fetch all countries from: <code>https://restcountries.com/v3.1/all</code></li>
+        <li>Create a <code>Country</code> model: name, capital, population, flag emoji, region</li>
+        <li>Show countries in a ListView with flag, name, population</li>
+        <li>Add search bar that filters by country name (client-side filter)</li>
+        <li>Tap a country to see detail screen: capital, currency, language, area</li>
+        <li>Handle all states: loading, error (with retry), empty</li>
+      </ul>
+      <div class="hint">The API returns a JSON array. Each country's name is at <code>name.common</code>. The flag emoji is at <code>flag</code>. Population is at <code>population</code>.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa-section">
+  <h3>Week 4 — Interview Questions & Answers</h3>
+  <div class="qa-item">
+    <div class="qa-q">Q1. What is the difference between Future and Stream?</div>
+    <div class="qa-a"><code>Future</code> delivers ONE value or error, then it's done. Like a single API call. <code>Stream</code> delivers MULTIPLE values over time. Like live data (chat messages, stock prices, Firestore real-time). Use FutureBuilder for Future, StreamBuilder for Stream.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q2. What is the difference between async/await and .then()?</div>
+    <div class="qa-a">Both work the same way underneath — they are syntax differences. <code>async/await</code> looks like synchronous code (easier to read and chain). <code>.then()</code> creates callback chains that become hard to read with multiple operations. Always prefer <code>async/await</code> for complex async flows. Use <code>.then()</code> for simple one-liner transformations.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q3. What does jsonDecode return?</div>
+    <div class="qa-a"><code>jsonDecode</code> returns <code>dynamic</code> — which is either a <code>Map&lt;String, dynamic&gt;</code> (for JSON objects) or <code>List&lt;dynamic&gt;</code> (for JSON arrays). You must cast it explicitly. The factory constructor pattern (<code>Post.fromJson(Map&lt;String, dynamic&gt; json)</code>) is the standard way to convert these maps into typed model objects.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q4. Why should we handle HTTP error status codes explicitly?</div>
+    <div class="qa-a">The <code>http</code> package does NOT throw an exception for 4xx/5xx responses. It only throws on network failure. A 404 (not found) or 500 (server error) response comes back as a successful Future with a non-200 status code. You must check <code>response.statusCode</code> and throw your own exception if it's not 200.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q5. What is Future.wait() and when do you use it?</div>
+    <div class="qa-a"><code>Future.wait([f1, f2, f3])</code> runs all futures IN PARALLEL and waits for ALL to complete. Use it when you need multiple independent API calls and don't want to wait for each one sequentially. Example: load user profile AND product catalog at the same time for a dashboard screen.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════ WEEK 5 ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Week 5</div>
+  <h2>Provider State Management & Architecture</h2>
+  <div class="subtitle">ChangeNotifier · Consumer · Context · Clean Folder Structure · SharedPreferences</div>
+  <div class="goals">
+    <span class="goal-badge">Understand Provider pattern</span>
+    <span class="goal-badge">Share state across screens</span>
+    <span class="goal-badge">Clean folder structure</span>
+    <span class="goal-badge">Persist data locally</span>
+  </div>
+</div>
+<div class="content">
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h3>Why setState is Not Enough</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="theory">
+    <strong>The problem: setState only works within ONE widget</strong>
+    Imagine a shopping cart. The cart item count needs to show on the AppBar AND on the cart screen AND update when items are added from the product screen. setState cannot share state between different widget subtrees. Provider solves this by storing state ABOVE the widget tree so all children can access it.
+  </div>
+
+  <div style="background:#0f172a;border-radius:10px;padding:18px 22px;margin-bottom:16px;font-family:'Courier New',monospace;font-size:12px;color:#e2e8f0;line-height:1.9;">
+    <div style="color:#f59e0b;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:8px;">PROVIDER PATTERN — HOW IT WORKS</div>
+    <pre style="background:transparent;padding:0;font-size:12px;">  MaterialApp
+  └── ChangeNotifierProvider&lt;CartProvider&gt;  ← STATE STORED HERE
+      └── Scaffold
+          ├── AppBar → reads cartCount        ← ANY widget can read
+          ├── ProductScreen → adds to cart    ← ANY widget can write
+          └── CartScreen → shows cart items   ← ANY widget can read</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h3>Provider — Complete Implementation</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="callout tip">
+    <div class="callout-icon">📦</div>
+    <div class="callout-body"><strong>Add to pubspec.yaml: </strong><p><code>provider: ^6.1.0</code></p></div>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Cart with Provider (Step 1: The Provider class)</div>
+    <pre><span class="kw">import</span> <span class="str">'package:flutter/foundation.dart'</span>;
+
+<span class="cm">// ── Step 1: Create a ChangeNotifier class ─────────────────────</span>
+<span class="kw">class</span> <span class="tp">CartProvider</span> <span class="kw">extends</span> <span class="tp">ChangeNotifier</span> {
+  <span class="cm">// Private state — only modified through methods below</span>
+  <span class="kw">final</span> <span class="tp">List</span>&lt;<span class="tp">CartItem</span>&gt; _items = [];
+
+  <span class="cm">// Getters (read-only access to state)</span>
+  <span class="tp">List</span>&lt;<span class="tp">CartItem</span>&gt; <span class="kw">get</span> items => <span class="tp">List</span>.unmodifiable(_items);
+  <span class="tp">int</span>    <span class="kw">get</span> count    => _items.length;
+  <span class="tp">double</span> <span class="kw">get</span> total    => _items.<span class="fn">fold</span>(<span class="nm">0.0</span>, (sum, item) => sum + item.subtotal);
+
+  <span class="cm">// Methods that MODIFY state and notify listeners</span>
+  <span class="tp">void</span> <span class="fn">addItem</span>(<span class="tp">Product</span> product) {
+    <span class="kw">final</span> existingIndex = _items.<span class="fn">indexWhere</span>((i) => i.product.id == product.id);
+
+    <span class="kw">if</span> (existingIndex >= <span class="nm">0</span>) {
+      <span class="cm">// Already in cart — increase quantity</span>
+      _items[existingIndex].quantity++;
+    } <span class="kw">else</span> {
+      <span class="cm">// New item — add to cart</span>
+      _items.<span class="fn">add</span>(<span class="tp">CartItem</span>(product: product, quantity: <span class="nm">1</span>));
+    }
+    <span class="fn">notifyListeners</span>();  <span class="cm">// ← tells all Consumer widgets to rebuild</span>
+  }
+
+  <span class="tp">void</span> <span class="fn">removeItem</span>(<span class="tp">String</span> productId) {
+    _items.<span class="fn">removeWhere</span>((i) => i.product.id == productId);
+    <span class="fn">notifyListeners</span>();
+  }
+
+  <span class="tp">void</span> <span class="fn">updateQuantity</span>(<span class="tp">String</span> productId, <span class="tp">int</span> quantity) {
+    <span class="kw">final</span> index = _items.<span class="fn">indexWhere</span>((i) => i.product.id == productId);
+    <span class="kw">if</span> (index >= <span class="nm">0</span>) {
+      <span class="kw">if</span> (quantity <= <span class="nm">0</span>) {
+        <span class="fn">removeItem</span>(productId);
+      } <span class="kw">else</span> {
+        _items[index].quantity = quantity;
+        <span class="fn">notifyListeners</span>();
+      }
+    }
+  }
+
+  <span class="tp">void</span> <span class="fn">clearCart</span>() {
+    _items.<span class="fn">clear</span>();
+    <span class="fn">notifyListeners</span>();
+  }
+}
+
+<span class="cm">// ── Model classes ─────────────────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">Product</span> {
+  <span class="kw">final</span> <span class="tp">String</span> id, name;
+  <span class="kw">final</span> <span class="tp">double</span> price;
+  <span class="kw">const</span> <span class="tp">Product</span>({<span class="kw">required</span> <span class="kw">this</span>.id, <span class="kw">required</span> <span class="kw">this</span>.name, <span class="kw">required</span> <span class="kw">this</span>.price});
+}
+
+<span class="kw">class</span> <span class="tp">CartItem</span> {
+  <span class="kw">final</span> <span class="tp">Product</span> product;
+  <span class="tp">int</span> quantity;
+  <span class="tp">CartItem</span>({<span class="kw">required</span> <span class="kw">this</span>.product, <span class="kw">required</span> <span class="kw">this</span>.quantity});
+  <span class="tp">double</span> <span class="kw">get</span> subtotal => product.price * quantity;
+}</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Cart with Provider (Step 2: Wire up in main.dart)</div>
+    <pre><span class="kw">import</span> <span class="str">'package:provider/provider.dart'</span>;
+
+<span class="tp">void</span> <span class="fn">main</span>() {
+  <span class="fn">runApp</span>(
+    <span class="cm">// Step 2: Wrap app with ChangeNotifierProvider</span>
+    <span class="tp">ChangeNotifierProvider</span>(
+      create: (_) => <span class="tp">CartProvider</span>(),  <span class="cm">// creates ONE instance shared by all</span>
+      child: <span class="kw">const</span> <span class="tp">MyApp</span>(),
+    ),
+  );
+}
+
+<span class="cm">// Multiple providers</span>
+<span class="tp">void</span> <span class="fn">main</span>() {
+  <span class="fn">runApp</span>(
+    <span class="tp">MultiProvider</span>(
+      providers: [
+        <span class="tp">ChangeNotifierProvider</span>(create: (_) => <span class="tp">CartProvider</span>()),
+        <span class="tp">ChangeNotifierProvider</span>(create: (_) => <span class="tp">UserProvider</span>()),
+        <span class="tp">ChangeNotifierProvider</span>(create: (_) => <span class="tp">ThemeProvider</span>()),
+      ],
+      child: <span class="kw">const</span> <span class="tp">MyApp</span>(),
+    ),
+  );
+}</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Cart with Provider (Step 3: Reading and writing state)</div>
+    <pre><span class="cm">// ── Read state — context.watch (rebuilds on change) ──────────</span>
+<span class="kw">class</span> <span class="tp">CartBadge</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">CartBadge</span>({<span class="kw">super</span>.key});
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="cm">// context.watch rebuilds this widget when CartProvider changes</span>
+    <span class="kw">final</span> count = context.<span class="fn">watch</span>&lt;<span class="tp">CartProvider</span>&gt;().count;
+
+    <span class="kw">return</span> <span class="tp">Badge</span>(
+      label: <span class="tp">Text</span>(<span class="str">'</span><span class="op">$count</span><span class="str">'</span>),
+      child: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.shopping_cart),
+    );
+  }
+}
+
+<span class="cm">// ── Write state — context.read (does NOT rebuild) ────────────</span>
+<span class="kw">class</span> <span class="tp">ProductCard</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">final</span> <span class="tp">Product</span> product;
+  <span class="kw">const</span> <span class="tp">ProductCard</span>({<span class="kw">super</span>.key, <span class="kw">required</span> <span class="kw">this</span>.product});
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">ElevatedButton</span>(
+      onPressed: () {
+        <span class="cm">// context.read = access provider WITHOUT watching for changes</span>
+        <span class="cm">// Use for button callbacks — don't use in build()</span>
+        context.<span class="fn">read</span>&lt;<span class="tp">CartProvider</span>&gt;().<span class="fn">addItem</span>(product);
+        <span class="tp">ScaffoldMessenger</span>.of(context).<span class="fn">showSnackBar</span>(
+          <span class="tp">SnackBar</span>(content: <span class="tp">Text</span>(<span class="str">'</span><span class="op">${product.name}</span><span class="str"> added to cart!'</span>)),
+        );
+      },
+      child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Add to Cart'</span>),
+    );
+  }
+}
+
+<span class="cm">// ── Consumer — granular rebuilds ─────────────────────────────</span>
+<span class="cm">// Only the Consumer widget rebuilds, not its parent</span>
+<span class="tp">Consumer</span>&lt;<span class="tp">CartProvider</span>&gt;(
+  builder: (context, cart, child) {
+    <span class="kw">return</span> <span class="tp">Text</span>(<span class="str">'Total: ₹</span><span class="op">${cart.total.toStringAsFixed(2)}</span><span class="str">'</span>);
+  },
+)
+
+<span class="cm">// ── Selector — rebuild ONLY when specific value changes ───────</span>
+<span class="tp">Selector</span>&lt;<span class="tp">CartProvider</span>, <span class="tp">int</span>&gt;(
+  selector: (_, cart) => cart.count,          <span class="cm">// only watch count</span>
+  builder: (_, count, __) => <span class="tp">Text</span>(<span class="str">'</span><span class="op">$count</span><span class="str"> items'</span>),
+)</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>context.watch vs context.read — The Golden Rule</strong>
+      <ul>
+        <li><strong>context.watch</strong> — use in build() when you want the widget to REBUILD on changes</li>
+        <li><strong>context.read</strong> — use in callbacks (onPressed, onTap) when you just want to CALL a method</li>
+        <li>Never call context.watch inside a button callback — it will throw an error</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <h3>SharedPreferences — Persisting Data Locally</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="callout tip">
+    <div class="callout-icon">📦</div>
+    <div class="callout-body"><strong>Add to pubspec.yaml:</strong><p><code>shared_preferences: ^2.2.2</code></p></div>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — SharedPreferences Complete Guide</div>
+    <pre><span class="kw">import</span> <span class="str">'package:shared_preferences/shared_preferences.dart'</span>;
+
+<span class="cm">// SharedPreferences stores key-value pairs permanently on device</span>
+<span class="cm">// Survives app restarts — used for: login state, theme, settings</span>
+
+<span class="kw">class</span> <span class="tp">PrefsService</span> {
+  <span class="cm">// ── Save values ───────────────────────────────────────────────</span>
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">saveString</span>(<span class="tp">String</span> key, <span class="tp">String</span> value) <span class="kw">async</span> {
+    <span class="kw">final</span> prefs = <span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>();
+    <span class="kw">await</span> prefs.<span class="fn">setString</span>(key, value);
+  }
+
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">saveBool</span>(<span class="tp">String</span> key, <span class="tp">bool</span> value) <span class="kw">async</span> {
+    <span class="kw">final</span> prefs = <span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>();
+    <span class="kw">await</span> prefs.<span class="fn">setBool</span>(key, value);
+  }
+
+  <span class="cm">// ── Read values ───────────────────────────────────────────────</span>
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">String?</span>&gt; <span class="fn">getString</span>(<span class="tp">String</span> key) <span class="kw">async</span> {
+    <span class="kw">final</span> prefs = <span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>();
+    <span class="kw">return</span> prefs.<span class="fn">getString</span>(key);  <span class="cm">// returns null if key doesn't exist</span>
+  }
+
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">bool</span>&gt; <span class="fn">getBool</span>(<span class="tp">String</span> key, {<span class="tp">bool</span> defaultValue = <span class="kw">false</span>}) <span class="kw">async</span> {
+    <span class="kw">final</span> prefs = <span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>();
+    <span class="kw">return</span> prefs.<span class="fn">getBool</span>(key) ?? defaultValue;
+  }
+
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">remove</span>(<span class="tp">String</span> key) <span class="kw">async</span> {
+    <span class="kw">final</span> prefs = <span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>();
+    <span class="kw">await</span> prefs.<span class="fn">remove</span>(key);
+  }
+}
+
+<span class="cm">// ── Real Usage: Theme Provider with persistence ───────────────</span>
+<span class="kw">class</span> <span class="tp">ThemeProvider</span> <span class="kw">extends</span> <span class="tp">ChangeNotifier</span> {
+  <span class="tp">bool</span> _isDark = <span class="kw">false</span>;
+  <span class="tp">bool</span> <span class="kw">get</span> isDark => _isDark;
+  <span class="tp">ThemeMode</span> <span class="kw">get</span> themeMode => _isDark ? <span class="tp">ThemeMode</span>.dark : <span class="tp">ThemeMode</span>.light;
+
+  <span class="kw">static</span> <span class="kw">const</span> <span class="tp">String</span> _key = <span class="str">'is_dark_mode'</span>;
+
+  <span class="cm">// Load saved preference when app starts</span>
+  <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">loadTheme</span>() <span class="kw">async</span> {
+    _isDark = <span class="kw">await</span> <span class="tp">PrefsService</span>.<span class="fn">getBool</span>(_key);
+    <span class="fn">notifyListeners</span>();
+  }
+
+  <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">toggleTheme</span>() <span class="kw">async</span> {
+    _isDark = !_isDark;
+    <span class="kw">await</span> <span class="tp">PrefsService</span>.<span class="fn">saveBool</span>(_key, _isDark);
+    <span class="fn">notifyListeners</span>();
+  }
+}</pre>
+  </div>
+
+  <div class="topic">
+    <div class="topic-header">
+      <div class="topic-num">4</div>
+      <h3>Clean Folder Structure — Industry Standard</h3>
+      <span class="difficulty d-adv">Advanced</span>
+    </div>
+    <div style="background:#0f172a;border-radius:10px;padding:20px 24px;margin-bottom:16px;font-family:'Courier New',monospace;font-size:12px;color:#e2e8f0;line-height:1.9;">
+      <div style="color:#f59e0b;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">FEATURE-FIRST FOLDER STRUCTURE (Recommended)</div>
+      <pre style="background:transparent;padding:0;font-size:12px;">lib/
+├── main.dart
+├── app/
+│   ├── app.dart              ← MaterialApp setup
+│   ├── routes.dart           ← all route names
+│   └── theme.dart            ← ThemeData
+├── features/
+│   ├── auth/
+│   │   ├── models/
+│   │   │   └── user_model.dart
+│   │   ├── providers/
+│   │   │   └── auth_provider.dart
+│   │   ├── services/
+│   │   │   └── auth_service.dart
+│   │   └── screens/
+│   │       ├── login_screen.dart
+│   │       └── register_screen.dart
+│   ├── products/
+│   │   ├── models/
+│   │   ├── providers/
+│   │   ├── services/
+│   │   └── screens/
+│   └── cart/
+│       ├── models/
+│       ├── providers/
+│       └── screens/
+├── shared/
+│   ├── widgets/              ← reusable widgets
+│   │   ├── custom_button.dart
+│   │   └── loading_overlay.dart
+│   └── utils/
+│       ├── validators.dart
+│       └── formatters.dart
+└── core/
+    ├── constants/
+    │   └── api_constants.dart
+    └── services/
+        └── prefs_service.dart</pre>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header"><div class="ex-num">Exercise 5</div><h4>Notes App with Provider</h4></div>
+    <div class="exercise-body">
+      Build a Notes App:
+      <ul>
+        <li>Create a <code>NoteProvider</code> with: add note, delete note, toggle complete, filter (all/active/completed)</li>
+        <li>Each note has: id, title, body, isCompleted, createdAt</li>
+        <li>Home screen: shows note list + filter tabs + FAB to add</li>
+        <li>Add/Edit screen: form with title + body fields</li>
+        <li>Dark/light mode toggle in AppBar (ThemeProvider)</li>
+        <li>Persist notes to SharedPreferences (serialize as JSON string)</li>
+        <li>Use clean feature-first folder structure</li>
+      </ul>
+      <div class="hint">To store a List in SharedPreferences: use <code>prefs.setStringList</code> or encode the list with <code>jsonEncode</code> and store as a string, then decode with <code>jsonDecode</code> on load.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa-section">
+  <h3>Week 5 — Interview Questions & Answers</h3>
+  <div class="qa-item">
+    <div class="qa-q">Q1. What is Provider? How is it different from setState?</div>
+    <div class="qa-a">Provider is a state management solution that stores state in a ChangeNotifier class above the widget tree. Any widget below can read or write this state. Unlike setState, Provider allows sharing state between unrelated widgets across different screens without prop drilling. It also separates business logic from UI code.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q2. What is ChangeNotifier? What does notifyListeners() do?</div>
+    <div class="qa-a"><code>ChangeNotifier</code> is a class your provider extends. It has a <code>notifyListeners()</code> method. When you call <code>notifyListeners()</code>, every widget that is watching this provider (via <code>context.watch</code> or <code>Consumer</code>) is told to rebuild with the new state.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q3. When should you use Consumer vs context.watch?</div>
+    <div class="qa-a">Use <code>Consumer</code> when only part of the widget tree should rebuild — it wraps just that part. Use <code>context.watch</code> in build() for simpler cases where the whole widget rebuilds. Both are equivalent, but Consumer gives more precise rebuild boundaries. <code>Selector</code> is the most efficient — rebuilds only when a specific computed value changes.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q4. What is SharedPreferences? What are its limitations?</div>
+    <div class="qa-a">SharedPreferences stores key-value pairs persistently on the device. Limitations: (1) Only supports primitive types — String, int, double, bool, List&lt;String&gt;. (2) Not suitable for large data. (3) Not encrypted — don't store passwords or tokens in it. Use <code>flutter_secure_storage</code> for sensitive data, and <code>Hive</code> or <code>SQLite</code> for large structured data.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════ WEEK 6 ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Week 6</div>
+  <h2>Firebase Integration & Authentication</h2>
+  <div class="subtitle">Firebase Auth · Firestore CRUD · Real-time Listeners · Security Rules · Firebase Storage</div>
+  <div class="goals">
+    <span class="goal-badge">Implement real authentication</span>
+    <span class="goal-badge">CRUD in Firestore</span>
+    <span class="goal-badge">Real-time data streams</span>
+    <span class="goal-badge">Secure per-user data</span>
+  </div>
+</div>
+<div class="content">
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h3>Firebase Setup</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="theory">
+    <strong>Firebase is a Backend-as-a-Service (BaaS) by Google</strong>
+    Instead of building a server, database, and auth system yourself, Firebase provides all of them as cloud services. For Flutter apps, you connect using FlutterFire — the official set of Flutter Firebase plugins.
+  </div>
+  <div style="background:#0f172a;border-radius:10px;padding:18px 22px;margin-bottom:16px;font-family:'Courier New',monospace;font-size:12px;color:#e2e8f0;line-height:2;">
+    <div style="color:#f59e0b;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:8px;">FIREBASE SETUP STEPS</div>
+    <pre style="background:transparent;padding:0;font-size:12px;">1. Install FlutterFire CLI:  npm install -g firebase-tools
+2. Login:                   firebase login
+3. In Flutter project:      dart pub global activate flutterfire_cli
+4. Configure:               flutterfire configure
+   → Select your Firebase project
+   → This generates firebase_options.dart automatically
+
+5. Add packages to pubspec.yaml:
+   firebase_core: ^2.24.0
+   firebase_auth: ^4.15.0
+   cloud_firestore: ^4.14.0
+   firebase_storage: ^11.5.0
+
+6. Initialize in main.dart:
+   await Firebase.initializeApp(
+     options: DefaultFirebaseOptions.currentPlatform,
+   );</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Flutter — main.dart with Firebase Init</div>
+    <pre><span class="kw">import</span> <span class="str">'package:firebase_core/firebase_core.dart'</span>;
+<span class="kw">import</span> <span class="str">'firebase_options.dart'</span>;
+
+<span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">main</span>() <span class="kw">async</span> {
+  <span class="cm">// Required before any async work in main()</span>
+  <span class="tp">WidgetsFlutterBinding</span>.<span class="fn">ensureInitialized</span>();
+
+  <span class="cm">// Initialize Firebase</span>
+  <span class="kw">await</span> <span class="tp">Firebase</span>.<span class="fn">initializeApp</span>(
+    options: <span class="tp">DefaultFirebaseOptions</span>.currentPlatform,
+  );
+
+  <span class="fn">runApp</span>(<span class="kw">const</span> <span class="tp">MyApp</span>());
+}</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h3>Firebase Authentication — Complete Flow</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Auth Service (email/password)</div>
+    <pre><span class="kw">import</span> <span class="str">'package:firebase_auth/firebase_auth.dart'</span>;
+
+<span class="kw">class</span> <span class="tp">AuthService</span> {
+  <span class="kw">final</span> _auth = <span class="tp">FirebaseAuth</span>.instance;
+
+  <span class="cm">// Current user (null if not logged in)</span>
+  <span class="tp">User?</span> <span class="kw">get</span> currentUser => _auth.currentUser;
+
+  <span class="cm">// Stream — emits User when logged in, null when logged out</span>
+  <span class="tp">Stream</span>&lt;<span class="tp">User?</span>&gt; <span class="kw">get</span> authStateChanges => _auth.authStateChanges();
+
+  <span class="cm">// ── Register ──────────────────────────────────────────────────</span>
+  <span class="tp">Future</span>&lt;<span class="tp">UserCredential</span>&gt; <span class="fn">register</span>(<span class="tp">String</span> email, <span class="tp">String</span> password) <span class="kw">async</span> {
+    <span class="kw">try</span> {
+      <span class="kw">return</span> <span class="kw">await</span> _auth.<span class="fn">createUserWithEmailAndPassword</span>(
+        email: email,
+        password: password,
+      );
+    } <span class="kw">on</span> <span class="tp">FirebaseAuthException</span> <span class="kw">catch</span> (e) {
+      <span class="kw">throw</span> <span class="fn">_handleAuthError</span>(e.code);
+    }
+  }
+
+  <span class="cm">// ── Login ─────────────────────────────────────────────────────</span>
+  <span class="tp">Future</span>&lt;<span class="tp">UserCredential</span>&gt; <span class="fn">login</span>(<span class="tp">String</span> email, <span class="tp">String</span> password) <span class="kw">async</span> {
+    <span class="kw">try</span> {
+      <span class="kw">return</span> <span class="kw">await</span> _auth.<span class="fn">signInWithEmailAndPassword</span>(
+        email: email,
+        password: password,
+      );
+    } <span class="kw">on</span> <span class="tp">FirebaseAuthException</span> <span class="kw">catch</span> (e) {
+      <span class="kw">throw</span> <span class="fn">_handleAuthError</span>(e.code);
+    }
+  }
+
+  <span class="cm">// ── Logout ────────────────────────────────────────────────────</span>
+  <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">logout</span>() => _auth.<span class="fn">signOut</span>();
+
+  <span class="cm">// ── Forgot password ───────────────────────────────────────────</span>
+  <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">resetPassword</span>(<span class="tp">String</span> email) async {
+    <span class="kw">await</span> _auth.<span class="fn">sendPasswordResetEmail</span>(email: email);
+  }
+
+  <span class="cm">// ── Convert Firebase error codes to friendly messages ────────</span>
+  <span class="tp">String</span> <span class="fn">_handleAuthError</span>(<span class="tp">String</span> code) {
+    <span class="kw">switch</span> (code) {
+      <span class="kw">case</span> <span class="str">'user-not-found'</span>:   <span class="kw">return</span> <span class="str">'No account found with this email.'</span>;
+      <span class="kw">case</span> <span class="str">'wrong-password'</span>:   <span class="kw">return</span> <span class="str">'Incorrect password.'</span>;
+      <span class="kw">case</span> <span class="str">'email-already-in-use'</span>: <span class="kw">return</span> <span class="str">'Email already registered.'</span>;
+      <span class="kw">case</span> <span class="str">'weak-password'</span>:    <span class="kw">return</span> <span class="str">'Password is too weak.'</span>;
+      <span class="kw">case</span> <span class="str">'invalid-email'</span>:    <span class="kw">return</span> <span class="str">'Enter a valid email address.'</span>;
+      <span class="kw">default</span>: <span class="kw">return</span> <span class="str">'An error occurred. Please try again.'</span>;
+    }
+  }
+}
+
+<span class="cm">// ── Auth Guard — protect routes ───────────────────────────────</span>
+<span class="cm">// In MaterialApp, use StreamBuilder to decide which screen to show</span>
+<span class="tp">StreamBuilder</span>&lt;<span class="tp">User?</span>&gt;(
+  stream: <span class="tp">AuthService</span>().<span class="fn">authStateChanges</span>(),
+  builder: (context, snapshot) {
+    <span class="kw">if</span> (snapshot.connectionState == <span class="tp">ConnectionState</span>.waiting) {
+      <span class="kw">return</span> <span class="kw">const</span> <span class="tp">SplashScreen</span>();
+    }
+    <span class="kw">if</span> (snapshot.hasData) {
+      <span class="kw">return</span> <span class="kw">const</span> <span class="tp">HomeScreen</span>();   <span class="cm">// logged in</span>
+    }
+    <span class="kw">return</span> <span class="kw">const</span> <span class="tp">LoginScreen</span>();    <span class="cm">// not logged in</span>
+  },
+)</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <h3>Firestore — Complete CRUD Operations</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="theory">
+    <strong>Firestore Data Structure</strong>
+    Firestore stores data in Collections (like folders) → Documents (like files) → Fields (like key-value pairs). A document can contain sub-collections.
+    Example: <code>users/{userId}/orders/{orderId}</code>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Firestore CRUD Service</div>
+    <pre><span class="kw">import</span> <span class="str">'package:cloud_firestore/cloud_firestore.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:firebase_auth/firebase_auth.dart'</span>;
+
+<span class="kw">class</span> <span class="tp">TodoService</span> {
+  <span class="kw">final</span> _db   = <span class="tp">FirebaseFirestore</span>.instance;
+  <span class="kw">final</span> _auth = <span class="tp">FirebaseAuth</span>.instance;
+
+  <span class="cm">// Reference to current user's todos sub-collection</span>
+  <span class="tp">CollectionReference</span> <span class="kw">get</span> _todosRef =>
+    _db.<span class="fn">collection</span>(<span class="str">'users'</span>)
+       .<span class="fn">doc</span>(_auth.currentUser!.uid)     <span class="cm">// user-scoped data</span>
+       .<span class="fn">collection</span>(<span class="str">'todos'</span>);
+
+  <span class="cm">// ── CREATE ────────────────────────────────────────────────────</span>
+  <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">addTodo</span>(<span class="tp">String</span> title, <span class="tp">String</span> description) <span class="kw">async</span> {
+    <span class="kw">await</span> _todosRef.<span class="fn">add</span>({
+      <span class="str">'title'</span>      : title,
+      <span class="str">'description'</span>: description,
+      <span class="str">'isCompleted'</span>: <span class="kw">false</span>,
+      <span class="str">'createdAt'</span>  : <span class="tp">FieldValue</span>.serverTimestamp(), <span class="cm">// server time</span>
+    });
+  }
+
+  <span class="cm">// ── READ (one-time) ───────────────────────────────────────────</span>
+  <span class="tp">Future</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Todo</span>&gt;&gt; <span class="fn">getTodos</span>() <span class="kw">async</span> {
+    <span class="kw">final</span> snapshot = <span class="kw">await</span> _todosRef
+      .<span class="fn">orderBy</span>(<span class="str">'createdAt'</span>, descending: <span class="kw">true</span>)
+      .<span class="fn">get</span>();
+    <span class="kw">return</span> snapshot.docs
+      .<span class="fn">map</span>((doc) => <span class="tp">Todo</span>.<span class="fn">fromDoc</span>(doc))
+      .<span class="fn">toList</span>();
+  }
+
+  <span class="cm">// ── READ (real-time stream) ───────────────────────────────────</span>
+  <span class="tp">Stream</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Todo</span>&gt;&gt; <span class="fn">watchTodos</span>() {
+    <span class="kw">return</span> _todosRef
+      .<span class="fn">orderBy</span>(<span class="str">'createdAt'</span>, descending: <span class="kw">true</span>)
+      .<span class="fn">snapshots</span>()          <span class="cm">// returns a Stream</span>
+      .<span class="fn">map</span>((snapshot) => snapshot.docs
+        .<span class="fn">map</span>((doc) => <span class="tp">Todo</span>.<span class="fn">fromDoc</span>(doc))
+        .<span class="fn">toList</span>());
+  }
+
+  <span class="cm">// ── UPDATE ────────────────────────────────────────────────────</span>
+  <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">toggleComplete</span>(<span class="tp">String</span> docId, <span class="tp">bool</span> current) <span class="kw">async</span> {
+    <span class="kw">await</span> _todosRef.<span class="fn">doc</span>(docId).<span class="fn">update</span>({
+      <span class="str">'isCompleted'</span>: !current,
+      <span class="str">'updatedAt'</span>  : <span class="tp">FieldValue</span>.serverTimestamp(),
+    });
+  }
+
+  <span class="cm">// ── DELETE ────────────────────────────────────────────────────</span>
+  <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">deleteTodo</span>(<span class="tp">String</span> docId) <span class="kw">async</span> {
+    <span class="kw">await</span> _todosRef.<span class="fn">doc</span>(docId).<span class="fn">delete</span>();
+  }
+
+  <span class="cm">// ── BATCH WRITE (multiple ops in one atomic transaction) ──────</span>
+  <span class="tp">Future</span>&lt;<span class="tp">void</span>&gt; <span class="fn">markAllComplete</span>(<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; docIds) <span class="kw">async</span> {
+    <span class="kw">final</span> batch = _db.<span class="fn">batch</span>();
+    <span class="kw">for</span> (<span class="kw">final</span> id <span class="kw">in</span> docIds) {
+      batch.<span class="fn">update</span>(_todosRef.<span class="fn">doc</span>(id), {<span class="str">'isCompleted'</span>: <span class="kw">true</span>});
+    }
+    <span class="kw">await</span> batch.<span class="fn">commit</span>();  <span class="cm">// all updates applied together</span>
+  }
+}
+
+<span class="cm">// ── Model class with Firestore ────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">Todo</span> {
+  <span class="kw">final</span> <span class="tp">String</span>   id;
+  <span class="kw">final</span> <span class="tp">String</span>   title;
+  <span class="kw">final</span> <span class="tp">String</span>   description;
+  <span class="kw">final</span> <span class="tp">bool</span>     isCompleted;
+  <span class="kw">final</span> <span class="tp">DateTime?</span> createdAt;
+
+  <span class="kw">const</span> <span class="tp">Todo</span>({<span class="kw">required</span> <span class="kw">this</span>.id, <span class="kw">required</span> <span class="kw">this</span>.title,
+    <span class="kw">required</span> <span class="kw">this</span>.description, <span class="kw">required</span> <span class="kw">this</span>.isCompleted, <span class="kw">this</span>.createdAt});
+
+  <span class="cm">// Factory from Firestore document snapshot</span>
+  <span class="kw">factory</span> <span class="tp">Todo</span>.<span class="fn">fromDoc</span>(<span class="tp">DocumentSnapshot</span> doc) {
+    <span class="kw">final</span> data = doc.data() <span class="kw">as</span> <span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="kw">dynamic</span>&gt;;
+    <span class="kw">return</span> <span class="tp">Todo</span>(
+      id:          doc.id,
+      title:       data[<span class="str">'title'</span>]       ?? <span class="str">''</span>,
+      description: data[<span class="str">'description'</span>] ?? <span class="str">''</span>,
+      isCompleted: data[<span class="str">'isCompleted'</span>] ?? <span class="kw">false</span>,
+      createdAt:   (data[<span class="str">'createdAt'</span>] <span class="kw">as</span> <span class="tp">Timestamp?</span>)?.<span class="fn">toDate</span>(),
+    );
+  }
+}</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Flutter — StreamBuilder for Real-time Todos</div>
+    <pre><span class="kw">class</span> <span class="tp">TodoListScreen</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">TodoListScreen</span>({<span class="kw">super</span>.key});
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'My Todos'</span>)),
+      body: <span class="tp">StreamBuilder</span>&lt;<span class="tp">List</span>&lt;<span class="tp">Todo</span>&gt;&gt;(
+        stream: <span class="tp">TodoService</span>().<span class="fn">watchTodos</span>(),   <span class="cm">// real-time!</span>
+        builder: (context, snapshot) {
+          <span class="kw">if</span> (snapshot.connectionState == <span class="tp">ConnectionState</span>.waiting) {
+            <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">CircularProgressIndicator</span>());
+          }
+          <span class="kw">if</span> (snapshot.hasError) {
+            <span class="kw">return</span> <span class="tp">Center</span>(child: <span class="tp">Text</span>(<span class="str">'Error: </span><span class="op">${snapshot.error}</span><span class="str">'</span>));
+          }
+          <span class="kw">final</span> todos = snapshot.data ?? [];
+          <span class="kw">if</span> (todos.isEmpty) {
+            <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">Text</span>(<span class="str">'No todos yet. Add one!'</span>));
+          }
+          <span class="kw">return</span> <span class="tp">ListView</span>.<span class="fn">builder</span>(
+            itemCount: todos.length,
+            itemBuilder: (_, i) {
+              <span class="kw">final</span> todo = todos[i];
+              <span class="kw">return</span> <span class="tp">Dismissible</span>(
+                key: <span class="tp">Key</span>(todo.id),
+                onDismissed: (_) => <span class="tp">TodoService</span>().<span class="fn">deleteTodo</span>(todo.id),
+                background: <span class="tp">Container</span>(color: <span class="tp">Colors</span>.red),
+                child: <span class="tp">CheckboxListTile</span>(
+                  value: todo.isCompleted,
+                  title: <span class="tp">Text</span>(
+                    todo.title,
+                    style: <span class="tp">TextStyle</span>(
+                      decoration: todo.isCompleted
+                        ? <span class="tp">TextDecoration</span>.lineThrough
+                        : <span class="kw">null</span>,
+                    ),
+                  ),
+                  onChanged: (_) =>
+                    <span class="tp">TodoService</span>().<span class="fn">toggleComplete</span>(todo.id, todo.isCompleted),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}</pre>
+  </div>
+</div>
+
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">4</div>
+    <h3>Firestore Security Rules</h3>
+    <span class="difficulty d-adv">Advanced</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Firestore — Security Rules (Firestore Console)</div>
+    <pre><span class="cm">// These rules go in Firebase Console → Firestore → Rules</span>
+
+rules_version = <span class="str">'2'</span>;
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    <span class="cm">// Users can only read/write their OWN user document</span>
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+                         &amp;&amp; request.auth.uid == userId;
+
+      <span class="cm">// Same rule for sub-collections</span>
+      match /todos/{todoId} {
+        allow read, write: if request.auth != null
+                           &amp;&amp; request.auth.uid == userId;
+      }
+    }
+
+    <span class="cm">// Public posts — anyone logged in can read, only author can write</span>
+    match /posts/{postId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null
+                             &amp;&amp; resource.data.authorId == request.auth.uid;
+    }
+  }
+}</pre>
+  </div>
+</div>
+
+<div class="exercise">
+  <div class="exercise-header"><div class="ex-num">Exercise 6</div><h4>Community Forum App</h4></div>
+  <div class="exercise-body">
+    Build a Community Forum with Firebase:
+    <ul>
+      <li>Registration: email, password, display name (save to Firestore user doc)</li>
+      <li>Login with error handling (user-friendly messages)</li>
+      <li>Auth guard: redirect to login if not authenticated</li>
+      <li>Home feed: StreamBuilder showing all posts in real-time (title, body, author, timestamp)</li>
+      <li>Add post: form with title + body (saved with authorId and authorName)</li>
+      <li>Delete: only show delete button on your own posts</li>
+      <li>Security rules: users can only delete their own posts</li>
+    </ul>
+    <div class="hint">When creating a post, save the author's uid: <code>'authorId': FirebaseAuth.instance.currentUser!.uid</code>. In the UI, compare <code>post.authorId == currentUser.uid</code> to show/hide the delete button.</div>
+  </div>
+</div>
+
+<div class="qa-section">
+  <h3>Week 6 — Interview Questions & Answers</h3>
+  <div class="qa-item">
+    <div class="qa-q">Q1. What is the difference between Firestore .get() and .snapshots()?</div>
+    <div class="qa-a"><code>.get()</code> fetches data once and returns a Future. Use it when you need data only once (e.g., loading a profile page). <code>.snapshots()</code> returns a Stream that emits a new event every time the data changes in Firestore. Use it for real-time data (chat, live feeds, collaborative apps). StreamBuilder listens to this stream.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q2. What is FieldValue.serverTimestamp() and why use it?</div>
+    <div class="qa-a">It tells Firestore to use the SERVER's current time when the document is written, not the client's time. This is important because client device clocks can be wrong or manipulated. Use <code>FieldValue.serverTimestamp()</code> for createdAt, updatedAt fields to ensure consistent ordering.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q3. What are Firestore security rules? Why are they critical?</div>
+    <div class="qa-a">Security rules are server-side access control rules. Without them, anyone who has your Firebase project ID can read/write all your data. Rules ensure: (1) Users can only access their own data, (2) Only authenticated users can write, (3) Data validation (field types, required fields). Always set rules before going to production.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q4. What is a Firestore batch write? When would you use it?</div>
+    <div class="qa-a">A batch write executes multiple Firestore operations (add, update, delete) atomically — either ALL succeed or NONE do. Use it when operations must be consistent: e.g., when a user makes a purchase, simultaneously deduct balance AND create order record. This prevents partial updates if the network drops mid-operation.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q5. How do you handle Firebase Auth error codes?</div>
+    <div class="qa-a">Catch <code>FirebaseAuthException</code> and check its <code>code</code> property. Common codes: <code>user-not-found</code>, <code>wrong-password</code>, <code>email-already-in-use</code>, <code>weak-password</code>, <code>invalid-email</code>. Always map these to user-friendly messages. Never show raw Firebase error messages to users.</div>
+  </div>
+</div>
+
+<div class="summary">
+  <h4>Part 2 Summary — What You Learned</h4>
+  <ul>
+    <li>Future, async/await, then/catchError — async execution model</li>
+    <li>HTTP package: GET/POST, status code handling, headers</li>
+    <li>JSON parsing: jsonDecode, model classes, fromJson factory</li>
+    <li>FutureBuilder: all 4 states — waiting, error, empty, data</li>
+    <li>Provider: ChangeNotifier, notifyListeners, context.watch vs context.read</li>
+    <li>Consumer and Selector for granular rebuilds</li>
+    <li>SharedPreferences: persist primitives across app restarts</li>
+    <li>Clean feature-first folder structure</li>
+    <li>Firebase setup: FlutterFire CLI, initializeApp</li>
+    <li>Firebase Auth: register, login, logout, authStateChanges stream, error handling</li>
+    <li>Firestore CRUD: add, get, update, delete, batch writes</li>
+    <li>Real-time data: snapshots() stream + StreamBuilder</li>
+    <li>Security rules: per-user data isolation</li>
+  </ul>
+</div>
+
+</div>
+
+<div style="background:#0f172a;padding:20px 60px;display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:40px;">
+  <span>Flutter Deep Study Guide · Part 2 of 3 · Weeks 4–6</span>
+  <span>Continue with Part 3: Advanced UI · Animations · Testing · Final Project →</span>
+</div>
+
+</body>
+</html>

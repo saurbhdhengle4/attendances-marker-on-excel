@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter Deep Study Guide — Weeks 1–3</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:13.5px;color:#1a1a2e;background:#fff;line-height:1.7;}
+
+/* COVER */
+.cover{background:#0f172a;color:#fff;padding:80px 60px;text-align:center;page-break-after:always;}
+.cover .tag{background:#38bdf8;color:#0f172a;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 20px;border-radius:20px;display:inline-block;margin-bottom:24px;}
+.cover h1{font-size:42px;font-weight:900;line-height:1.1;margin-bottom:12px;}
+.cover h1 span{color:#38bdf8;}
+.cover p{font-size:15px;color:#94a3b8;margin-top:10px;}
+.cover .parts{display:inline-grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px;}
+.cover .part-box{background:#1e293b;border:1px solid #334155;border-radius:8px;padding:14px 18px;font-size:12px;color:#e2e8f0;}
+.cover .part-box strong{display:block;color:#38bdf8;font-size:14px;margin-bottom:4px;}
+
+/* WEEK HEADER */
+.week-cover{padding:50px 60px 30px;border-bottom:3px solid #e2e8f0;page-break-before:always;}
+.week-cover .wnum{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#38bdf8;margin-bottom:8px;}
+.week-cover h2{font-size:30px;font-weight:900;color:#0f172a;}
+.week-cover .subtitle{font-size:14px;color:#64748b;margin-top:6px;}
+.week-cover .goals{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.week-cover .goal-badge{background:#f0f9ff;border:1px solid #bae6fd;color:#0369a1;font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;}
+
+/* CONTENT */
+.content{padding:36px 60px;}
+
+/* TOPIC BLOCK */
+.topic{margin-bottom:40px;}
+.topic-header{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+.topic-num{background:#0f172a;color:#38bdf8;font-size:12px;font-weight:700;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.topic-header h3{font-size:18px;font-weight:800;color:#0f172a;}
+.topic-header .difficulty{font-size:10px;font-weight:700;padding:3px 10px;border-radius:10px;}
+.d-basic{background:#dcfce7;color:#14532d;}
+.d-inter{background:#fef9c3;color:#713f12;}
+.d-adv  {background:#fee2e2;color:#7f1d1d;}
+
+/* THEORY BOX */
+.theory{background:#f8fafc;border-left:4px solid #38bdf8;border-radius:0 8px 8px 0;padding:16px 20px;margin-bottom:14px;font-size:13px;color:#334155;}
+.theory strong{color:#0f172a;display:block;margin-bottom:6px;font-size:14px;}
+
+/* CODE BLOCK */
+.code-wrap{margin-bottom:16px;}
+.code-label{background:#1e293b;color:#38bdf8;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:8px 8px 0 0;display:inline-block;}
+pre{background:#0f172a;color:#e2e8f0;padding:18px 20px;border-radius:0 8px 8px 8px;font-family:'Courier New',monospace;font-size:12px;line-height:1.8;overflow-x:auto;white-space:pre-wrap;margin-bottom:0;}
+.kw {color:#c792ea;}
+.fn {color:#82aaff;}
+.str{color:#c3e88d;}
+.cm {color:#546e7a;font-style:italic;}
+.nm {color:#f78c6c;}
+.tp {color:#ffcb6b;}
+.op {color:#89ddff;}
+
+/* OUTPUT BOX */
+.output{background:#052e16;border:1px solid #166534;border-radius:8px;padding:14px 18px;font-family:'Courier New',monospace;font-size:12px;color:#86efac;margin-bottom:16px;}
+.output::before{content:"▶  Output";display:block;color:#4ade80;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:8px;}
+
+/* CALLOUT */
+.callout{border-radius:10px;padding:14px 18px;margin-bottom:16px;display:flex;gap:12px;}
+.callout.tip   {background:#eff6ff;border-left:4px solid #3b82f6;}
+.callout.warn  {background:#fffbeb;border-left:4px solid #f59e0b;}
+.callout.danger{background:#fef2f2;border-left:4px solid #ef4444;}
+.callout.pro   {background:#f0fdf4;border-left:4px solid #22c55e;}
+.callout-icon{font-size:18px;flex-shrink:0;margin-top:2px;}
+.callout-body strong{font-size:13px;display:block;margin-bottom:3px;}
+.callout-body p,.callout-body li{font-size:12px;color:#475569;}
+.callout-body ul{padding-left:16px;}
+
+/* EXERCISE */
+.exercise{background:#fafafa;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:16px;overflow:hidden;}
+.exercise-header{background:#1e293b;color:#fff;padding:10px 18px;display:flex;align-items:center;gap:10px;}
+.exercise-header .ex-num{background:#38bdf8;color:#0f172a;font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px;}
+.exercise-header h4{font-size:13px;font-weight:700;}
+.exercise-body{padding:16px 18px;font-size:13px;color:#334155;}
+.exercise-body ul{padding-left:18px;}
+.exercise-body li{padding:3px 0;}
+.hint{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:10px 14px;margin-top:10px;font-size:12px;color:#92400e;}
+.hint::before{content:"💡 Hint: ";font-weight:700;}
+
+/* INTERVIEW QA */
+.qa-section{background:#0f172a;border-radius:12px;padding:24px;margin:24px 0;}
+.qa-section h3{color:#38bdf8;font-size:16px;font-weight:700;margin-bottom:16px;border-bottom:1px solid #1e293b;padding-bottom:10px;}
+.qa-item{margin-bottom:14px;border-bottom:1px solid #1e293b;padding-bottom:14px;}
+.qa-item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0;}
+.qa-q{color:#fbbf24;font-size:13px;font-weight:600;margin-bottom:6px;}
+.qa-a{color:#cbd5e1;font-size:12px;line-height:1.7;}
+.qa-a code{background:#1e293b;color:#38bdf8;padding:1px 6px;border-radius:4px;font-family:'Courier New',monospace;}
+
+/* TABLE */
+.ref-table{width:100%;border-collapse:collapse;margin-bottom:16px;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.07);}
+.ref-table th{background:#1e293b;color:#38bdf8;padding:10px 14px;text-align:left;font-size:11px;letter-spacing:1px;text-transform:uppercase;}
+.ref-table td{padding:10px 14px;border-bottom:1px solid #f1f5f9;font-size:12px;vertical-align:top;}
+.ref-table tr:last-child td{border-bottom:none;}
+.ref-table code{background:#f1f5f9;padding:1px 6px;border-radius:4px;font-family:'Courier New',monospace;font-size:11px;}
+
+/* SECTION DIVIDER */
+.divider{height:3px;background:linear-gradient(90deg,#38bdf8,#818cf8,transparent);margin:32px 0;border-radius:2px;}
+
+/* SUMMARY BOX */
+.summary{background:linear-gradient(135deg,#0f172a,#1e293b);border-radius:12px;padding:22px 26px;margin:24px 0;color:#fff;}
+.summary h4{color:#38bdf8;font-size:15px;font-weight:700;margin-bottom:12px;}
+.summary ul{padding-left:18px;}
+.summary li{color:#cbd5e1;font-size:12px;padding:4px 0;}
+
+h4.section-h{font-size:15px;font-weight:700;color:#0f172a;margin:20px 0 10px;border-bottom:2px solid #e2e8f0;padding-bottom:6px;}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="tag">Deep Study Guide · Part 1 of 3</div>
+  <h1>Flutter & Dart<br><span>Complete Study Reference</span></h1>
+  <p>Theory · Code Examples · Exercises · Interview Q&A</p>
+  <div class="parts">
+    <div class="part-box"><strong>Part 1 (This)</strong>Weeks 1–3<br>Dart Basics · OOP · Flutter UI · State</div>
+    <div class="part-box"><strong>Part 2</strong>Weeks 4–6<br>Async · API · Firebase</div>
+    <div class="part-box"><strong>Part 3</strong>Weeks 7–12<br>Advanced UI · Project · Career</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ WEEK 1 ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Week 1</div>
+  <h2>Foundations of Dart</h2>
+  <div class="subtitle">Variables · Data Types · Control Flow · Functions · Collections</div>
+  <div class="goals">
+    <span class="goal-badge">Write Dart programs from scratch</span>
+    <span class="goal-badge">Understand null safety</span>
+    <span class="goal-badge">Use all collection types</span>
+    <span class="goal-badge">Write reusable functions</span>
+  </div>
+</div>
+<div class="content">
+
+<!-- TOPIC 1.1 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h3>Why Dart? Why Flutter?</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="theory">
+    <strong>What is Dart?</strong>
+    Dart is a strongly-typed, object-oriented programming language created by Google. It compiles to native ARM code (for mobile/desktop) and JavaScript (for web). Flutter uses Dart because Dart can be compiled ahead-of-time (AOT) for production and just-in-time (JIT) for development (hot reload).
+  </div>
+  <div class="theory">
+    <strong>What is Flutter?</strong>
+    Flutter is a UI toolkit — it draws every pixel itself using the Skia/Impeller rendering engine. This means your app looks identical on Android, iOS, Web, and Desktop. Flutter does NOT use native widgets — it paints its own. That is why it is fast and consistent.
+  </div>
+  <table class="ref-table">
+    <tr><th>Feature</th><th>Flutter</th><th>React Native</th><th>Native Android</th></tr>
+    <tr><td>Language</td><td>Dart</td><td>JavaScript</td><td>Kotlin/Java</td></tr>
+    <tr><td>Rendering</td><td>Own engine (Skia)</td><td>Native bridge</td><td>Native</td></tr>
+    <tr><td>Hot Reload</td><td>Yes (fastest)</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Cross-platform</td><td>Mobile+Web+Desktop</td><td>Mobile+Web</td><td>Android only</td></tr>
+    <tr><td>Performance</td><td>Near-native</td><td>Good</td><td>Native</td></tr>
+  </table>
+</div>
+
+<!-- TOPIC 1.2 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h3>Variables & Data Types</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="theory">
+    <strong>Dart is strongly typed with type inference</strong>
+    You can declare a type explicitly (<code>int x = 5</code>) or let Dart infer it (<code>var x = 5</code>). Use <code>var</code> for local variables. Use explicit types for class fields, function parameters, and return types.
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Dart — All Variable Types</div>
+    <pre><span class="cm">// ── Primitive Types ──────────────────────────────────────────</span>
+<span class="tp">int</span>    age     = <span class="nm">25</span>;           <span class="cm">// whole numbers</span>
+<span class="tp">double</span> salary  = <span class="nm">45000.50</span>;    <span class="cm">// decimal numbers</span>
+<span class="tp">String</span> name    = <span class="str">'Rahul'</span>;     <span class="cm">// text (single or double quotes)</span>
+<span class="tp">bool</span>   isLogin = <span class="kw">true</span>;        <span class="cm">// true / false only</span>
+
+<span class="cm">// ── Type Inference ────────────────────────────────────────────</span>
+<span class="kw">var</span> city    = <span class="str">'Mumbai'</span>;       <span class="cm">// Dart infers String</span>
+<span class="kw">var</span> pincode = <span class="nm">400001</span>;         <span class="cm">// Dart infers int</span>
+<span class="kw">final</span> pi    = <span class="nm">3.14159</span>;        <span class="cm">// final = set once at runtime</span>
+<span class="kw">const</span> maxUsers = <span class="nm">100</span>;         <span class="cm">// const = compile-time constant</span>
+
+<span class="cm">// ── Dynamic (avoid in production) ────────────────────────────</span>
+<span class="tp">dynamic</span> anything = <span class="str">'hello'</span>;
+anything = <span class="nm">42</span>;                <span class="cm">// allowed — type can change</span>
+
+<span class="cm">// ── String Interpolation ─────────────────────────────────────</span>
+<span class="tp">String</span> message = <span class="str">'Hello, </span><span class="op">$name</span><span class="str">! You are </span><span class="op">$age</span><span class="str"> years old.'</span>;
+<span class="tp">String</span> calc    = <span class="str">'Next year you will be </span><span class="op">${age + 1}</span><span class="str">.'</span>;
+<span class="fn">print</span>(message);
+<span class="fn">print</span>(calc);</pre>
+  </div>
+  <div class="output">Hello, Rahul! You are 25 years old.
+Next year you will be 26.</div>
+
+  <div class="theory">
+    <strong>final vs const — The key difference</strong>
+    <code>final</code> = value set once, but determined at runtime (e.g., current time, user input).
+    <code>const</code> = value known at compile time, baked into the binary. In Flutter, use <code>const</code> for widgets that never change — it improves performance.
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Dart — final vs const</div>
+    <pre><span class="cm">// final: value known at runtime</span>
+<span class="kw">final</span> loginTime = <span class="tp">DateTime</span>.now(); <span class="cm">// OK — runtime value</span>
+
+<span class="cm">// const: value known at compile time</span>
+<span class="kw">const</span> appName = <span class="str">'MyApp'</span>;          <span class="cm">// OK — known at compile time</span>
+
+<span class="cm">// This would FAIL:</span>
+<span class="cm">// const time = DateTime.now();   // ERROR — not a compile-time constant</span></pre>
+  </div>
+</div>
+
+<!-- TOPIC 1.3 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <h3>Null Safety — Very Important in Flutter</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="theory">
+    <strong>What is Null Safety?</strong>
+    In Dart (from version 2.12+), variables CANNOT be null by default. This prevents the most common crash in mobile apps: "NullPointerException". You must explicitly say a variable CAN be null by adding <code>?</code>.
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Dart — Null Safety Complete Guide</div>
+    <pre><span class="cm">// ── Non-nullable (default) ────────────────────────────────────</span>
+<span class="tp">String</span> name = <span class="str">'Rahul'</span>;    <span class="cm">// can NEVER be null</span>
+<span class="cm">// name = null;           // COMPILE ERROR</span>
+
+<span class="cm">// ── Nullable (add ?) ──────────────────────────────────────────</span>
+<span class="tp">String?</span> nickname = <span class="kw">null</span>;   <span class="cm">// CAN be null — use ? after type</span>
+<span class="tp">int?</span>    age      = <span class="kw">null</span>;
+
+<span class="cm">// ── Null-aware operators ──────────────────────────────────────</span>
+
+<span class="cm">// ?? (null coalescing) — use default if null</span>
+<span class="tp">String</span> display = nickname ?? <span class="str">'No nickname'</span>;
+<span class="fn">print</span>(display);  <span class="cm">// prints: No nickname</span>
+
+<span class="cm">// ?. (null-safe call) — only call if not null</span>
+<span class="fn">print</span>(nickname?.toUpperCase());  <span class="cm">// prints: null (no crash)</span>
+<span class="fn">print</span>(name.toUpperCase());       <span class="cm">// prints: RAHUL</span>
+
+<span class="cm">// ??= (null assignment) — assign only if currently null</span>
+nickname ??= <span class="str">'Rocky'</span>;   <span class="cm">// sets to 'Rocky' because it was null</span>
+<span class="fn">print</span>(nickname);         <span class="cm">// prints: Rocky</span>
+
+<span class="cm">// ! (null assertion) — you GUARANTEE it's not null</span>
+<span class="cm">// Use sparingly — crashes if wrong</span>
+<span class="tp">String</span> forced = nickname!;  <span class="cm">// OK only when you are 100% sure</span>
+
+<span class="cm">// ── Late keyword ──────────────────────────────────────────────</span>
+<span class="kw">late</span> <span class="tp">String</span> username;  <span class="cm">// will be set before use (promise to Dart)</span>
+username = <span class="str">'admin123'</span>;
+<span class="fn">print</span>(username);       <span class="cm">// OK</span></pre>
+  </div>
+
+  <div class="callout warn">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <strong>Common Mistake: Overusing !</strong>
+      <p>Using <code>someVar!</code> everywhere defeats null safety. If <code>someVar</code> is actually null at runtime, your app crashes with a LateInitializationError. Always prefer <code>??</code> or <code>?.</code> over <code>!</code>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOPIC 1.4 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">4</div>
+    <h3>Control Flow — if/else, switch, loops</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Dart — Complete Control Flow</div>
+    <pre><span class="cm">// ── if / else if / else ───────────────────────────────────────</span>
+<span class="tp">int</span> marks = <span class="nm">78</span>;
+<span class="tp">String</span> grade;
+
+<span class="kw">if</span> (marks >= <span class="nm">90</span>) {
+  grade = <span class="str">'A+'</span>;
+} <span class="kw">else if</span> (marks >= <span class="nm">75</span>) {
+  grade = <span class="str">'A'</span>;
+} <span class="kw">else if</span> (marks >= <span class="nm">60</span>) {
+  grade = <span class="str">'B'</span>;
+} <span class="kw">else</span> {
+  grade = <span class="str">'F'</span>;
+}
+<span class="fn">print</span>(<span class="str">'Grade: </span><span class="op">$grade</span><span class="str">'</span>);  <span class="cm">// Grade: A</span>
+
+<span class="cm">// ── Ternary operator (short if-else) ─────────────────────────</span>
+<span class="tp">String</span> status = marks >= <span class="nm">40</span> ? <span class="str">'Pass'</span> : <span class="str">'Fail'</span>;
+
+<span class="cm">// ── switch ────────────────────────────────────────────────────</span>
+<span class="tp">String</span> day = <span class="str">'Monday'</span>;
+<span class="kw">switch</span> (day) {
+  <span class="kw">case</span> <span class="str">'Monday'</span>:
+  <span class="kw">case</span> <span class="str">'Tuesday'</span>:
+    <span class="fn">print</span>(<span class="str">'Start of week'</span>);
+    <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="str">'Friday'</span>:
+    <span class="fn">print</span>(<span class="str">'Weekend coming!'</span>);
+    <span class="kw">break</span>;
+  <span class="kw">default</span>:
+    <span class="fn">print</span>(<span class="str">'Midweek'</span>);
+}
+
+<span class="cm">// ── for loop ──────────────────────────────────────────────────</span>
+<span class="kw">for</span> (<span class="tp">int</span> i = <span class="nm">1</span>; i <= <span class="nm">5</span>; i++) {
+  <span class="fn">print</span>(<span class="str">'Count: </span><span class="op">$i</span><span class="str">'</span>);
+}
+
+<span class="cm">// ── for-in loop (iterating collections) ──────────────────────</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; fruits = [<span class="str">'Apple'</span>, <span class="str">'Mango'</span>, <span class="str">'Banana'</span>];
+<span class="kw">for</span> (<span class="tp">String</span> fruit <span class="kw">in</span> fruits) {
+  <span class="fn">print</span>(fruit);
+}
+
+<span class="cm">// ── forEach (functional style) ────────────────────────────────</span>
+fruits.<span class="fn">forEach</span>((fruit) => <span class="fn">print</span>(<span class="str">'I like </span><span class="op">$fruit</span><span class="str">'</span>));
+
+<span class="cm">// ── while loop ────────────────────────────────────────────────</span>
+<span class="tp">int</span> count = <span class="nm">0</span>;
+<span class="kw">while</span> (count < <span class="nm">3</span>) {
+  <span class="fn">print</span>(<span class="str">'While: </span><span class="op">$count</span><span class="str">'</span>);
+  count++;
+}
+
+<span class="cm">// ── do-while (runs at least once) ────────────────────────────</span>
+<span class="tp">int</span> num = <span class="nm">10</span>;
+<span class="kw">do</span> {
+  <span class="fn">print</span>(<span class="str">'do-while: </span><span class="op">$num</span><span class="str">'</span>);
+  num--;
+} <span class="kw">while</span> (num > <span class="nm">8</span>);</pre>
+  </div>
+</div>
+
+<!-- TOPIC 1.5 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">5</div>
+    <h3>Functions — The Backbone of Dart</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Dart — All Function Types</div>
+    <pre><span class="cm">// ── Basic function ────────────────────────────────────────────</span>
+<span class="tp">int</span> <span class="fn">add</span>(<span class="tp">int</span> a, <span class="tp">int</span> b) {
+  <span class="kw">return</span> a + b;
+}
+
+<span class="cm">// ── Arrow function (single expression) ───────────────────────</span>
+<span class="tp">int</span> <span class="fn">multiply</span>(<span class="tp">int</span> a, <span class="tp">int</span> b) => a * b;
+
+<span class="cm">// ── Optional positional parameters ───────────────────────────</span>
+<span class="tp">String</span> <span class="fn">greet</span>(<span class="tp">String</span> name, [<span class="tp">String</span> title = <span class="str">'Mr'</span>]) {
+  <span class="kw">return</span> <span class="str">'Hello, </span><span class="op">$title</span><span class="str"> </span><span class="op">$name</span><span class="str">'</span>;
+}
+<span class="fn">print</span>(<span class="fn">greet</span>(<span class="str">'Rahul'</span>));          <span class="cm">// Hello, Mr Rahul</span>
+<span class="fn">print</span>(<span class="fn">greet</span>(<span class="str">'Priya'</span>, <span class="str">'Ms'</span>));   <span class="cm">// Hello, Ms Priya</span>
+
+<span class="cm">// ── Named parameters (most common in Flutter widgets) ────────</span>
+<span class="tp">String</span> <span class="fn">createProfile</span>({
+  <span class="kw">required</span> <span class="tp">String</span> name,
+  <span class="tp">int</span> age = <span class="nm">18</span>,
+  <span class="tp">String?</span> city,
+}) {
+  <span class="kw">return</span> <span class="str">'</span><span class="op">$name</span><span class="str">, </span><span class="op">$age</span><span class="str">, </span><span class="op">${city ?? 'Unknown'}</span><span class="str">'</span>;
+}
+<span class="fn">print</span>(<span class="fn">createProfile</span>(name: <span class="str">'Amit'</span>, age: <span class="nm">22</span>, city: <span class="str">'Delhi'</span>));
+<span class="fn">print</span>(<span class="fn">createProfile</span>(name: <span class="str">'Sunita'</span>));  <span class="cm">// uses defaults</span>
+
+<span class="cm">// ── Anonymous function (stored in variable) ───────────────────</span>
+<span class="kw">var</span> square = (<span class="tp">int</span> n) => n * n;
+<span class="fn">print</span>(<span class="fn">square</span>(<span class="nm">5</span>));   <span class="cm">// 25</span>
+
+<span class="cm">// ── Higher-order functions ────────────────────────────────────</span>
+<span class="cm">// Functions that take other functions as parameters</span>
+<span class="tp">void</span> <span class="fn">doTwice</span>(<span class="tp">Function</span> action) {
+  <span class="fn">action</span>();
+  <span class="fn">action</span>();
+}
+<span class="fn">doTwice</span>(() => <span class="fn">print</span>(<span class="str">'Hello!'</span>));  <span class="cm">// prints Hello! twice</span>
+
+<span class="cm">// ── Recursion ─────────────────────────────────────────────────</span>
+<span class="tp">int</span> <span class="fn">factorial</span>(<span class="tp">int</span> n) {
+  <span class="kw">if</span> (n <= <span class="nm">1</span>) <span class="kw">return</span> <span class="nm">1</span>;
+  <span class="kw">return</span> n * <span class="fn">factorial</span>(n - <span class="nm">1</span>);  <span class="cm">// calls itself</span>
+}
+<span class="fn">print</span>(<span class="fn">factorial</span>(<span class="nm">5</span>));  <span class="cm">// 120 (5×4×3×2×1)</span></pre>
+  </div>
+
+  <div class="callout pro">
+    <div class="callout-icon">✅</div>
+    <div class="callout-body">
+      <strong>Flutter uses named parameters everywhere</strong>
+      <p>Every Flutter widget uses named parameters. Example: <code>Text('Hello', style: TextStyle(fontSize: 16, color: Colors.blue))</code>. That is why learning named parameters is critical.</p>
+    </div>
+  </div>
+</div>
+
+<!-- TOPIC 1.6 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">6</div>
+    <h3>Collections — List, Map, Set</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Dart — List (Ordered, allows duplicates)</div>
+    <pre><span class="cm">// ── Creating lists ────────────────────────────────────────────</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; names   = [<span class="str">'Amit'</span>, <span class="str">'Priya'</span>, <span class="str">'Raj'</span>];
+<span class="tp">List</span>&lt;<span class="tp">int</span>&gt;    scores  = [<span class="nm">85</span>, <span class="nm">92</span>, <span class="nm">78</span>, <span class="nm">95</span>];
+<span class="kw">var</span>          mixed   = [<span class="nm">1</span>, <span class="str">'hello'</span>, <span class="kw">true</span>];  <span class="cm">// List&lt;Object&gt;</span>
+
+<span class="cm">// ── CRUD operations ───────────────────────────────────────────</span>
+names.<span class="fn">add</span>(<span class="str">'Sunita'</span>);          <span class="cm">// add at end</span>
+names.<span class="fn">insert</span>(<span class="nm">0</span>, <span class="str">'Zara'</span>);     <span class="cm">// insert at index 0</span>
+names.<span class="fn">remove</span>(<span class="str">'Raj'</span>);         <span class="cm">// remove by value</span>
+names.<span class="fn">removeAt</span>(<span class="nm">1</span>);           <span class="cm">// remove by index</span>
+<span class="fn">print</span>(names.<span class="fn">length</span>);          <span class="cm">// count</span>
+<span class="fn">print</span>(names[<span class="nm">0</span>]);              <span class="cm">// access by index</span>
+<span class="fn">print</span>(names.<span class="fn">contains</span>(<span class="str">'Amit'</span>)); <span class="cm">// true/false</span>
+
+<span class="cm">// ── Functional methods (very important for Flutter) ───────────</span>
+
+<span class="cm">// .where() — filter items</span>
+<span class="tp">List</span>&lt;<span class="tp">int</span>&gt; highScores = scores.<span class="fn">where</span>((s) => s > <span class="nm">85</span>).<span class="fn">toList</span>();
+<span class="fn">print</span>(highScores);  <span class="cm">// [92, 95]</span>
+
+<span class="cm">// .map() — transform each item</span>
+<span class="tp">List</span>&lt;<span class="tp">String</span>&gt; scoreLabels = scores.<span class="fn">map</span>((s) => <span class="str">'Score: </span><span class="op">$s</span><span class="str">'</span>).<span class="fn">toList</span>();
+<span class="fn">print</span>(scoreLabels);  <span class="cm">// [Score: 85, Score: 92, ...]</span>
+
+<span class="cm">// .reduce() — combine all items into one</span>
+<span class="tp">int</span> total = scores.<span class="fn">reduce</span>((sum, s) => sum + s);
+<span class="fn">print</span>(total);  <span class="cm">// 350</span>
+
+<span class="cm">// .any() / .every() — boolean checks</span>
+<span class="fn">print</span>(scores.<span class="fn">any</span>((s) => s > <span class="nm">90</span>));    <span class="cm">// true (some above 90)</span>
+<span class="fn">print</span>(scores.<span class="fn">every</span>((s) => s > <span class="nm">70</span>)); <span class="cm">// true (all above 70)</span>
+
+<span class="cm">// .sort() — sort in place</span>
+scores.<span class="fn">sort</span>();                          <span class="cm">// ascending</span>
+scores.<span class="fn">sort</span>((a, b) => b.<span class="fn">compareTo</span>(a)); <span class="cm">// descending</span>
+
+<span class="cm">// Spread operator</span>
+<span class="tp">List</span>&lt;<span class="tp">int</span>&gt; extra  = [<span class="nm">100</span>, <span class="nm">99</span>];
+<span class="tp">List</span>&lt;<span class="tp">int</span>&gt; merged = [...scores, ...extra, <span class="nm">88</span>];</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Dart — Map (Key-Value pairs)</div>
+    <pre><span class="cm">// ── Creating maps ─────────────────────────────────────────────</span>
+<span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="tp">int</span>&gt; studentMarks = {
+  <span class="str">'Maths'</span>  : <span class="nm">88</span>,
+  <span class="str">'Science'</span>: <span class="nm">91</span>,
+  <span class="str">'English'</span>: <span class="nm">76</span>,
+};
+
+<span class="cm">// ── Access, update, add ───────────────────────────────────────</span>
+<span class="fn">print</span>(studentMarks[<span class="str">'Maths'</span>]);          <span class="cm">// 88</span>
+studentMarks[<span class="str">'Hindi'</span>] = <span class="nm">82</span>;            <span class="cm">// add new key</span>
+studentMarks[<span class="str">'Maths'</span>] = <span class="nm">95</span>;            <span class="cm">// update existing key</span>
+studentMarks.<span class="fn">remove</span>(<span class="str">'English'</span>);       <span class="cm">// remove key</span>
+<span class="fn">print</span>(studentMarks.<span class="fn">containsKey</span>(<span class="str">'Science'</span>)); <span class="cm">// true</span>
+<span class="fn">print</span>(studentMarks.keys);               <span class="cm">// all keys</span>
+<span class="fn">print</span>(studentMarks.values);             <span class="cm">// all values</span>
+
+<span class="cm">// ── Iterating a map ───────────────────────────────────────────</span>
+studentMarks.<span class="fn">forEach</span>((subject, marks) {
+  <span class="fn">print</span>(<span class="str">'</span><span class="op">$subject</span><span class="str">: </span><span class="op">$marks</span><span class="str">'</span>);
+});</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Dart — Set (Unique values, no duplicates)</div>
+    <pre><span class="tp">Set</span>&lt;<span class="tp">String</span>&gt; tags = {<span class="str">'flutter'</span>, <span class="str">'dart'</span>, <span class="str">'mobile'</span>};
+tags.<span class="fn">add</span>(<span class="str">'flutter'</span>);  <span class="cm">// ignored — duplicate</span>
+<span class="fn">print</span>(tags.<span class="fn">length</span>);   <span class="cm">// still 3</span>
+<span class="fn">print</span>(tags.<span class="fn">contains</span>(<span class="str">'dart'</span>));  <span class="cm">// true (O(1) lookup)</span></pre>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header"><div class="ex-num">Exercise 1</div><h4>Student Mark Sheet Manager</h4></div>
+    <div class="exercise-body">
+      Create a Dart program that:
+      <ul>
+        <li>Stores student names and their marks in 5 subjects in a Map</li>
+        <li>Calculates the average for each student</li>
+        <li>Assigns a grade: A+ (&gt;=90), A (&gt;=75), B (&gt;=60), C (&gt;=45), F (below 45)</li>
+        <li>Prints students who scored above the class average</li>
+        <li>Finds the topper (highest average)</li>
+      </ul>
+      <div class="hint">Use a Map&lt;String, List&lt;int&gt;&gt; to store name → list of marks. Use .reduce() to calculate sum.</div>
+    </div>
+  </div>
+</div>
+
+<!-- WEEK 1 INTERVIEW QA -->
+<div class="qa-section">
+  <h3>Week 1 — Interview Questions & Answers</h3>
+  <div class="qa-item">
+    <div class="qa-q">Q1. What is the difference between var, final, and const in Dart?</div>
+    <div class="qa-a"><code>var</code> = mutable, type inferred at assignment. <code>final</code> = set once, value determined at runtime. <code>const</code> = compile-time constant, baked into binary. In Flutter, use <code>const</code> for widgets that never change to improve performance (they are not rebuilt).</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q2. What is null safety in Dart and why does it matter?</div>
+    <div class="qa-a">Null safety means variables cannot hold null by default. Add <code>?</code> to allow null: <code>String? name</code>. It matters because it prevents NullPointerExceptions — the most common mobile app crash. Dart checks null safety at compile time, not runtime.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q3. What is the difference between List, Set, and Map?</div>
+    <div class="qa-a"><code>List</code> = ordered, allows duplicates, accessed by index. <code>Set</code> = unordered, no duplicates, O(1) lookup. <code>Map</code> = key-value pairs, keys are unique. Use Set when you need unique values (like tags or IDs). Use Map when you need to look up values by a key.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q4. What are higher-order functions? Name 3 important ones.</div>
+    <div class="qa-a">Higher-order functions take other functions as arguments or return functions. Important ones: <code>.map()</code> transforms each element, <code>.where()</code> filters elements, <code>.reduce()</code> combines all elements into a single value. These are used heavily in Flutter to transform lists into widget lists.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q5. What is the ?? operator? Give a real example.</div>
+    <div class="qa-a">The <code>??</code> (null coalescing) operator returns the right side if the left is null. Example: <code>String city = user.city ?? 'Mumbai'</code> — if user.city is null, city becomes 'Mumbai'. Very common in Flutter for providing fallback values.</div>
+  </div>
+</div>
+
+</div><!-- end content -->
+
+<!-- ═══════════════════════════ WEEK 2 ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Week 2</div>
+  <h2>Dart OOP + First Flutter Widgets</h2>
+  <div class="subtitle">Classes · Inheritance · Widget Tree · Layout Widgets</div>
+  <div class="goals">
+    <span class="goal-badge">Design class models</span>
+    <span class="goal-badge">Understand widget tree</span>
+    <span class="goal-badge">Build static Flutter screens</span>
+    <span class="goal-badge">Use layout widgets</span>
+  </div>
+</div>
+<div class="content">
+
+<!-- TOPIC 2.1 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h3>Classes & Objects</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Dart — Complete Class Example</div>
+    <pre><span class="kw">class</span> <span class="tp">BankAccount</span> {
+  <span class="cm">// ── Fields (instance variables) ──────────────────────────────</span>
+  <span class="tp">String</span> accountHolder;
+  <span class="tp">String</span> accountNumber;
+  <span class="tp">double</span> _balance;         <span class="cm">// _ prefix = private</span>
+  <span class="kw">static</span> <span class="tp">int</span> totalAccounts = <span class="nm">0</span>;  <span class="cm">// shared across all instances</span>
+
+  <span class="cm">// ── Default constructor ───────────────────────────────────────</span>
+  <span class="tp">BankAccount</span>(<span class="kw">this</span>.accountHolder, <span class="kw">this</span>.accountNumber, <span class="kw">this</span>._balance) {
+    <span class="tp">BankAccount</span>.totalAccounts++;
+  }
+
+  <span class="cm">// ── Named constructor ─────────────────────────────────────────</span>
+  <span class="tp">BankAccount</span>.savings(<span class="tp">String</span> holder) :
+    accountHolder = holder,
+    accountNumber = <span class="str">'SAV</span><span class="op">${DateTime.now().millisecond}</span><span class="str">'</span>,
+    _balance = <span class="nm">500.0</span>  <span class="cm">// minimum balance</span>
+  {
+    <span class="tp">BankAccount</span>.totalAccounts++;
+  }
+
+  <span class="cm">// ── Getter ────────────────────────────────────────────────────</span>
+  <span class="tp">double</span> <span class="kw">get</span> balance => _balance;
+
+  <span class="cm">// ── Methods ───────────────────────────────────────────────────</span>
+  <span class="tp">void</span> <span class="fn">deposit</span>(<span class="tp">double</span> amount) {
+    <span class="kw">if</span> (amount <= <span class="nm">0</span>) <span class="kw">throw</span> <span class="tp">ArgumentError</span>(<span class="str">'Amount must be positive'</span>);
+    _balance += amount;
+    <span class="fn">print</span>(<span class="str">'Deposited ₹</span><span class="op">$amount</span><span class="str">. New balance: ₹</span><span class="op">$_balance</span><span class="str">'</span>);
+  }
+
+  <span class="tp">bool</span> <span class="fn">withdraw</span>(<span class="tp">double</span> amount) {
+    <span class="kw">if</span> (amount > _balance) {
+      <span class="fn">print</span>(<span class="str">'Insufficient balance!'</span>);
+      <span class="kw">return false</span>;
+    }
+    _balance -= amount;
+    <span class="fn">print</span>(<span class="str">'Withdrawn ₹</span><span class="op">$amount</span><span class="str">. Remaining: ₹</span><span class="op">$_balance</span><span class="str">'</span>);
+    <span class="kw">return true</span>;
+  }
+
+  <span class="cm">// ── toString override ─────────────────────────────────────────</span>
+  <span class="op">@override</span>
+  <span class="tp">String</span> <span class="fn">toString</span>() =>
+    <span class="str">'Account[</span><span class="op">$accountNumber</span><span class="str">] holder: </span><span class="op">$accountHolder</span><span class="str">, balance: ₹</span><span class="op">$_balance</span><span class="str">'</span>;
+}
+
+<span class="cm">// ── Using the class ───────────────────────────────────────────</span>
+<span class="tp">void</span> <span class="fn">main</span>() {
+  <span class="kw">var</span> acc1 = <span class="tp">BankAccount</span>(<span class="str">'Rahul'</span>, <span class="str">'ACC001'</span>, <span class="nm">1000.0</span>);
+  <span class="kw">var</span> acc2 = <span class="tp">BankAccount</span>.savings(<span class="str">'Priya'</span>);  <span class="cm">// named constructor</span>
+
+  acc1.<span class="fn">deposit</span>(<span class="nm">500</span>);
+  acc1.<span class="fn">withdraw</span>(<span class="nm">200</span>);
+  <span class="fn">print</span>(acc1);
+  <span class="fn">print</span>(<span class="str">'Total accounts: </span><span class="op">${BankAccount.totalAccounts}</span><span class="str">'</span>);
+}</pre>
+  </div>
+</div>
+
+<!-- TOPIC 2.2 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h3>Inheritance & Polymorphism</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Dart — Inheritance Complete Example</div>
+    <pre><span class="cm">// ── Abstract class (blueprint, cannot be instantiated) ────────</span>
+<span class="kw">abstract class</span> <span class="tp">Animal</span> {
+  <span class="tp">String</span> name;
+  <span class="tp">int</span> age;
+
+  <span class="tp">Animal</span>(<span class="kw">this</span>.name, <span class="kw">this</span>.age);
+
+  <span class="cm">// Abstract method — MUST be overridden by child class</span>
+  <span class="tp">String</span> <span class="fn">makeSound</span>();
+
+  <span class="cm">// Concrete method — can be used as-is or overridden</span>
+  <span class="tp">void</span> <span class="fn">describe</span>() {
+    <span class="fn">print</span>(<span class="str">'I am </span><span class="op">$name</span><span class="str">, </span><span class="op">$age</span><span class="str"> years old. I say: </span><span class="op">${makeSound()}</span><span class="str">'</span>);
+  }
+}
+
+<span class="cm">// ── Child class (extends = inherits) ─────────────────────────</span>
+<span class="kw">class</span> <span class="tp">Dog</span> <span class="kw">extends</span> <span class="tp">Animal</span> {
+  <span class="tp">String</span> breed;
+
+  <span class="tp">Dog</span>(<span class="tp">String</span> name, <span class="tp">int</span> age, <span class="kw">this</span>.breed) : <span class="kw">super</span>(name, age);
+
+  <span class="op">@override</span>
+  <span class="tp">String</span> <span class="fn">makeSound</span>() => <span class="str">'Woof! Woof!'</span>;
+
+  <span class="tp">void</span> <span class="fn">fetch</span>() => <span class="fn">print</span>(<span class="str">'</span><span class="op">$name</span><span class="str"> is fetching the ball!'</span>);
+}
+
+<span class="kw">class</span> <span class="tp">Cat</span> <span class="kw">extends</span> <span class="tp">Animal</span> {
+  <span class="tp">bool</span> isIndoor;
+
+  <span class="tp">Cat</span>(<span class="tp">String</span> name, <span class="tp">int</span> age, <span class="kw">this</span>.isIndoor) : <span class="kw">super</span>(name, age);
+
+  <span class="op">@override</span>
+  <span class="tp">String</span> <span class="fn">makeSound</span>() => <span class="str">'Meow!'</span>;
+}
+
+<span class="cm">// ── Mixin (add capabilities without inheritance) ──────────────</span>
+<span class="kw">mixin</span> <span class="tp">Swimmer</span> {
+  <span class="tp">void</span> <span class="fn">swim</span>() => <span class="fn">print</span>(<span class="str">'Swimming!'</span>);
+}
+
+<span class="kw">class</span> <span class="tp">Duck</span> <span class="kw">extends</span> <span class="tp">Animal</span> <span class="kw">with</span> <span class="tp">Swimmer</span> {
+  <span class="tp">Duck</span>() : <span class="kw">super</span>(<span class="str">'Donald'</span>, <span class="nm">2</span>);
+  <span class="op">@override</span>
+  <span class="tp">String</span> <span class="fn">makeSound</span>() => <span class="str">'Quack!'</span>;
+}
+
+<span class="cm">// ── Polymorphism in action ────────────────────────────────────</span>
+<span class="tp">void</span> <span class="fn">main</span>() {
+  <span class="tp">List</span>&lt;<span class="tp">Animal</span>&gt; animals = [
+    <span class="tp">Dog</span>(<span class="str">'Bruno'</span>, <span class="nm">3</span>, <span class="str">'Labrador'</span>),
+    <span class="tp">Cat</span>(<span class="str">'Whiskers'</span>, <span class="nm">2</span>, <span class="kw">true</span>),
+    <span class="tp">Duck</span>(),
+  ];
+
+  <span class="cm">// Each animal calls its OWN makeSound() — that's polymorphism</span>
+  <span class="kw">for</span> (<span class="kw">var</span> animal <span class="kw">in</span> animals) {
+    animal.<span class="fn">describe</span>();
+  }
+
+  <span class="cm">// Type checking and casting</span>
+  <span class="kw">if</span> (animals[<span class="nm">0</span>] <span class="kw">is</span> <span class="tp">Dog</span>) {
+    (animals[<span class="nm">0</span>] <span class="kw">as</span> <span class="tp">Dog</span>).<span class="fn">fetch</span>();  <span class="cm">// cast to Dog to access Dog-specific method</span>
+  }
+}</pre>
+  </div>
+</div>
+
+<!-- TOPIC 2.3 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <h3>Flutter Widget Tree — The Core Concept</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="theory">
+    <strong>Everything in Flutter is a Widget</strong>
+    A widget is a Dart class that describes a piece of UI. Widgets form a tree — parent widgets contain child widgets. Flutter reads this tree and renders pixels. When state changes, Flutter rebuilds the affected part of the tree.
+  </div>
+
+  <div style="background:#0f172a;border-radius:10px;padding:20px 24px;margin-bottom:16px;font-family:'Courier New',monospace;font-size:12px;color:#e2e8f0;line-height:2;">
+    <div style="color:#38bdf8;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">WIDGET TREE VISUALIZED</div>
+    <pre style="background:transparent;padding:0;color:#e2e8f0;font-size:12px;">MaterialApp
+└── Scaffold
+    ├── AppBar
+    │   └── Text('My App')
+    └── body: Column
+        ├── Container
+        │   └── Text('Hello World')
+        ├── SizedBox(height: 20)
+        └── ElevatedButton
+            └── Text('Press Me')</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Complete main.dart Structure</div>
+    <pre><span class="kw">import</span> <span class="str">'package:flutter/material.dart'</span>;
+
+<span class="cm">// Entry point of every Flutter app</span>
+<span class="tp">void</span> <span class="fn">main</span>() {
+  <span class="fn">runApp</span>(<span class="kw">const</span> <span class="tp">MyApp</span>());
+}
+
+<span class="cm">// Root widget — StatelessWidget (no state changes here)</span>
+<span class="kw">class</span> <span class="tp">MyApp</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">MyApp</span>({<span class="kw">super</span>.key});  <span class="cm">// const constructor — performance optimization</span>
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">MaterialApp</span>(
+      title: <span class="str">'My Flutter App'</span>,
+      debugShowCheckedModeBanner: <span class="kw">false</span>,
+      theme: <span class="tp">ThemeData</span>(
+        primarySwatch: <span class="tp">Colors</span>.blue,
+        useMaterial3: <span class="kw">true</span>,
+      ),
+      home: <span class="kw">const</span> <span class="tp">HomeScreen</span>(),
+    );
+  }
+}
+
+<span class="cm">// Home screen widget</span>
+<span class="kw">class</span> <span class="tp">HomeScreen</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">HomeScreen</span>({<span class="kw">super</span>.key});
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      <span class="cm">// AppBar at the top</span>
+      appBar: <span class="tp">AppBar</span>(
+        title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Home Screen'</span>),
+        backgroundColor: <span class="tp">Colors</span>.blue,
+        foregroundColor: <span class="tp">Colors</span>.white,
+      ),
+      <span class="cm">// Main content area</span>
+      body: <span class="tp">Center</span>(
+        child: <span class="tp">Column</span>(
+          mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center,
+          children: [
+            <span class="kw">const</span> <span class="tp">Text</span>(
+              <span class="str">'Hello, Flutter!'</span>,
+              style: <span class="tp">TextStyle</span>(fontSize: <span class="nm">24</span>, fontWeight: <span class="tp">FontWeight</span>.bold),
+            ),
+            <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">16</span>),
+            <span class="tp">ElevatedButton</span>(
+              onPressed: () => <span class="fn">print</span>(<span class="str">'Button pressed!'</span>),
+              child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Press Me'</span>),
+            ),
+          ],
+        ),
+      ),
+      <span class="cm">// Floating action button</span>
+      floatingActionButton: <span class="tp">FloatingActionButton</span>(
+        onPressed: () {},
+        child: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.add),
+      ),
+    );
+  }
+}</pre>
+  </div>
+</div>
+
+<!-- TOPIC 2.4 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">4</div>
+    <h3>Layout Widgets — Building Real UIs</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — All Essential Layout Widgets</div>
+    <pre><span class="cm">// ── Container — most versatile widget ────────────────────────</span>
+<span class="tp">Container</span>(
+  width: <span class="nm">200</span>,
+  height: <span class="nm">100</span>,
+  margin: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">8</span>),
+  padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.symmetric(horizontal: <span class="nm">16</span>, vertical: <span class="nm">8</span>),
+  decoration: <span class="tp">BoxDecoration</span>(
+    color: <span class="tp">Colors</span>.blue,
+    borderRadius: <span class="tp">BorderRadius</span>.circular(<span class="nm">12</span>),
+    boxShadow: [
+      <span class="tp">BoxShadow</span>(
+        color: <span class="tp">Colors</span>.blue.withOpacity(<span class="nm">0.3</span>),
+        blurRadius: <span class="nm">8</span>,
+        offset: <span class="kw">const</span> <span class="tp">Offset</span>(<span class="nm">0</span>, <span class="nm">4</span>),
+      ),
+    ],
+  ),
+  child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Styled Box'</span>, style: <span class="tp">TextStyle</span>(color: <span class="tp">Colors</span>.white)),
+),
+
+<span class="cm">// ── Column — vertical layout ──────────────────────────────────</span>
+<span class="tp">Column</span>(
+  mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.spaceBetween, <span class="cm">// vertical spacing</span>
+  crossAxisAlignment: <span class="tp">CrossAxisAlignment</span>.start,       <span class="cm">// horizontal align</span>
+  children: [
+    <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Item 1'</span>),
+    <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Item 2'</span>),
+    <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Item 3'</span>),
+  ],
+),
+
+<span class="cm">// ── Row — horizontal layout ───────────────────────────────────</span>
+<span class="tp">Row</span>(
+  mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.spaceEvenly,
+  children: [
+    <span class="tp">Icon</span>(<span class="tp">Icons</span>.home),
+    <span class="tp">Icon</span>(<span class="tp">Icons</span>.search),
+    <span class="tp">Icon</span>(<span class="tp">Icons</span>.person),
+  ],
+),
+
+<span class="cm">// ── Expanded — fills remaining space ─────────────────────────</span>
+<span class="tp">Row</span>(
+  children: [
+    <span class="tp">Expanded</span>(flex: <span class="nm">2</span>, child: <span class="tp">Container</span>(color: <span class="tp">Colors</span>.red)),    <span class="cm">// 2/3 width</span>
+    <span class="tp">Expanded</span>(flex: <span class="nm">1</span>, child: <span class="tp">Container</span>(color: <span class="tp">Colors</span>.blue)),   <span class="cm">// 1/3 width</span>
+  ],
+),
+
+<span class="cm">// ── Stack — overlapping widgets ───────────────────────────────</span>
+<span class="tp">Stack</span>(
+  children: [
+    <span class="tp">Image</span>.network(<span class="str">'https://...'</span>),            <span class="cm">// background image</span>
+    <span class="tp">Positioned</span>(                               <span class="cm">// position on top</span>
+      bottom: <span class="nm">16</span>,
+      left: <span class="nm">16</span>,
+      child: <span class="kw">const</span> <span class="tp">Text</span>(
+        <span class="str">'Photo Caption'</span>,
+        style: <span class="tp">TextStyle</span>(color: <span class="tp">Colors</span>.white, fontSize: <span class="nm">18</span>),
+      ),
+    ),
+  ],
+),
+
+<span class="cm">// ── Padding & SizedBox ────────────────────────────────────────</span>
+<span class="tp">Padding</span>(
+  padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">16</span>),
+  child: <span class="tp">Column</span>(children: [
+    <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Top item'</span>),
+    <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">20</span>),  <span class="cm">// adds 20px vertical space</span>
+    <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Bottom item'</span>),
+  ]),
+),</pre>
+  </div>
+
+  <div class="callout tip">
+    <div class="callout-icon">💡</div>
+    <div class="callout-body">
+      <strong>mainAxisAlignment vs crossAxisAlignment</strong>
+      <ul>
+        <li>In a <strong>Column</strong>: main = vertical, cross = horizontal</li>
+        <li>In a <strong>Row</strong>: main = horizontal, cross = vertical</li>
+        <li>Think of "main" as the direction widgets flow, "cross" as perpendicular to it</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header"><div class="ex-num">Exercise 2</div><h4>Build a Profile Card UI</h4></div>
+    <div class="exercise-body">
+      Build a Flutter screen that shows a profile card with:
+      <ul>
+        <li>A circular profile photo (use CircleAvatar)</li>
+        <li>Name in bold (20px)</li>
+        <li>Job title in grey (14px)</li>
+        <li>A row with 3 stats: Posts, Followers, Following</li>
+        <li>An "Edit Profile" button</li>
+        <li>Card should have rounded corners and a shadow</li>
+      </ul>
+      <div class="hint">Wrap everything in a Card widget, use Column for vertical layout, Row for the stats section. Use CircleAvatar(radius: 50) for the photo.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa-section">
+  <h3>Week 2 — Interview Questions & Answers</h3>
+  <div class="qa-item">
+    <div class="qa-q">Q1. What is the difference between StatelessWidget and StatefulWidget?</div>
+    <div class="qa-a"><code>StatelessWidget</code> = cannot change after it's built. Used for static UI like Text, Icon, Image. <code>StatefulWidget</code> = has mutable state; when state changes, it rebuilds. The state is stored in a separate <code>State</code> object. Rule: if your widget doesn't change based on user interaction or data updates, use StatelessWidget.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q2. What is the Widget tree? Why does it matter?</div>
+    <div class="qa-a">The widget tree is a hierarchy of widgets that describes your UI. It matters because Flutter uses it to efficiently rebuild only the parts that changed. When setState() is called, Flutter rebuilds only the widget subtree below the StatefulWidget — not the whole app.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q3. What is the difference between extends, implements, and with in Dart?</div>
+    <div class="qa-a"><code>extends</code> = inherit from one class (IS-A relationship, gets all methods). <code>implements</code> = must implement all methods of the interface (no inherited behavior). <code>with</code> = mixin (add capabilities without full inheritance, can use multiple). Flutter widgets use <code>extends StatelessWidget</code> or <code>extends StatefulWidget</code>.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q4. Why do we use const constructors in Flutter widgets?</div>
+    <div class="qa-a"><code>const</code> widgets are created at compile time and cached. If a const widget's build is triggered again, Flutter reuses the same instance instead of creating a new one. This reduces memory allocation and improves rendering performance, especially in lists.</div>
+  </div>
+</div>
+
+</div>
+
+<!-- ═══════════════════════════ WEEK 3 ═══════════════════════════ -->
+<div class="week-cover">
+  <div class="wnum">Week 3</div>
+  <h2>State Management & Core UI Widgets</h2>
+  <div class="subtitle">StatefulWidget · Forms · Navigation · Lists · UI Polish</div>
+  <div class="goals">
+    <span class="goal-badge">Manage UI state with setState</span>
+    <span class="goal-badge">Build validated forms</span>
+    <span class="goal-badge">Navigate between screens</span>
+    <span class="goal-badge">Build scrollable lists</span>
+  </div>
+</div>
+<div class="content">
+
+<!-- TOPIC 3.1 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">1</div>
+    <h3>StatefulWidget & setState — Deep Dive</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="theory">
+    <strong>Widget Lifecycle (you MUST know this for interviews)</strong>
+    A StatefulWidget has two classes: the widget itself (immutable) and its State (mutable). The lifecycle: <code>createState()</code> → <code>initState()</code> → <code>build()</code> → [setState → build again] → <code>dispose()</code>.
+  </div>
+
+  <div style="background:#0f172a;border-radius:10px;padding:18px 22px;margin-bottom:16px;font-family:'Courier New',monospace;font-size:11.5px;color:#e2e8f0;line-height:2;">
+    <div style="color:#38bdf8;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:8px;">STATEFULWIDGET LIFECYCLE</div>
+    <pre style="background:transparent;padding:0;color:#e2e8f0;font-size:11.5px;">1. Widget inserted into tree → createState() called
+2. State object created     → initState() called ONCE (setup here)
+3. UI rendered              → build() called
+4. User interacts           → setState() called → build() called again
+5. Widget removed           → dispose() called (cleanup here)</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Complete StatefulWidget with Lifecycle</div>
+    <pre><span class="kw">class</span> <span class="tp">CounterScreen</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> {
+  <span class="kw">const</span> <span class="tp">CounterScreen</span>({<span class="kw">super</span>.key});
+
+  <span class="op">@override</span>
+  <span class="tp">State</span>&lt;<span class="tp">CounterScreen</span>&gt; <span class="fn">createState</span>() => <span class="tp">_CounterScreenState</span>();
+}
+
+<span class="kw">class</span> <span class="tp">_CounterScreenState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">CounterScreen</span>&gt; {
+  <span class="tp">int</span> _count = <span class="nm">0</span>;                       <span class="cm">// state variable</span>
+  <span class="kw">late</span> <span class="tp">DateTime</span> _sessionStart;          <span class="cm">// set in initState</span>
+
+  <span class="cm">// Called ONCE when widget is first inserted</span>
+  <span class="op">@override</span>
+  <span class="tp">void</span> <span class="fn">initState</span>() {
+    <span class="kw">super</span>.<span class="fn">initState</span>();                   <span class="cm">// always call super first</span>
+    _sessionStart = <span class="tp">DateTime</span>.now();
+    <span class="fn">print</span>(<span class="str">'Screen opened at </span><span class="op">$_sessionStart</span><span class="str">'</span>);
+    <span class="cm">// Good place to: fetch initial data, start timers, init controllers</span>
+  }
+
+  <span class="cm">// Called when widget is removed — PREVENT MEMORY LEAKS HERE</span>
+  <span class="op">@override</span>
+  <span class="tp">void</span> <span class="fn">dispose</span>() {
+    <span class="fn">print</span>(<span class="str">'Screen closed, cleaning up...'</span>);
+    <span class="cm">// Good place to: dispose controllers, cancel timers, close streams</span>
+    <span class="kw">super</span>.<span class="fn">dispose</span>();                   <span class="cm">// always call super last</span>
+  }
+
+  <span class="tp">void</span> <span class="fn">_increment</span>() {
+    <span class="cm">// setState tells Flutter: "state changed, rebuild this widget"</span>
+    <span class="fn">setState</span>(() {
+      _count++;                         <span class="cm">// change happens INSIDE setState</span>
+    });
+  }
+
+  <span class="tp">void</span> <span class="fn">_reset</span>() {
+    <span class="fn">setState</span>(() => _count = <span class="nm">0</span>);       <span class="cm">// arrow style setState</span>
+  }
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="cm">// This runs every time setState is called</span>
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Counter'</span>)),
+      body: <span class="tp">Center</span>(
+        child: <span class="tp">Column</span>(
+          mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center,
+          children: [
+            <span class="tp">Text</span>(
+              <span class="str">'Count: </span><span class="op">$_count</span><span class="str">'</span>,
+              style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">40</span>, fontWeight: <span class="tp">FontWeight</span>.bold),
+            ),
+            <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">24</span>),
+            <span class="tp">Row</span>(
+              mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center,
+              children: [
+                <span class="tp">ElevatedButton</span>(onPressed: <span class="fn">_increment</span>, child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'+ 1'</span>)),
+                <span class="kw">const</span> <span class="tp">SizedBox</span>(width: <span class="nm">12</span>),
+                <span class="tp">OutlinedButton</span>(onPressed: <span class="fn">_reset</span>,     child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Reset'</span>)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</pre>
+  </div>
+
+  <div class="callout danger">
+    <div class="callout-icon">🚨</div>
+    <div class="callout-body">
+      <strong>Never call setState after dispose!</strong>
+      <p>If you call setState() in an async callback after the widget is removed, you get: <em>"setState() called after dispose()"</em>. Always check <code>if (mounted)</code> before calling setState in async code:</p>
+      <p><code>if (mounted) setState(() { _data = result; });</code></p>
+    </div>
+  </div>
+</div>
+
+<!-- TOPIC 3.2 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">2</div>
+    <h3>Forms & Validation — Production Ready</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Complete Login Form with Validation</div>
+    <pre><span class="kw">class</span> <span class="tp">LoginScreen</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> {
+  <span class="kw">const</span> <span class="tp">LoginScreen</span>({<span class="kw">super</span>.key});
+  <span class="op">@override</span>
+  <span class="tp">State</span>&lt;<span class="tp">LoginScreen</span>&gt; <span class="fn">createState</span>() => <span class="tp">_LoginScreenState</span>();
+}
+
+<span class="kw">class</span> <span class="tp">_LoginScreenState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">LoginScreen</span>&gt; {
+  <span class="cm">// GlobalKey links the Form widget to its state</span>
+  <span class="kw">final</span> _formKey = <span class="tp">GlobalKey</span>&lt;<span class="tp">FormState</span>&gt;();
+
+  <span class="cm">// Controllers read/write text field values</span>
+  <span class="kw">final</span> _emailCtrl    = <span class="tp">TextEditingController</span>();
+  <span class="kw">final</span> _passwordCtrl = <span class="tp">TextEditingController</span>();
+
+  <span class="tp">bool</span> _isPasswordVisible = <span class="kw">false</span>;
+  <span class="tp">bool</span> _isLoading         = <span class="kw">false</span>;
+
+  <span class="op">@override</span>
+  <span class="tp">void</span> <span class="fn">dispose</span>() {
+    <span class="cm">// MUST dispose controllers to prevent memory leaks</span>
+    _emailCtrl.<span class="fn">dispose</span>();
+    _passwordCtrl.<span class="fn">dispose</span>();
+    <span class="kw">super</span>.<span class="fn">dispose</span>();
+  }
+
+  <span class="tp">void</span> <span class="fn">_handleLogin</span>() <span class="kw">async</span> {
+    <span class="cm">// validate() runs validator on every field, returns true if all pass</span>
+    <span class="kw">if</span> (!_formKey.currentState!.<span class="fn">validate</span>()) <span class="kw">return</span>;
+
+    <span class="fn">setState</span>(() => _isLoading = <span class="kw">true</span>);
+    <span class="kw">await</span> <span class="tp">Future</span>.<span class="fn">delayed</span>(<span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">2</span>));  <span class="cm">// simulate API call</span>
+
+    <span class="kw">if</span> (mounted) {
+      <span class="fn">setState</span>(() => _isLoading = <span class="kw">false</span>);
+      <span class="tp">Navigator</span>.of(context).<span class="fn">pushReplacementNamed</span>(<span class="str">'/home'</span>);
+    }
+  }
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      body: <span class="tp">Padding</span>(
+        padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">24</span>),
+        child: <span class="tp">Form</span>(
+          key: _formKey,
+          child: <span class="tp">Column</span>(
+            mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center,
+            children: [
+              <span class="cm">// Email field</span>
+              <span class="tp">TextFormField</span>(
+                controller: _emailCtrl,
+                keyboardType: <span class="tp">TextInputType</span>.emailAddress,
+                decoration: <span class="kw">const</span> <span class="tp">InputDecoration</span>(
+                  labelText: <span class="str">'Email'</span>,
+                  hintText: <span class="str">'example@email.com'</span>,
+                  prefixIcon: <span class="tp">Icon</span>(<span class="tp">Icons</span>.email),
+                  border: <span class="tp">OutlineInputBorder</span>(),
+                ),
+                validator: (value) {
+                  <span class="kw">if</span> (value == <span class="kw">null</span> || value.<span class="fn">isEmpty</span>) {
+                    <span class="kw">return</span> <span class="str">'Email is required'</span>;
+                  }
+                  <span class="cm">// Simple email regex check</span>
+                  <span class="kw">if</span> (!value.<span class="fn">contains</span>(<span class="str">'@'</span>) || !value.<span class="fn">contains</span>(<span class="str">'.'</span>)) {
+                    <span class="kw">return</span> <span class="str">'Enter a valid email'</span>;
+                  }
+                  <span class="kw">return null</span>;  <span class="cm">// null = validation passed</span>
+                },
+              ),
+              <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">16</span>),
+
+              <span class="cm">// Password field</span>
+              <span class="tp">TextFormField</span>(
+                controller: _passwordCtrl,
+                obscureText: !_isPasswordVisible,  <span class="cm">// hide/show password</span>
+                decoration: <span class="tp">InputDecoration</span>(
+                  labelText: <span class="str">'Password'</span>,
+                  prefixIcon: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.lock),
+                  border: <span class="kw">const</span> <span class="tp">OutlineInputBorder</span>(),
+                  <span class="cm">// Toggle visibility button</span>
+                  suffixIcon: <span class="tp">IconButton</span>(
+                    icon: <span class="tp">Icon</span>(_isPasswordVisible
+                      ? <span class="tp">Icons</span>.visibility_off
+                      : <span class="tp">Icons</span>.visibility),
+                    onPressed: () => <span class="fn">setState</span>(() =>
+                      _isPasswordVisible = !_isPasswordVisible),
+                  ),
+                ),
+                validator: (value) {
+                  <span class="kw">if</span> (value == <span class="kw">null</span> || value.isEmpty) {
+                    <span class="kw">return</span> <span class="str">'Password is required'</span>;
+                  }
+                  <span class="kw">if</span> (value.length < <span class="nm">6</span>) {
+                    <span class="kw">return</span> <span class="str">'Password must be at least 6 characters'</span>;
+                  }
+                  <span class="kw">return null</span>;
+                },
+              ),
+              <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">24</span>),
+
+              <span class="cm">// Submit button (shows loader when loading)</span>
+              <span class="tp">SizedBox</span>(
+                width: <span class="kw">double</span>.infinity,
+                height: <span class="nm">50</span>,
+                child: <span class="tp">ElevatedButton</span>(
+                  onPressed: _isLoading ? <span class="kw">null</span> : <span class="fn">_handleLogin</span>,
+                  child: _isLoading
+                    ? <span class="kw">const</span> <span class="tp">CircularProgressIndicator</span>(color: <span class="tp">Colors</span>.white)
+                    : <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Login'</span>, style: <span class="tp">TextStyle</span>(fontSize: <span class="nm">16</span>)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</pre>
+  </div>
+</div>
+
+<!-- TOPIC 3.3 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">3</div>
+    <h3>Navigation — Moving Between Screens</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — Complete Navigation Guide</div>
+    <pre><span class="cm">// ── Method 1: Direct push (anonymous route) ───────────────────</span>
+<span class="tp">Navigator</span>.<span class="fn">push</span>(context,
+  <span class="tp">MaterialPageRoute</span>(
+    builder: (_) => <span class="tp">ProductDetailScreen</span>(product: selectedProduct),
+  ),
+);
+
+<span class="cm">// ── Method 2: Pop (go back) ───────────────────────────────────</span>
+<span class="tp">Navigator</span>.<span class="fn">pop</span>(context);          <span class="cm">// go back</span>
+<span class="tp">Navigator</span>.<span class="fn">pop</span>(context, result);  <span class="cm">// go back and return a value</span>
+
+<span class="cm">// ── Method 3: Named routes (recommended for larger apps) ──────</span>
+<span class="cm">// First, define routes in MaterialApp:</span>
+<span class="tp">MaterialApp</span>(
+  routes: {
+    <span class="str">'/'</span>       : (_) => <span class="kw">const</span> <span class="tp">HomeScreen</span>(),
+    <span class="str">'/login'</span>  : (_) => <span class="kw">const</span> <span class="tp">LoginScreen</span>(),
+    <span class="str">'/profile'</span>: (_) => <span class="kw">const</span> <span class="tp">ProfileScreen</span>(),
+  },
+);
+
+<span class="cm">// Then navigate:</span>
+<span class="tp">Navigator</span>.<span class="fn">pushNamed</span>(context, <span class="str">'/profile'</span>);
+<span class="tp">Navigator</span>.<span class="fn">pushReplacementNamed</span>(context, <span class="str">'/home'</span>); <span class="cm">// replace current screen</span>
+<span class="tp">Navigator</span>.<span class="fn">pushNamedAndRemoveUntil</span>(          <span class="cm">// clear all history</span>
+  context, <span class="str">'/home'</span>, (route) => <span class="kw">false</span>
+);
+
+<span class="cm">// ── Passing data between screens ─────────────────────────────</span>
+
+<span class="cm">// Screen A — push with arguments:</span>
+<span class="tp">Navigator</span>.<span class="fn">push</span>(context,
+  <span class="tp">MaterialPageRoute</span>(
+    builder: (_) => <span class="tp">DetailScreen</span>(
+      id: <span class="nm">42</span>,
+      title: <span class="str">'Product Name'</span>,
+      price: <span class="nm">299.0</span>,
+    ),
+  ),
+);
+
+<span class="cm">// Screen B — receive in constructor:</span>
+<span class="kw">class</span> <span class="tp">DetailScreen</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">final</span> <span class="tp">int</span>    id;
+  <span class="kw">final</span> <span class="tp">String</span> title;
+  <span class="kw">final</span> <span class="tp">double</span> price;
+
+  <span class="kw">const</span> <span class="tp">DetailScreen</span>({
+    <span class="kw">super</span>.key,
+    <span class="kw">required</span> <span class="kw">this</span>.id,
+    <span class="kw">required</span> <span class="kw">this</span>.title,
+    <span class="kw">required</span> <span class="kw">this</span>.price,
+  });
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="tp">Text</span>(title)),
+      body: <span class="tp">Center</span>(
+        child: <span class="tp">Text</span>(<span class="str">'Price: ₹</span><span class="op">$price</span><span class="str">'</span>, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">24</span>)),
+      ),
+    );
+  }
+}
+
+<span class="cm">// ── Await result from next screen ─────────────────────────────</span>
+<span class="kw">final</span> result = <span class="kw">await</span> <span class="tp">Navigator</span>.<span class="fn">push</span>(context,
+  <span class="tp">MaterialPageRoute</span>(builder: (_) => <span class="kw">const</span> <span class="tp">SelectColorScreen</span>()),
+);
+<span class="kw">if</span> (result != <span class="kw">null</span>) {
+  <span class="fn">setState</span>(() => _selectedColor = result);
+}</pre>
+  </div>
+</div>
+
+<!-- TOPIC 3.4 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">4</div>
+    <h3>ListView & Scrolling — Building Lists</h3>
+    <span class="difficulty d-inter">Intermediate</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — All List Widget Patterns</div>
+    <pre><span class="cm">// ── ListView.builder (ALWAYS use for dynamic data) ────────────</span>
+<span class="cm">// Only builds widgets that are visible on screen — very efficient</span>
+<span class="tp">ListView</span>.<span class="fn">builder</span>(
+  itemCount: products.length,
+  itemBuilder: (context, index) {
+    <span class="kw">final</span> product = products[index];
+    <span class="kw">return</span> <span class="tp">Card</span>(
+      margin: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.symmetric(horizontal: <span class="nm">12</span>, vertical: <span class="nm">6</span>),
+      child: <span class="tp">ListTile</span>(
+        leading: <span class="tp">CircleAvatar</span>(
+          backgroundImage: <span class="tp">NetworkImage</span>(product.imageUrl),
+        ),
+        title: <span class="tp">Text</span>(product.name, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontWeight: <span class="tp">FontWeight</span>.bold)),
+        subtitle: <span class="tp">Text</span>(<span class="str">'₹</span><span class="op">${product.price}</span><span class="str">'</span>),
+        trailing: <span class="tp">Icon</span>(<span class="tp">Icons</span>.chevron_right),
+        onTap: () => <span class="tp">Navigator</span>.<span class="fn">push</span>(context,
+          <span class="tp">MaterialPageRoute</span>(builder: (_) => <span class="tp">DetailScreen</span>(product: product)),
+        ),
+      ),
+    );
+  },
+),
+
+<span class="cm">// ── GridView.builder ──────────────────────────────────────────</span>
+<span class="tp">GridView</span>.<span class="fn">builder</span>(
+  gridDelegate: <span class="kw">const</span> <span class="tp">SliverGridDelegateWithFixedCrossAxisCount</span>(
+    crossAxisCount: <span class="nm">2</span>,       <span class="cm">// 2 columns</span>
+    crossAxisSpacing: <span class="nm">10</span>,
+    mainAxisSpacing: <span class="nm">10</span>,
+    childAspectRatio: <span class="nm">0.75</span>, <span class="cm">// height/width ratio</span>
+  ),
+  itemCount: products.length,
+  itemBuilder: (context, index) => <span class="tp">ProductCard</span>(product: products[index]),
+),
+
+<span class="cm">// ── Search filter pattern (very common in interviews) ─────────</span>
+<span class="kw">class</span> <span class="tp">_ContactListState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">ContactList</span>&gt; {
+  <span class="kw">final</span> <span class="tp">List</span>&lt;<span class="tp">String</span>&gt; _allContacts = [<span class="str">'Amit'</span>, <span class="str">'Priya'</span>, <span class="str">'Raj'</span>, <span class="str">'Sunita'</span>];
+  <span class="tp">List</span>&lt;<span class="tp">String</span>&gt; _filteredContacts = [];
+
+  <span class="op">@override</span>
+  <span class="tp">void</span> <span class="fn">initState</span>() {
+    <span class="kw">super</span>.<span class="fn">initState</span>();
+    _filteredContacts = _allContacts;  <span class="cm">// show all initially</span>
+  }
+
+  <span class="tp">void</span> <span class="fn">_filter</span>(<span class="tp">String</span> query) {
+    <span class="fn">setState</span>(() {
+      _filteredContacts = _allContacts
+        .<span class="fn">where</span>((c) => c.toLowerCase().<span class="fn">contains</span>(query.toLowerCase()))
+        .<span class="fn">toList</span>();
+    });
+  }
+
+  <span class="op">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Column</span>(
+      children: [
+        <span class="tp">Padding</span>(
+          padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">8</span>),
+          child: <span class="tp">TextField</span>(
+            onChanged: <span class="fn">_filter</span>,
+            decoration: <span class="kw">const</span> <span class="tp">InputDecoration</span>(
+              hintText: <span class="str">'Search contacts...'</span>,
+              prefixIcon: <span class="tp">Icon</span>(<span class="tp">Icons</span>.search),
+              border: <span class="tp">OutlineInputBorder</span>(),
+            ),
+          ),
+        ),
+        <span class="tp">Expanded</span>(
+          child: <span class="tp">ListView</span>.<span class="fn">builder</span>(
+            itemCount: _filteredContacts.length,
+            itemBuilder: (_, i) => <span class="tp">ListTile</span>(title: <span class="tp">Text</span>(_filteredContacts[i])),
+          ),
+        ),
+      ],
+    );
+  }
+}</pre>
+  </div>
+</div>
+
+<!-- TOPIC 3.5 -->
+<div class="topic">
+  <div class="topic-header">
+    <div class="topic-num">5</div>
+    <h3>UI Polish — SnackBar, Dialog, BottomSheet</h3>
+    <span class="difficulty d-basic">Basics</span>
+  </div>
+  <div class="code-wrap">
+    <div class="code-label">Flutter — All User Feedback Widgets</div>
+    <pre><span class="cm">// ── SnackBar (temporary message at bottom) ────────────────────</span>
+<span class="tp">ScaffoldMessenger</span>.of(context).<span class="fn">showSnackBar</span>(
+  <span class="tp">SnackBar</span>(
+    content: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Item added to cart!'</span>),
+    duration: <span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">3</span>),
+    backgroundColor: <span class="tp">Colors</span>.green,
+    action: <span class="tp">SnackBarAction</span>(
+      label: <span class="str">'Undo'</span>,
+      onPressed: () { <span class="cm">/* undo logic */</span> },
+    ),
+  ),
+);
+
+<span class="cm">// ── AlertDialog (confirmation popup) ─────────────────────────</span>
+<span class="fn">showDialog</span>(
+  context: context,
+  barrierDismissible: <span class="kw">false</span>,   <span class="cm">// tap outside = don't close</span>
+  builder: (ctx) => <span class="tp">AlertDialog</span>(
+    title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Delete Item?'</span>),
+    content: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'This action cannot be undone.'</span>),
+    actions: [
+      <span class="tp">TextButton</span>(
+        onPressed: () => <span class="tp">Navigator</span>.<span class="fn">pop</span>(ctx, <span class="kw">false</span>),  <span class="cm">// cancel</span>
+        child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Cancel'</span>),
+      ),
+      <span class="tp">ElevatedButton</span>(
+        onPressed: () => <span class="tp">Navigator</span>.<span class="fn">pop</span>(ctx, <span class="kw">true</span>),   <span class="cm">// confirm</span>
+        style: <span class="tp">ElevatedButton</span>.<span class="fn">styleFrom</span>(backgroundColor: <span class="tp">Colors</span>.red),
+        child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Delete'</span>),
+      ),
+    ],
+  ),
+).then((confirmed) {
+  <span class="kw">if</span> (confirmed == <span class="kw">true</span>) <span class="fn">_deleteItem</span>();
+});
+
+<span class="cm">// ── Modal BottomSheet (slide up panel) ───────────────────────</span>
+<span class="fn">showModalBottomSheet</span>(
+  context: context,
+  isScrollControlled: <span class="kw">true</span>,      <span class="cm">// allows taller sheets</span>
+  shape: <span class="kw">const</span> <span class="tp">RoundedRectangleBorder</span>(
+    borderRadius: <span class="tp">BorderRadius</span>.vertical(top: <span class="tp">Radius</span>.circular(<span class="nm">20</span>)),
+  ),
+  builder: (ctx) => <span class="tp">Padding</span>(
+    padding: <span class="tp">EdgeInsets</span>.only(
+      bottom: <span class="tp">MediaQuery</span>.of(ctx).viewInsets.bottom,  <span class="cm">// keyboard aware</span>
+    ),
+    child: <span class="tp">SizedBox</span>(
+      height: <span class="nm">300</span>,
+      child: <span class="tp">Column</span>(
+        children: [
+          <span class="kw">const</span> <span class="tp">ListTile</span>(title: <span class="tp">Text</span>(<span class="str">'Sort by Price'</span>)),
+          <span class="kw">const</span> <span class="tp">ListTile</span>(title: <span class="tp">Text</span>(<span class="str">'Sort by Rating'</span>)),
+          <span class="kw">const</span> <span class="tp">ListTile</span>(title: <span class="tp">Text</span>(<span class="str">'Sort by Name'</span>)),
+        ],
+      ),
+    ),
+  ),
+);</pre>
+  </div>
+
+  <div class="exercise">
+    <div class="exercise-header"><div class="ex-num">Exercise 3</div><h4>Build a Quiz App</h4></div>
+    <div class="exercise-body">
+      Build a multi-screen quiz app:
+      <ul>
+        <li>Home screen: show quiz title, high score, "Start Quiz" button</li>
+        <li>Quiz screen: show question, 4 answer options (as buttons), score, progress (Q 1 of 10)</li>
+        <li>When correct answer selected: show green highlight + SnackBar "Correct! +10"</li>
+        <li>When wrong: show red highlight + SnackBar "Wrong! The answer was X"</li>
+        <li>Auto-advance to next question after 1 second</li>
+        <li>Result screen: show final score, "Play Again" button</li>
+      </ul>
+      <div class="hint">Store questions as a List of Map objects. Use setState for score and current question index. Use Future.delayed(Duration(seconds: 1), () { setState(() { _nextQuestion(); }); }) for auto-advance.</div>
+    </div>
+  </div>
+</div>
+
+<div class="qa-section">
+  <h3>Week 3 — Interview Questions & Answers</h3>
+  <div class="qa-item">
+    <div class="qa-q">Q1. Explain the widget lifecycle of a StatefulWidget.</div>
+    <div class="qa-a">1. <code>createState()</code> — creates the State object. 2. <code>initState()</code> — called once, setup code here (init controllers, fetch data, start timers). 3. <code>build()</code> — renders UI, called every time setState is called. 4. <code>didUpdateWidget()</code> — called when parent rebuilds (optional). 5. <code>dispose()</code> — cleanup code here (dispose controllers, cancel timers). This is asked in nearly every Flutter interview.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q2. Why do we use GlobalKey for forms?</div>
+    <div class="qa-a"><code>GlobalKey&lt;FormState&gt;</code> gives you a reference to the Form widget's state from outside the widget tree. You use it to call <code>_formKey.currentState!.validate()</code> which runs the validator function on every TextFormField and returns true only if all pass.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q3. What is the difference between Navigator.push and Navigator.pushReplacement?</div>
+    <div class="qa-a"><code>push</code> adds a new screen on top of the stack — user can go back. <code>pushReplacement</code> replaces the current screen — user cannot go back to it. Use pushReplacement after login (replace login screen with home so user cannot go back to login). <code>pushAndRemoveUntil</code> clears the entire stack.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q4. Why should we always use ListView.builder instead of ListView for dynamic data?</div>
+    <div class="qa-a"><code>ListView</code> creates all items at once — if you have 1000 items, all 1000 widgets are created even if only 10 are visible. <code>ListView.builder</code> uses lazy loading — it only creates widgets that are visible on screen. This saves memory and improves scroll performance significantly.</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">Q5. Why must we dispose TextEditingController?</div>
+    <div class="qa-a">A <code>TextEditingController</code> holds a reference to native text input and registers a listener. If not disposed, it stays in memory even after the widget is removed. Over time, this causes memory leaks that slow down the app. Always dispose controllers in <code>dispose()</code>.</div>
+  </div>
+</div>
+
+<div class="summary">
+  <h4>Part 1 Summary — What You Learned</h4>
+  <ul>
+    <li>Dart types, null safety, var/final/const differences</li>
+    <li>Control flow: if/else, switch, all loop types</li>
+    <li>Functions: named params, arrow syntax, higher-order functions, recursion</li>
+    <li>Collections: List (with map/where/reduce), Map, Set</li>
+    <li>OOP: classes, constructors, inheritance, abstract, mixins, polymorphism</li>
+    <li>Flutter widget tree: MaterialApp → Scaffold → widgets</li>
+    <li>Layout: Container, Column, Row, Stack, Expanded, Padding, SizedBox</li>
+    <li>StatefulWidget lifecycle: initState → build → setState → dispose</li>
+    <li>Forms: Form, TextFormField, GlobalKey, validation, TextEditingController</li>
+    <li>Navigation: push/pop, named routes, passing data, await result</li>
+    <li>Lists: ListView.builder, GridView.builder, search filter pattern</li>
+    <li>UI polish: SnackBar, AlertDialog, ModalBottomSheet</li>
+  </ul>
+</div>
+
+</div>
+
+<div style="background:#0f172a;padding:20px 60px;display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:40px;">
+  <span>Flutter Deep Study Guide · Part 1 of 3 · Weeks 1–3</span>
+  <span>Continue with Part 2: Async, API Integration & Firebase →</span>
+</div>
+
+</body>
+</html>

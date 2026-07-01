@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flutter Day-Wise Teaching Guide — Weeks 5–8</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:13px;color:#1a1a2e;background:#f8fafc;line-height:1.7;}
+.cover{background:#0f172a;color:#fff;padding:60px;text-align:center;}
+.cover h1{font-size:38px;font-weight:900;color:#8b5cf6;}
+.cover p{color:#94a3b8;font-size:15px;margin-top:8px;}
+.cover .tag{background:#8b5cf6;color:#fff;font-size:11px;font-weight:700;padding:5px 16px;border-radius:20px;display:inline-block;margin-bottom:16px;letter-spacing:2px;text-transform:uppercase;}
+.day{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.07);margin:24px 40px;overflow:hidden;}
+.day-header{padding:18px 24px;display:flex;align-items:center;justify-content:space-between;}
+.day-header .left .day-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:.8;margin-bottom:4px;}
+.day-header .left h2{font-size:20px;font-weight:900;color:#fff;}
+.day-header .right .duration{font-size:11px;color:rgba(255,255,255,.7);}
+.day-header .right .week-tag{font-size:10px;font-weight:700;background:rgba(255,255,255,.2);padding:3px 10px;border-radius:10px;color:#fff;margin-top:4px;display:inline-block;}
+.w5d1{background:linear-gradient(135deg,#8b5cf6,#7c3aed);}
+.w5d2{background:linear-gradient(135deg,#6366f1,#4f46e5);}
+.w5d3{background:linear-gradient(135deg,#0ea5e9,#0284c7);}
+.w5d4{background:linear-gradient(135deg,#10b981,#059669);}
+.w5d5{background:linear-gradient(135deg,#f59e0b,#d97706);}
+.w6d1{background:linear-gradient(135deg,#ef4444,#dc2626);}
+.w6d2{background:linear-gradient(135deg,#ec4899,#db2777);}
+.w6d3{background:linear-gradient(135deg,#14b8a6,#0d9488);}
+.w6d4{background:linear-gradient(135deg,#f97316,#ea580c);}
+.w6d5{background:linear-gradient(135deg,#06b6d4,#0891b2);}
+.w7d1{background:linear-gradient(135deg,#a855f7,#9333ea);}
+.w7d2{background:linear-gradient(135deg,#ec4899,#db2777);}
+.w7d3{background:linear-gradient(135deg,#10b981,#059669);}
+.w7d4{background:linear-gradient(135deg,#6366f1,#4f46e5);}
+.w7d5{background:linear-gradient(135deg,#f59e0b,#d97706);}
+.w8d1{background:linear-gradient(135deg,#0ea5e9,#0284c7);}
+.w8d2{background:linear-gradient(135deg,#ef4444,#dc2626);}
+.w8d3{background:linear-gradient(135deg,#8b5cf6,#7c3aed);}
+.w8d4{background:linear-gradient(135deg,#14b8a6,#0d9488);}
+.w8d5{background:linear-gradient(135deg,#f97316,#ea580c);}
+.day-body{padding:0 24px 20px;}
+.section{margin-top:16px;}
+.section-label{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.section-label .icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.section-label h3{font-size:13px;font-weight:700;color:#1e293b;}
+.ic-warm{background:#fef9c3;}.ic-theory{background:#f0fdf4;}.ic-code{background:#ede9fe;}.ic-task{background:#fef2f2;}.ic-mistake{background:#fff7ed;}.ic-wrap{background:#f0f9ff;}.ic-obj{background:#dbeafe;}
+.warm-box{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:12px 16px;}
+.warm-box .q{font-size:12px;color:#78350f;padding:3px 0;}
+.warm-box .q::before{content:"Q: ";font-weight:700;color:#d97706;}
+.theory-block{background:#f8fafc;border-left:3px solid #8b5cf6;border-radius:0 8px 8px 0;padding:12px 16px;margin-bottom:8px;}
+.theory-block strong{display:block;font-size:13px;color:#0f172a;margin-bottom:4px;}
+.theory-block p{font-size:12px;color:#475569;}
+.theory-block ul{padding-left:16px;font-size:12px;color:#475569;}
+.theory-block li{padding:2px 0;}
+pre{background:#0f172a;color:#e2e8f0;padding:14px 18px;border-radius:8px;font-family:'Courier New',monospace;font-size:11.5px;line-height:1.8;overflow-x:auto;white-space:pre-wrap;margin:6px 0;}
+.code-title{background:#1e293b;color:#8b5cf6;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:6px 6px 0 0;display:inline-block;margin-top:8px;}
+pre{border-radius:0 8px 8px 8px;margin-top:0;}
+.kw{color:#c792ea;}.fn{color:#82aaff;}.str{color:#c3e88d;}.cm{color:#546e7a;font-style:italic;}.nm{color:#f78c6c;}.tp{color:#ffcb6b;}
+.task-box{background:#fff5f5;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;}
+.task-box .task-title{font-size:13px;font-weight:700;color:#b91c1c;margin-bottom:6px;}
+.task-box ul{padding-left:16px;font-size:12px;color:#7f1d1d;}
+.task-box li{padding:2px 0;}
+.task-box .hint{background:#fffbeb;border:1px solid #fde68a;border-radius:6px;padding:8px 12px;margin-top:8px;font-size:11px;color:#92400e;}
+.task-box .hint::before{content:"💡 Hint: ";font-weight:700;}
+.mistake-box{background:#fff7ed;border:1px solid #fed7aa;border-radius:8px;padding:12px 16px;}
+.mistake-box .m{font-size:12px;color:#9a3412;padding:2px 0;}
+.mistake-box .m::before{content:"⚠ ";font-weight:700;}
+.wrap-box{background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;}
+.wrap-box .summary{font-size:12px;color:#0c4a6e;flex:1;}
+.wrap-box .preview{background:#8b5cf6;color:#fff;font-size:11px;font-weight:700;padding:6px 14px;border-radius:8px;text-align:center;white-space:nowrap;}
+.week-divider{background:#0f172a;color:#8b5cf6;padding:20px 40px;margin:32px 0 0;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="tag">Day-Wise Teaching Guide</div>
+  <h1>Weeks 5–8 — Days 21–40</h1>
+  <p>Provider · Firebase Auth · Firestore · Animations · Maps · Payments</p>
+</div>
+
+<div class="week-divider">▸ Week 5 — Provider + Architecture + SharedPreferences</div>
+
+<!-- DAY 21 -->
+<div class="day">
+  <div class="day-header w5d1">
+    <div class="left"><div class="day-label">Week 5 · Day 1</div><h2>Why setState Breaks + Provider Introduction</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">State Management</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up + Weekend Review (0:00 – 0:15)</h3></div>
+      <div class="warm-box">
+        <div class="q">Ask 2 students to demo Countries Explorer. Focus: do all 4 states work?</div>
+        <div class="q">If 2 different screens need the same data (e.g., cart count), and you use setState, what problem do you face?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory (0:15 – 0:35)</h3></div>
+      <div class="theory-block">
+        <strong>The setState Problem — demonstrate live</strong>
+        <p>Show this scenario: A product screen has an "Add to Cart" button. The AppBar shows a cart badge with count. When user taps Add to Cart — how does the AppBar badge update? It CAN'T with setState because they're in different widget trees.</p>
+      </div>
+      <div class="theory-block">
+        <strong>Provider solution — store state ABOVE both widgets</strong>
+        <ul>
+          <li>ChangeNotifierProvider wraps the whole app</li>
+          <li>CartProvider stores cart state</li>
+          <li>Any widget below can READ state (context.watch)</li>
+          <li>Any widget below can WRITE state (context.read + method)</li>
+          <li>When notifyListeners() is called → all watchers rebuild</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:35 – 1:10)</h3></div>
+      <div class="theory-block"><strong>Step 1: Add to pubspec.yaml: <code>provider: ^6.1.0</code></strong></div>
+      <div class="code-title">Counter refactored: setState → Provider</div>
+      <pre><span class="cm">// Step 1: Provider class (ChangeNotifier)</span>
+<span class="kw">class</span> <span class="tp">CounterProvider</span> <span class="kw">extends</span> <span class="tp">ChangeNotifier</span> {
+  <span class="tp">int</span> _count = <span class="nm">0</span>;
+  <span class="tp">int</span> <span class="kw">get</span> count => _count;
+
+  <span class="kw">void</span> <span class="fn">increment</span>() { _count++; <span class="fn">notifyListeners</span>(); }
+  <span class="kw">void</span> <span class="fn">decrement</span>() { _count--; <span class="fn">notifyListeners</span>(); }
+  <span class="kw">void</span> <span class="fn">reset</span>()     { _count = <span class="nm">0</span>; <span class="fn">notifyListeners</span>(); }
+}
+
+<span class="cm">// Step 2: Wrap app with ChangeNotifierProvider</span>
+<span class="kw">void</span> <span class="fn">main</span>() => <span class="fn">runApp</span>(
+  <span class="tp">ChangeNotifierProvider</span>(
+    create: (_) => <span class="tp">CounterProvider</span>(),
+    child: <span class="kw">const</span> <span class="tp">MyApp</span>(),
+  ),
+);
+
+<span class="cm">// Step 3: Read state in any widget</span>
+<span class="kw">class</span> <span class="tp">CounterDisplay</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">CounterDisplay</span>({<span class="kw">super</span>.key});
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="cm">// context.watch → rebuilds this widget when CounterProvider changes</span>
+    <span class="kw">final</span> count = context.<span class="fn">watch</span>&lt;<span class="tp">CounterProvider</span>&gt;().count;
+    <span class="kw">return</span> <span class="tp">Text</span>(<span class="str">'$count'</span>, style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">72</span>, fontWeight: <span class="tp">FontWeight</span>.bold));
+  }
+}
+
+<span class="cm">// Step 4: Write state in any widget</span>
+<span class="kw">class</span> <span class="tp">CounterButtons</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">CounterButtons</span>({<span class="kw">super</span>.key});
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="cm">// context.read → does NOT rebuild this widget, just calls a method</span>
+    <span class="kw">final</span> provider = context.<span class="fn">read</span>&lt;<span class="tp">CounterProvider</span>&gt;();
+    <span class="kw">return</span> <span class="tp">Row</span>(mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center, children: [
+      <span class="tp">IconButton</span>(icon: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.remove), onPressed: provider.decrement),
+      <span class="tp">IconButton</span>(icon: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.add),    onPressed: provider.increment),
+    ]);
+  }
+}</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:10 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Shopping Cart with Provider</div>
+        <ul>
+          <li>Create CartProvider: items list, addItem, removeItem, total getter, count getter</li>
+          <li>ProductList screen: shows 5 products with "Add to Cart" button using context.read</li>
+          <li>AppBar shows cart count badge using context.watch</li>
+          <li>Cart screen: shows all items, total price, "Clear Cart" button</li>
+          <li>Cart count updates instantly in AppBar when product is added</li>
+        </ul>
+        <div class="hint">For AppBar badge: wrap the cart icon with a Stack, add a Positioned badge showing context.watch&lt;CartProvider&gt;().count.</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-mistake">⚠️</div><h3>Common Mistakes</h3></div>
+      <div class="mistake-box">
+        <div class="m">Using context.watch inside onPressed callback — throws error. Use context.read in callbacks.</div>
+        <div class="m">Forgetting notifyListeners() — state changes but UI doesn't update</div>
+        <div class="m">Accessing Provider above its ChangeNotifierProvider — "Could not find Provider" error. Wrap the app at main(), not inside a screen.</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> ChangeNotifier class, notifyListeners, ChangeNotifierProvider in main, context.watch (rebuilds) vs context.read (doesn't rebuild).<br><strong>Golden rule:</strong> context.watch in build(). context.read in callbacks. Never mix them up.</div>
+        <div class="preview">Tomorrow → Multi-provider + Consumer + Selector + Provider best practices</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 22 -->
+<div class="day">
+  <div class="day-header w5d2">
+    <div class="left"><div class="day-label">Week 5 · Day 2</div><h2>Multi-Provider, Consumer & Shopping Cart Complete</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Provider Advanced</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What is the difference between context.watch and context.read?</div>
+        <div class="q">What does notifyListeners() do?</div>
+        <div class="q">Where should ChangeNotifierProvider be placed — at main() or inside a screen?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:10 – 1:05)</h3></div>
+      <div class="code-title">MultiProvider + Consumer + CartProvider complete</div>
+      <pre><span class="cm">// MultiProvider — multiple providers at once</span>
+<span class="fn">runApp</span>(<span class="tp">MultiProvider</span>(
+  providers: [
+    <span class="tp">ChangeNotifierProvider</span>(create: (_) => <span class="tp">CartProvider</span>()),
+    <span class="tp">ChangeNotifierProvider</span>(create: (_) => <span class="tp">UserProvider</span>()),
+    <span class="tp">ChangeNotifierProvider</span>(create: (_) => <span class="tp">ThemeProvider</span>()),
+  ],
+  child: <span class="kw">const</span> <span class="tp">MyApp</span>(),
+));
+
+<span class="cm">// ── Consumer — wraps ONLY the part that should rebuild ────────</span>
+<span class="tp">Scaffold</span>(
+  appBar: <span class="tp">AppBar</span>(
+    actions: [
+      <span class="tp">Consumer</span>&lt;<span class="tp">CartProvider</span>&gt;(
+        builder: (_, cart, __) => <span class="tp">Badge</span>(
+          label: <span class="tp">Text</span>(<span class="str">'${cart.count}'</span>),
+          child: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.shopping_cart),
+        ),
+      ),
+    ],
+  ),
+)
+
+<span class="cm">// ── Selector — rebuild only when specific value changes ───────</span>
+<span class="tp">Selector</span>&lt;<span class="tp">CartProvider</span>, <span class="tp">double</span>&gt;(
+  selector: (_, cart) => cart.total,          <span class="cm">// only watch total</span>
+  builder: (_, total, __) => <span class="tp">Text</span>(<span class="str">'Total: ₹${total.toStringAsFixed(2)}'</span>,
+    style: <span class="kw">const</span> <span class="tp">TextStyle</span>(fontSize: <span class="nm">20</span>, fontWeight: <span class="tp">FontWeight</span>.bold)),
+)
+
+<span class="cm">// ── Complete CartProvider ────────────────────────────────────</span>
+<span class="kw">class</span> <span class="tp">CartProvider</span> <span class="kw">extends</span> <span class="tp">ChangeNotifier</span> {
+  <span class="kw">final</span> <span class="tp">List</span>&lt;<span class="tp">CartItem</span>&gt; _items = [];
+
+  <span class="tp">List</span>&lt;<span class="tp">CartItem</span>&gt; <span class="kw">get</span> items    => <span class="tp">List</span>.unmodifiable(_items);
+  <span class="tp">int</span>             <span class="kw">get</span> count    => _items.length;
+  <span class="tp">double</span>          <span class="kw">get</span> total    => _items.<span class="fn">fold</span>(<span class="nm">0</span>, (s, i) => s + i.subtotal);
+
+  <span class="kw">void</span> <span class="fn">addItem</span>(<span class="tp">Product</span> p) {
+    <span class="kw">final</span> idx = _items.<span class="fn">indexWhere</span>((i) => i.product.id == p.id);
+    <span class="kw">if</span> (idx >= <span class="nm">0</span>) { _items[idx].qty++; }
+    <span class="kw">else</span>           { _items.<span class="fn">add</span>(<span class="tp">CartItem</span>(product: p, qty: <span class="nm">1</span>)); }
+    <span class="fn">notifyListeners</span>();
+  }
+
+  <span class="kw">void</span> <span class="fn">removeItem</span>(<span class="tp">String</span> id) {
+    _items.<span class="fn">removeWhere</span>((i) => i.product.id == id);
+    <span class="fn">notifyListeners</span>();
+  }
+
+  <span class="kw">void</span> <span class="fn">clear</span>() { _items.<span class="fn">clear</span>(); <span class="fn">notifyListeners</span>(); }
+}</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:05 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Complete the Shopping Cart App</div>
+        <ul>
+          <li>CartScreen: show each item with image, name, quantity +/- buttons, subtotal, delete button</li>
+          <li>AppBar shows total item count (badge) using Consumer</li>
+          <li>Bottom bar shows grand total using Selector (only rebuilds when total changes)</li>
+          <li>Add a ThemeProvider (dark/light) as a second provider — toggle button in AppBar</li>
+          <li>Both providers work independently and together</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> MultiProvider, Consumer (rebuild only this widget), Selector (rebuild only when specific value changes), complete CartProvider with update/remove.<br><strong>Performance tip:</strong> Use Selector when you only care about one value from a provider — prevents unnecessary rebuilds.</div>
+        <div class="preview">Tomorrow → Folder structure + Clean Architecture + Repository pattern</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 23 -->
+<div class="day">
+  <div class="day-header w5d3">
+    <div class="left"><div class="day-label">Week 5 · Day 3</div><h2>Clean Folder Structure + Repository Pattern</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Architecture</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">Quote: "The #1 reason freshers fail their first code review: no architecture." — What does this mean?</div>
+        <div class="q">If all your Flutter code is in one file, what problems arise when the app grows to 20 screens?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory + Live Demo (0:10 – 0:40)</h3></div>
+      <div class="theory-block">
+        <strong>Feature-First vs Layer-First</strong>
+        <ul>
+          <li><strong>Layer-first:</strong> models/, services/, screens/, providers/ — all features mixed per layer</li>
+          <li><strong>Feature-first (recommended):</strong> features/auth/, features/cart/, features/products/ — each feature has its own models/services/screens/providers</li>
+          <li>Feature-first scales better: you can work on "cart" without touching "auth" files</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <strong>Live demo: Restructure the Weather App from Week 4</strong>
+        <p>Show before (all files in lib/) and after (feature-first structure). Create the folders together in VS Code.</p>
+      </div>
+      <div class="code-title">Target folder structure</div>
+      <pre>lib/
+├── main.dart
+├── core/
+│   ├── constants/api_constants.dart
+│   └── services/prefs_service.dart
+├── features/
+│   ├── weather/
+│   │   ├── models/weather_model.dart
+│   │   ├── services/weather_service.dart
+│   │   ├── providers/weather_provider.dart
+│   │   └── screens/weather_screen.dart
+│   └── countries/
+│       ├── models/country_model.dart
+│       ├── services/country_service.dart
+│       └── screens/
+│           ├── country_list_screen.dart
+│           └── country_detail_screen.dart
+└── shared/
+    ├── widgets/loading_widget.dart
+    └── widgets/error_widget.dart</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:00 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Restructure Countries App</div>
+        <ul>
+          <li>Move Country model to features/countries/models/</li>
+          <li>Move CountryService to features/countries/services/</li>
+          <li>Move screens to features/countries/screens/</li>
+          <li>Create shared/widgets/loading_widget.dart — reusable CircularProgressIndicator centered</li>
+          <li>Create shared/widgets/error_widget.dart — reusable error + retry button</li>
+          <li>Use these shared widgets in all screens</li>
+          <li>App must still run correctly after restructure</li>
+        </ul>
+        <div class="hint">When moving files, VS Code will ask to update imports automatically. Click "Yes". If not, manually update all import paths.</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> Feature-first folder structure, separating models/services/providers/screens, shared reusable widgets, Repository pattern.<br><strong>Key habit:</strong> Structure the project BEFORE writing any features. Folder structure IS part of the code quality.</div>
+        <div class="preview">Tomorrow → SharedPreferences: persist data across app restarts</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 24 -->
+<div class="day">
+  <div class="day-header w5d4">
+    <div class="left"><div class="day-label">Week 5 · Day 4</div><h2>SharedPreferences + Dark Mode Persistence</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Local Storage</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">The user sets dark mode in your app, then closes and reopens it. Without persistence, what happens? How do you fix this?</div>
+        <div class="q">What types of data can SharedPreferences store?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:10 – 1:05)</h3></div>
+      <div class="theory-block"><strong>Add: <code>shared_preferences: ^2.2.2</code></strong></div>
+      <div class="code-title">PrefsService + ThemeProvider with persistence</div>
+      <pre><span class="kw">import</span> <span class="str">'package:shared_preferences/shared_preferences.dart'</span>;
+
+<span class="cm">// Utility class — wraps SharedPreferences</span>
+<span class="kw">class</span> <span class="tp">PrefsService</span> {
+  <span class="kw">static</span> <span class="kw">const</span> _isDark = <span class="str">'is_dark'</span>;
+  <span class="kw">static</span> <span class="kw">const</span> _userName = <span class="str">'user_name'</span>;
+
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">saveBool</span>(<span class="tp">String</span> key, <span class="tp">bool</span> v) <span class="kw">async</span> {
+    (<span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>()).<span class="fn">setBool</span>(key, v);
+  }
+
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">bool</span>&gt; <span class="fn">getBool</span>(<span class="tp">String</span> key, {<span class="tp">bool</span> def = <span class="kw">false</span>}) <span class="kw">async</span> {
+    <span class="kw">return</span> (<span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>()).<span class="fn">getBool</span>(key) ?? def;
+  }
+
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">saveString</span>(<span class="tp">String</span> key, <span class="tp">String</span> v) <span class="kw">async</span> {
+    (<span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>()).<span class="fn">setString</span>(key, v);
+  }
+
+  <span class="kw">static</span> <span class="tp">Future</span>&lt;<span class="tp">String?</span>&gt; <span class="fn">getString</span>(<span class="tp">String</span> key) <span class="kw">async</span> {
+    <span class="kw">return</span> (<span class="kw">await</span> <span class="tp">SharedPreferences</span>.<span class="fn">getInstance</span>()).<span class="fn">getString</span>(key);
+  }
+}
+
+<span class="cm">// ThemeProvider with persistence</span>
+<span class="kw">class</span> <span class="tp">ThemeProvider</span> <span class="kw">extends</span> <span class="tp">ChangeNotifier</span> {
+  <span class="tp">bool</span> _isDark = <span class="kw">false</span>;
+  <span class="tp">bool</span> <span class="kw">get</span> isDark => _isDark;
+  <span class="tp">ThemeMode</span> <span class="kw">get</span> mode => _isDark ? <span class="tp">ThemeMode</span>.dark : <span class="tp">ThemeMode</span>.light;
+
+  <span class="kw">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">load</span>() <span class="kw">async</span> {
+    _isDark = <span class="kw">await</span> <span class="tp">PrefsService</span>.<span class="fn">getBool</span>(<span class="str">'is_dark'</span>);
+    <span class="fn">notifyListeners</span>();
+  }
+
+  <span class="kw">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">toggle</span>() <span class="kw">async</span> {
+    _isDark = !_isDark;
+    <span class="kw">await</span> <span class="tp">PrefsService</span>.<span class="fn">saveBool</span>(<span class="str">'is_dark'</span>, _isDark);
+    <span class="fn">notifyListeners</span>();
+  }
+}
+
+<span class="cm">// In main — load theme BEFORE runApp</span>
+<span class="kw">void</span> <span class="fn">main</span>() <span class="kw">async</span> {
+  <span class="tp">WidgetsFlutterBinding</span>.<span class="fn">ensureInitialized</span>();
+  <span class="kw">final</span> themeProvider = <span class="tp">ThemeProvider</span>();
+  <span class="kw">await</span> themeProvider.<span class="fn">load</span>();  <span class="cm">// load saved theme before UI shows</span>
+  <span class="fn">runApp</span>(<span class="tp">ChangeNotifierProvider</span>.value(value: themeProvider, child: <span class="kw">const</span> <span class="tp">MyApp</span>()));
+}</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:05 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Persist Notes in SharedPreferences</div>
+        <ul>
+          <li>Notes app: add, delete, mark complete with Provider</li>
+          <li>Serialize notes list to JSON string: <code>jsonEncode(notes.map((n) => n.toJson()).toList())</code></li>
+          <li>Save as String in SharedPreferences on every change</li>
+          <li>Load from SharedPreferences in initState of NoteProvider</li>
+          <li>After app restart: all notes still there</li>
+        </ul>
+        <div class="hint">Use <code>prefs.setString('notes', jsonEncode(...))</code> to save. Use <code>jsonDecode(prefs.getString('notes') ?? '[]') as List</code> to load. Convert each map back to Note with Note.fromJson().</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> SharedPreferences for primitives and JSON strings, ThemeProvider with persistence, WidgetsFlutterBinding.ensureInitialized() for async main.<br><strong>Limitation:</strong> SharedPreferences is not for large data or sensitive data (passwords). Use flutter_secure_storage for tokens, Hive for complex data.</div>
+        <div class="preview">Tomorrow → Debugging: Flutter DevTools, widget inspector, intentional bugs session</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 25 -->
+<div class="day">
+  <div class="day-header w5d5">
+    <div class="left"><div class="day-label">Week 5 · Day 5</div><h2>Debugging — Flutter DevTools + Fix 5 Intentional Bugs</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Debugging Skills</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What is the difference between print, debugPrint, and log?</div>
+        <div class="q">When you see a red screen with an error, what is the FIRST thing you should do?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory + Live Demo (0:10 – 0:40)</h3></div>
+      <div class="theory-block">
+        <strong>Flutter DevTools — open with <code>flutter run</code> then press 'd' or open from VS Code</strong>
+        <ul>
+          <li><strong>Widget Inspector:</strong> Click any widget on screen → see its properties, size, padding</li>
+          <li><strong>Performance overlay:</strong> Shows FPS, janky frames (red bars = slow)</li>
+          <li><strong>Memory:</strong> Watch for memory leaks — growing heap size</li>
+          <li><strong>Logging:</strong> All print/log output in one place</li>
+        </ul>
+      </div>
+      <div class="theory-block">
+        <strong>The debugging workflow — teach this as a mantra</strong>
+        <p><strong>1. Reproduce</strong> — reliably trigger the bug. <strong>2. Isolate</strong> — which widget/function? Add print statements. <strong>3. Fix</strong> — make the smallest change that solves it. <strong>4. Verify</strong> — does the bug reproduce again? Are other features broken?</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Exercise: Find and Fix 5 Bugs (0:40 – 1:45)</h3></div>
+      <div class="theory-block"><strong>Share this broken code with students. They must find and fix all 5 bugs:</strong></div>
+      <div class="code-title">Broken code — 5 intentional bugs (share with students)</div>
+      <pre><span class="cm">// BUG 1: setState after dispose</span>
+<span class="kw">class</span> <span class="tp">_BuggyState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">BuggyWidget</span>&gt; {
+  <span class="tp">String</span>? _data;
+
+  <span class="kw">void</span> <span class="fn">_load</span>() <span class="kw">async</span> {
+    <span class="kw">await</span> <span class="tp">Future</span>.<span class="fn">delayed</span>(<span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">3</span>));
+    <span class="fn">setState</span>(() => _data = <span class="str">'loaded'</span>);  <span class="cm">// BUG: no mounted check</span>
+  }
+  <span class="cm">// FIX: if (!mounted) return; before setState</span>
+
+  <span class="cm">// BUG 2: FutureBuilder future in build()</span>
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">FutureBuilder</span>(
+      future: <span class="fn">fetchData</span>(),    <span class="cm">// BUG: new request every build()</span>
+      builder: (_, snap) => <span class="tp">Text</span>(<span class="str">'${snap.data}'</span>),
+    );
+    <span class="cm">// FIX: store future in initState, use _future field</span>
+  }
+}
+
+<span class="cm">// BUG 3: TextEditingController not disposed</span>
+<span class="kw">class</span> <span class="tp">_FormState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">FormWidget</span>&gt; {
+  <span class="kw">final</span> _ctrl = <span class="tp">TextEditingController</span>();
+  <span class="cm">// BUG: no dispose() override → memory leak</span>
+  <span class="cm">// FIX: add @override void dispose() { _ctrl.dispose(); super.dispose(); }</span>
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) => <span class="tp">TextField</span>(controller: _ctrl);
+}
+
+<span class="cm">// BUG 4: Using context.watch in onPressed</span>
+<span class="kw">class</span> <span class="tp">WrongButton</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">ElevatedButton</span>(
+      onPressed: () {
+        context.<span class="fn">watch</span>&lt;<span class="tp">CartProvider</span>&gt;().<span class="fn">addItem</span>(item);  <span class="cm">// BUG: watch in callback</span>
+        <span class="cm">// FIX: use context.read instead of context.watch</span>
+      },
+      child: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'Add'</span>),
+    );
+  }
+}
+
+<span class="cm">// BUG 5: RenderFlex overflow — Column without scroll</span>
+<span class="kw">class</span> <span class="tp">OverflowScreen</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(body: <span class="tp">Column</span>(   <span class="cm">// BUG: too many items for screen</span>
+      children: <span class="tp">List</span>.<span class="fn">generate</span>(<span class="nm">20</span>, (i) => <span class="tp">Container</span>(height: <span class="nm">80</span>, color: <span class="tp">Colors</span>.blue)),
+    ));
+    <span class="cm">// FIX: wrap Column in SingleChildScrollView</span>
+  }
+}</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Week 5 Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Week 5 Complete:</strong> Provider (watch/read/Consumer/Selector), MultiProvider, SharedPreferences, feature-first folder structure, Flutter DevTools, debugging 5 common Flutter bugs.<br><strong>Weekend:</strong> Build Notes App with Provider + SharedPreferences + clean architecture.</div>
+        <div class="preview">Monday → Firebase Setup + Firebase Auth (register, login, auth guard)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ WEEK 6 ══════════════════════ -->
+<div class="week-divider">▸ Week 6 — Firebase Integration & Authentication</div>
+
+<!-- DAY 26 -->
+<div class="day">
+  <div class="day-header w6d1">
+    <div class="left"><div class="day-label">Week 6 · Day 1</div><h2>Firebase Setup + FlutterFire CLI</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Firebase Core</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What is a "backend"? What does a backend do that a Flutter app cannot do alone?</div>
+        <div class="q">Industry quote: "Firebase can replace an entire backend team for MVPs." What does this mean?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Theory (0:10 – 0:25)</h3></div>
+      <div class="theory-block">
+        <strong>Firebase services students will use:</strong>
+        <ul>
+          <li><strong>Authentication:</strong> Email/password login, Google login, session management</li>
+          <li><strong>Firestore:</strong> NoSQL cloud database, real-time updates</li>
+          <li><strong>Storage:</strong> Upload and serve images/files</li>
+          <li><strong>Cloud Functions:</strong> Server-side logic (advanced — not in this program)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Setup Together (0:25 – 1:15)</h3></div>
+      <div class="theory-block">
+        <strong>Step-by-step — everyone follows simultaneously:</strong>
+        <ul>
+          <li>1. Go to console.firebase.google.com → Create project "FlutterTraining"</li>
+          <li>2. Install Node.js if not installed: nodejs.org</li>
+          <li>3. Terminal: <code>npm install -g firebase-tools</code></li>
+          <li>4. Terminal: <code>firebase login</code></li>
+          <li>5. In Flutter project: <code>dart pub global activate flutterfire_cli</code></li>
+          <li>6. Run: <code>flutterfire configure</code> → select project → select Android/iOS</li>
+          <li>7. This creates firebase_options.dart automatically</li>
+          <li>8. pubspec.yaml: add firebase_core, firebase_auth, cloud_firestore</li>
+          <li>9. Run <code>flutter pub get</code></li>
+        </ul>
+      </div>
+      <div class="code-title">main.dart with Firebase init</div>
+      <pre><span class="kw">import</span> <span class="str">'package:firebase_core/firebase_core.dart'</span>;
+<span class="kw">import</span> <span class="str">'firebase_options.dart'</span>;
+
+<span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">main</span>() <span class="kw">async</span> {
+  <span class="tp">WidgetsFlutterBinding</span>.<span class="fn">ensureInitialized</span>();
+  <span class="kw">await</span> <span class="tp">Firebase</span>.<span class="fn">initializeApp</span>(options: <span class="tp">DefaultFirebaseOptions</span>.currentPlatform);
+  <span class="fn">runApp</span>(<span class="kw">const</span> <span class="tp">MyApp</span>());
+}</pre>
+      <div class="theory-block">
+        <strong>Verify connection:</strong>
+        <p>Add a simple debug print to confirm Firebase initialized. Run the app — if no errors, Firebase is connected. Show the Firebase Console → Realtime Database → will show connection status.</p>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> Firebase project setup, FlutterFire CLI, flutterfire configure, firebase_options.dart, Firebase.initializeApp in main.<br><strong>Important:</strong> Never commit google-services.json or GoogleService-Info.plist to public GitHub. Add to .gitignore.</div>
+        <div class="preview">Tomorrow → Firebase Auth: register, login, auth state, error handling</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 27 -->
+<div class="day">
+  <div class="day-header w6d2">
+    <div class="left"><div class="day-label">Week 6 · Day 2</div><h2>Firebase Authentication — Register, Login, Auth Guard</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Firebase Auth</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What does Firebase.initializeApp() do? When must it be called?</div>
+        <div class="q">What is an "auth guard"? What real-world app behavior does it implement?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:10 – 1:10)</h3></div>
+      <div class="theory-block"><strong>Enable Email/Password in Firebase Console → Authentication → Sign-in methods</strong></div>
+      <div class="code-title">AuthService + AuthWrapper</div>
+      <pre><span class="kw">import</span> <span class="str">'package:firebase_auth/firebase_auth.dart'</span>;
+
+<span class="kw">class</span> <span class="tp">AuthService</span> {
+  <span class="kw">final</span> _auth = <span class="tp">FirebaseAuth</span>.instance;
+
+  <span class="tp">Stream</span>&lt;<span class="tp">User?</span>&gt; <span class="kw">get</span> authStream => _auth.<span class="fn">authStateChanges</span>();
+  <span class="tp">User?</span>         <span class="kw">get</span> user         => _auth.currentUser;
+
+  <span class="tp">Future</span>&lt;<span class="tp">String?</span>&gt; <span class="fn">register</span>(<span class="tp">String</span> email, <span class="tp">String</span> password) <span class="kw">async</span> {
+    <span class="kw">try</span> {
+      <span class="kw">await</span> _auth.<span class="fn">createUserWithEmailAndPassword</span>(email: email, password: password);
+      <span class="kw">return null</span>; <span class="cm">// null = success</span>
+    } <span class="kw">on</span> <span class="tp">FirebaseAuthException</span> <span class="kw">catch</span> (e) {
+      <span class="kw">return</span> <span class="fn">_message</span>(e.code); <span class="cm">// returns error message string</span>
+    }
+  }
+
+  <span class="tp">Future</span>&lt;<span class="tp">String?</span>&gt; <span class="fn">login</span>(<span class="tp">String</span> email, <span class="tp">String</span> password) <span class="kw">async</span> {
+    <span class="kw">try</span> {
+      <span class="kw">await</span> _auth.<span class="fn">signInWithEmailAndPassword</span>(email: email, password: password);
+      <span class="kw">return null</span>;
+    } <span class="kw">on</span> <span class="tp">FirebaseAuthException</span> <span class="kw">catch</span> (e) {
+      <span class="kw">return</span> <span class="fn">_message</span>(e.code);
+    }
+  }
+
+  <span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">logout</span>() => _auth.<span class="fn">signOut</span>();
+
+  <span class="tp">String</span> <span class="fn">_message</span>(<span class="tp">String</span> code) {
+    <span class="kw">switch</span> (code) {
+      <span class="kw">case</span> <span class="str">'user-not-found'</span>:     <span class="kw">return</span> <span class="str">'No account with this email'</span>;
+      <span class="kw">case</span> <span class="str">'wrong-password'</span>:     <span class="kw">return</span> <span class="str">'Incorrect password'</span>;
+      <span class="kw">case</span> <span class="str">'email-already-in-use'</span>: <span class="kw">return</span> <span class="str">'Email already registered'</span>;
+      <span class="kw">case</span> <span class="str">'weak-password'</span>:      <span class="kw">return</span> <span class="str">'Password too weak (min 6 chars)'</span>;
+      <span class="kw">default</span>: <span class="kw">return</span> <span class="str">'Something went wrong. Try again.'</span>;
+    }
+  }
+}
+
+<span class="cm">// Auth Guard — decides which screen to show</span>
+<span class="kw">class</span> <span class="tp">AuthWrapper</span> <span class="kw">extends</span> <span class="tp">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="tp">AuthWrapper</span>({<span class="kw">super</span>.key});
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">StreamBuilder</span>&lt;<span class="tp">User?</span>&gt;(
+      stream: <span class="tp">AuthService</span>().<span class="fn">authStream</span>(),
+      builder: (_, snapshot) {
+        <span class="kw">if</span> (snapshot.connectionState == <span class="tp">ConnectionState</span>.waiting) {
+          <span class="kw">return</span> <span class="kw">const</span> <span class="tp">SplashScreen</span>();
+        }
+        <span class="kw">return</span> snapshot.hasData ? <span class="kw">const</span> <span class="tp">HomeScreen</span>() : <span class="kw">const</span> <span class="tp">LoginScreen</span>();
+      },
+    );
+  }
+}</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:10 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Complete Auth Flow</div>
+        <ul>
+          <li>RegisterScreen: name, email, password, confirm password — all validated</li>
+          <li>LoginScreen: email, password — with show/hide toggle</li>
+          <li>AuthWrapper: shows LoginScreen or HomeScreen based on auth state</li>
+          <li>HomeScreen: shows "Welcome, [email]!" and a Logout button</li>
+          <li>All Firebase error codes handled with friendly messages shown in UI</li>
+          <li>Test: register, close app, reopen → stays logged in (auth state persisted)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> Firebase Auth register/login/logout, authStateChanges stream, StreamBuilder auth guard, error code handling.<br><strong>Key insight:</strong> authStateChanges() persists across app restarts. Firebase stores the session on device. No manual token management needed.</div>
+        <div class="preview">Tomorrow → Firestore: CRUD operations + real-time listeners</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 28 -->
+<div class="day">
+  <div class="day-header w6d3">
+    <div class="left"><div class="day-label">Week 6 · Day 3</div><h2>Firestore CRUD + Real-Time StreamBuilder</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Firestore Database</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">What is the difference between Firebase Auth .get() (one-time) and .snapshots() (real-time)?</div>
+        <div class="q">In Firestore, what is a Collection? What is a Document? How do they relate?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Build: Todo App with Firestore (0:10 – 1:10)</h3></div>
+      <div class="theory-block"><strong>Create collection in Firebase Console first: "todos" → add 2 sample documents manually</strong></div>
+      <div class="code-title">TodoService — complete CRUD</div>
+      <pre><span class="kw">import</span> <span class="str">'package:cloud_firestore/cloud_firestore.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:firebase_auth/firebase_auth.dart'</span>;
+
+<span class="kw">class</span> <span class="tp">TodoService</span> {
+  <span class="kw">final</span> _db   = <span class="tp">FirebaseFirestore</span>.instance;
+  <span class="kw">final</span> _uid  = <span class="tp">FirebaseAuth</span>.instance.currentUser!.uid;
+
+  <span class="cm">// Reference to this user's todos sub-collection</span>
+  <span class="tp">CollectionReference</span> <span class="kw">get</span> _col =>
+    _db.<span class="fn">collection</span>(<span class="str">'users'</span>).<span class="fn">doc</span>(_uid).<span class="fn">collection</span>(<span class="str">'todos'</span>);
+
+  <span class="cm">// CREATE</span>
+  <span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">add</span>(<span class="tp">String</span> title) => _col.<span class="fn">add</span>({
+    <span class="str">'title'</span>:      title,
+    <span class="str">'isDone'</span>:     <span class="kw">false</span>,
+    <span class="str">'createdAt'</span>:  <span class="tp">FieldValue</span>.serverTimestamp(),
+  });
+
+  <span class="cm">// READ real-time stream</span>
+  <span class="tp">Stream</span>&lt;<span class="tp">QuerySnapshot</span>&gt; <span class="fn">stream</span>() =>
+    _col.<span class="fn">orderBy</span>(<span class="str">'createdAt'</span>, descending: <span class="kw">true</span>).<span class="fn">snapshots</span>();
+
+  <span class="cm">// UPDATE — toggle done</span>
+  <span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">toggle</span>(<span class="tp">String</span> id, <span class="tp">bool</span> current) =>
+    _col.<span class="fn">doc</span>(id).<span class="fn">update</span>({<span class="str">'isDone'</span>: !current});
+
+  <span class="cm">// DELETE</span>
+  <span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">delete</span>(<span class="tp">String</span> id) => _col.<span class="fn">doc</span>(id).<span class="fn">delete</span>();
+}
+
+<span class="cm">// Screen with StreamBuilder</span>
+<span class="kw">class</span> <span class="tp">TodoScreen</span> <span class="kw">extends</span> <span class="tp">StatefulWidget</span> {
+  <span class="kw">const</span> <span class="tp">TodoScreen</span>({<span class="kw">super</span>.key});
+  <span class="kw">@override</span>
+  <span class="tp">State</span>&lt;<span class="tp">TodoScreen</span>&gt; <span class="fn">createState</span>() => <span class="tp">_TodoScreenState</span>();
+}
+
+<span class="kw">class</span> <span class="tp">_TodoScreenState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">TodoScreen</span>&gt; {
+  <span class="kw">final</span> _service = <span class="tp">TodoService</span>();
+  <span class="kw">final</span> _ctrl    = <span class="tp">TextEditingController</span>();
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">dispose</span>() { _ctrl.<span class="fn">dispose</span>(); <span class="kw">super</span>.<span class="fn">dispose</span>(); }
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Scaffold</span>(
+      appBar: <span class="tp">AppBar</span>(title: <span class="kw">const</span> <span class="tp">Text</span>(<span class="str">'My Todos'</span>)),
+      body: <span class="tp">Column</span>(children: [
+        <span class="tp">Padding</span>(padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.all(<span class="nm">8</span>), child: <span class="tp">Row</span>(children: [
+          <span class="tp">Expanded</span>(child: <span class="tp">TextField</span>(controller: _ctrl,
+            decoration: <span class="kw">const</span> <span class="tp">InputDecoration</span>(hintText: <span class="str">'New todo...'</span>, border: <span class="tp">OutlineInputBorder</span>()))),
+          <span class="tp">IconButton</span>(icon: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.add), onPressed: () {
+            <span class="kw">if</span> (_ctrl.text.trim().isNotEmpty) {
+              _service.<span class="fn">add</span>(_ctrl.text.trim());
+              _ctrl.<span class="fn">clear</span>();
+            }
+          }),
+        ])),
+        <span class="tp">Expanded</span>(child: <span class="tp">StreamBuilder</span>&lt;<span class="tp">QuerySnapshot</span>&gt;(
+          stream: _service.<span class="fn">stream</span>(),
+          builder: (_, snap) {
+            <span class="kw">if</span> (snap.connectionState == <span class="tp">ConnectionState</span>.waiting) <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">CircularProgressIndicator</span>());
+            <span class="kw">final</span> docs = snap.data?.docs ?? [];
+            <span class="kw">if</span> (docs.isEmpty) <span class="kw">return</span> <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">Text</span>(<span class="str">'No todos yet!'</span>));
+            <span class="kw">return</span> <span class="tp">ListView</span>.<span class="fn">builder</span>(
+              itemCount: docs.length,
+              itemBuilder: (_, i) {
+                <span class="kw">final</span> data = docs[i].data() <span class="kw">as</span> <span class="tp">Map</span>&lt;<span class="tp">String</span>, <span class="kw">dynamic</span>&gt;;
+                <span class="kw">final</span> isDone = data[<span class="str">'isDone'</span>] <span class="kw">as</span> <span class="tp">bool</span>;
+                <span class="kw">return</span> <span class="tp">Dismissible</span>(
+                  key: <span class="tp">Key</span>(docs[i].id),
+                  onDismissed: (_) => _service.<span class="fn">delete</span>(docs[i].id),
+                  background: <span class="tp">Container</span>(color: <span class="tp">Colors</span>.red, alignment: <span class="tp">Alignment</span>.centerRight,
+                    padding: <span class="kw">const</span> <span class="tp">EdgeInsets</span>.only(right: <span class="nm">16</span>),
+                    child: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.delete, color: <span class="tp">Colors</span>.white)),
+                  child: <span class="tp">CheckboxListTile</span>(
+                    value: isDone,
+                    onChanged: (_) => _service.<span class="fn">toggle</span>(docs[i].id, isDone),
+                    title: <span class="tp">Text</span>(data[<span class="str">'title'</span>] <span class="kw">as</span> <span class="tp">String</span>,
+                      style: <span class="tp">TextStyle</span>(decoration: isDone ? <span class="tp">TextDecoration</span>.lineThrough : <span class="kw">null</span>)),
+                  ),
+                );
+              },
+            );
+          },
+        )),
+      ]),
+    );
+  }
+}</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> Firestore collection reference, add/update/delete, snapshots() real-time stream, StreamBuilder, Dismissible for swipe-to-delete, user-scoped data (users/{uid}/todos).<br><strong>Key insight:</strong> StreamBuilder automatically updates UI when Firestore data changes — no manual refresh needed.</div>
+        <div class="preview">Tomorrow → Firestore data modelling + security rules</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 29 -->
+<div class="day">
+  <div class="day-header w6d4">
+    <div class="left"><div class="day-label">Week 6 · Day 4</div><h2>Firestore Data Modelling + Security Rules</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Security + Data Design</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">If you don't set security rules, who can read your Firestore data?</div>
+        <div class="q">What is FieldValue.serverTimestamp()? Why is it better than DateTime.now()?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code + Rules (0:10 – 1:10)</h3></div>
+      <div class="theory-block">
+        <strong>Data structure design discussion:</strong>
+        <ul>
+          <li>Bad: one flat "todos" collection with userId field → requires index, security harder</li>
+          <li>Good: users/{uid}/todos/{todoId} → naturally scoped, easy security rules</li>
+          <li>Rule: sub-collections for user-owned data. Root collections for shared data.</li>
+        </ul>
+      </div>
+      <div class="code-title">Security Rules (Firebase Console → Firestore → Rules)</div>
+      <pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users can only access their own document and sub-collections
+    match /users/{userId} {
+      allow read, write: if request.auth != null
+                         &amp;&amp; request.auth.uid == userId;
+
+      match /todos/{todoId} {
+        allow read, write: if request.auth != null
+                           &amp;&amp; request.auth.uid == userId;
+      }
+    }
+
+    // Public posts: anyone logged in can read, only author can edit/delete
+    match /posts/{postId} {
+      allow read:   if request.auth != null;
+      allow create: if request.auth != null;
+      allow update, delete: if request.auth != null
+                             &amp;&amp; resource.data.authorId == request.auth.uid;
+    }
+  }
+}</pre>
+      <div class="theory-block">
+        <strong>Test rules in Firebase Console → Rules Playground:</strong>
+        <ul>
+          <li>Test: Can user A read user B's todos? → Should be denied</li>
+          <li>Test: Can user A delete user B's post? → Should be denied</li>
+          <li>Test: Can user A read public posts? → Should be allowed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:10 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Scope Todo App to Logged-In User</div>
+        <ul>
+          <li>Register 2 different accounts (use different emails)</li>
+          <li>Log in as user A → add 3 todos</li>
+          <li>Log out → log in as user B → add 2 different todos</li>
+          <li>Verify: each user only sees their own todos</li>
+          <li>Set security rules that deny access to other users' todos</li>
+          <li>Test rules in Firebase Console Playground</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> User-scoped Firestore data (users/{uid}/collection), security rules with request.auth.uid, testing rules in Rules Playground, resource.data for document field checks.<br><strong>Key rule:</strong> Default security rules deny ALL access. Always set rules before going to production.</div>
+        <div class="preview">Tomorrow → Firebase Storage: upload images, profile photos</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAY 30 -->
+<div class="day">
+  <div class="day-header w6d5">
+    <div class="left"><div class="day-label">Week 6 · Day 5</div><h2>Firebase Storage — Profile Photo Upload</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Image Upload</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">Why can't we store images directly in Firestore? Where should images go?</div>
+        <div class="q">What is a download URL? How does Firebase Storage use it?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:10 – 1:05)</h3></div>
+      <div class="theory-block"><strong>Add packages: <code>firebase_storage: ^11.5.0</code> and <code>image_picker: ^1.0.4</code></strong></div>
+      <div class="code-title">Profile Photo Upload Flow</div>
+      <pre><span class="kw">import</span> <span class="str">'dart:io'</span>;
+<span class="kw">import</span> <span class="str">'package:firebase_storage/firebase_storage.dart'</span>;
+<span class="kw">import</span> <span class="str">'package:image_picker/image_picker.dart'</span>;
+
+<span class="kw">class</span> <span class="tp">StorageService</span> {
+  <span class="kw">final</span> _storage = <span class="tp">FirebaseStorage</span>.instance;
+  <span class="kw">final</span> _uid     = <span class="tp">FirebaseAuth</span>.instance.currentUser!.uid;
+
+  <span class="tp">Future</span>&lt;<span class="tp">String</span>&gt; <span class="fn">uploadProfilePhoto</span>(<span class="tp">File</span> file) <span class="kw">async</span> {
+    <span class="kw">final</span> ref = _storage.<span class="fn">ref</span>().<span class="fn">child</span>(<span class="str">'profile_photos/$_uid.jpg'</span>);
+
+    <span class="cm">// Upload with progress tracking</span>
+    <span class="kw">final</span> task = ref.<span class="fn">putFile</span>(file, <span class="tp">SettableMetadata</span>(contentType: <span class="str">'image/jpeg'</span>));
+
+    task.snapshotEvents.<span class="fn">listen</span>((snap) {
+      <span class="kw">final</span> progress = snap.bytesTransferred / snap.totalBytes;
+      <span class="fn">print</span>(<span class="str">'Upload: ${(progress * 100).toStringAsFixed(0)}%'</span>);
+    });
+
+    <span class="kw">await</span> task;                          <span class="cm">// wait for upload to complete</span>
+    <span class="kw">return</span> <span class="kw">await</span> ref.<span class="fn">getDownloadURL</span>();  <span class="cm">// get the public URL</span>
+  }
+}
+
+<span class="cm">// In screen: pick image → upload → save URL to Firestore → display</span>
+<span class="kw">class</span> <span class="tp">_ProfileState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">ProfileScreen</span>&gt; {
+  <span class="tp">String?</span> _photoUrl;
+  <span class="tp">bool</span>   _uploading = <span class="kw">false</span>;
+
+  <span class="tp">Future</span>&lt;<span class="kw">void</span>&gt; <span class="fn">_pickAndUpload</span>() <span class="kw">async</span> {
+    <span class="kw">final</span> picker = <span class="tp">ImagePicker</span>();
+    <span class="kw">final</span> picked = <span class="kw">await</span> picker.<span class="fn">pickImage</span>(source: <span class="tp">ImageSource</span>.gallery, imageQuality: <span class="nm">60</span>);
+    <span class="kw">if</span> (picked == <span class="kw">null</span>) <span class="kw">return</span>;
+
+    <span class="fn">setState</span>(() => _uploading = <span class="kw">true</span>);
+    <span class="kw">try</span> {
+      <span class="kw">final</span> url = <span class="kw">await</span> <span class="tp">StorageService</span>().<span class="fn">uploadProfilePhoto</span>(<span class="tp">File</span>(picked.path));
+      <span class="cm">// Save URL to Firestore user document</span>
+      <span class="kw">await</span> <span class="tp">FirebaseFirestore</span>.instance
+        .<span class="fn">collection</span>(<span class="str">'users'</span>).<span class="fn">doc</span>(<span class="tp">FirebaseAuth</span>.instance.currentUser!.uid)
+        .<span class="fn">set</span>({<span class="str">'photoUrl'</span>: url}, <span class="tp">SetOptions</span>(merge: <span class="kw">true</span>));
+      <span class="kw">if</span> (mounted) <span class="fn">setState</span>(() => _photoUrl = url);
+    } <span class="kw">catch</span> (e) {
+      <span class="kw">if</span> (mounted) <span class="tp">ScaffoldMessenger</span>.of(context).<span class="fn">showSnackBar</span>(<span class="tp">SnackBar</span>(content: <span class="tp">Text</span>(<span class="str">'Upload failed: $e'</span>)));
+    } <span class="kw">finally</span> {
+      <span class="kw">if</span> (mounted) <span class="fn">setState</span>(() => _uploading = <span class="kw">false</span>);
+    }
+  }
+}</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Week 6 Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Week 6 Complete:</strong> Firebase setup, Auth (register/login/logout/guard), Firestore CRUD + real-time streams, security rules, Firebase Storage image upload.<br><strong>Weekend Assignment:</strong> Community Forum — register/login, post questions (Firestore), view all posts real-time, delete own posts only.</div>
+        <div class="preview">Monday → Advanced UI: Implicit animations, Hero transitions</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ WEEKS 7 & 8 SUMMARY ══════════════════════ -->
+<div class="week-divider">▸ Week 7 — Advanced UI: Animations & Custom Widgets</div>
+
+<!-- DAY 31 -->
+<div class="day">
+  <div class="day-header w7d1">
+    <div class="left"><div class="day-label">Week 7 · Day 1</div><h2>Implicit Animations — AnimatedContainer, AnimatedOpacity</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Animations</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up (0:00 – 0:10)</h3></div>
+      <div class="warm-box">
+        <div class="q">Show 2 apps: one without animations and one with. Ask: "Which feels more professional? Why?"</div>
+        <div class="q">What is the difference between implicit and explicit animation? (Introduce concept)</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Live Code (0:10 – 1:10)</h3></div>
+      <div class="code-title">Implicit Animation Widgets Demo</div>
+      <pre><span class="cm">// AnimatedContainer — the most used implicit animation</span>
+<span class="kw">class</span> <span class="tp">_AnimDemo</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">AnimDemo</span>&gt; {
+  <span class="tp">bool</span> _expanded = <span class="kw">false</span>;
+  <span class="tp">bool</span> _visible  = <span class="kw">true</span>;
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">Column</span>(mainAxisAlignment: <span class="tp">MainAxisAlignment</span>.center, children: [
+
+      <span class="cm">// 1. AnimatedContainer</span>
+      <span class="tp">GestureDetector</span>(
+        onTap: () => <span class="fn">setState</span>(() => _expanded = !_expanded),
+        child: <span class="tp">AnimatedContainer</span>(
+          duration: <span class="kw">const</span> <span class="tp">Duration</span>(milliseconds: <span class="nm">400</span>),
+          curve: <span class="tp">Curves</span>.easeInOutCubic,
+          width:  _expanded ? <span class="nm">280</span> : <span class="nm">80</span>,
+          height: _expanded ? <span class="nm">280</span> : <span class="nm">80</span>,
+          decoration: <span class="tp">BoxDecoration</span>(
+            color: _expanded ? <span class="tp">Colors</span>.indigo : <span class="tp">Colors</span>.blue,
+            borderRadius: <span class="tp">BorderRadius</span>.circular(_expanded ? <span class="nm">24</span> : <span class="nm">40</span>),
+          ),
+          child: <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.touch_app, color: <span class="tp">Colors</span>.white),
+        ),
+      ),
+      <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">24</span>),
+
+      <span class="cm">// 2. AnimatedOpacity</span>
+      <span class="tp">AnimatedOpacity</span>(
+        opacity: _visible ? <span class="nm">1.0</span> : <span class="nm">0.0</span>,
+        duration: <span class="kw">const</span> <span class="tp">Duration</span>(milliseconds: <span class="nm">600</span>),
+        child: <span class="tp">Container</span>(width: <span class="nm">200</span>, height: <span class="nm">60</span>, color: <span class="tp">Colors</span>.green,
+          child: <span class="kw">const</span> <span class="tp">Center</span>(child: <span class="tp">Text</span>(<span class="str">'Fade me!'</span>, style: <span class="tp">TextStyle</span>(color: <span class="tp">Colors</span>.white)))),
+      ),
+      <span class="tp">ElevatedButton</span>(onPressed: () => <span class="fn">setState</span>(() => _visible = !_visible),
+        child: <span class="tp">Text</span>(_visible ? <span class="str">'Hide'</span> : <span class="str">'Show'</span>)),
+      <span class="kw">const</span> <span class="tp">SizedBox</span>(height: <span class="nm">24</span>),
+
+      <span class="cm">// 3. AnimatedSwitcher — swap widgets with animation</span>
+      <span class="tp">AnimatedSwitcher</span>(
+        duration: <span class="kw">const</span> <span class="tp">Duration</span>(milliseconds: <span class="nm">400</span>),
+        child: _expanded
+          ? <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.check_circle, key: <span class="tp">ValueKey</span>(<span class="nm">1</span>), size: <span class="nm">48</span>, color: <span class="tp">Colors</span>.green)
+          : <span class="kw">const</span> <span class="tp">Icon</span>(<span class="tp">Icons</span>.radio_button_unchecked, key: <span class="tp">ValueKey</span>(<span class="nm">2</span>), size: <span class="nm">48</span>),
+      ),
+    ]);
+  }
+}</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Student Task (1:10 – 1:45)</h3></div>
+      <div class="task-box">
+        <div class="task-title">Task: Animated Onboarding Screen</div>
+        <ul>
+          <li>3 onboarding pages with "Next" button</li>
+          <li>Each page: big icon, title, description</li>
+          <li>When advancing: old page fades out (AnimatedOpacity), new page fades in</li>
+          <li>Progress dots: AnimatedContainer changes width when active</li>
+          <li>Last page: "Get Started" button navigates to HomeScreen</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> AnimatedContainer, AnimatedOpacity, AnimatedSwitcher (needs keys!), Curves for easing.<br><strong>Rule:</strong> AnimatedSwitcher requires different keys on each child — otherwise Flutter thinks it's the same widget and won't animate.</div>
+        <div class="preview">Tomorrow → Explicit animations: AnimationController, Tween, AnimatedBuilder</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DAYS 32-35 Summary Cards -->
+<div class="day">
+  <div class="day-header w7d2">
+    <div class="left"><div class="day-label">Week 7 · Day 2</div><h2>Explicit Animations — AnimationController + Tween</h2></div>
+    <div class="right"><div class="duration">2 Hours</div><div class="week-tag">Animation Control</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-warm">🔥</div><h3>Warm-Up</h3></div>
+      <div class="warm-box">
+        <div class="q">What is SingleTickerProviderStateMixin? Why do we need it for AnimationController?</div>
+        <div class="q">What happens if we don't dispose AnimationController?</div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-code">💻</div><h3>Key Code: Rotating + Pulsing Animation</h3></div>
+      <div class="code-title">AnimationController — Rotating Logo</div>
+      <pre><span class="kw">class</span> <span class="tp">_RotatingState</span> <span class="kw">extends</span> <span class="tp">State</span>&lt;<span class="tp">RotatingWidget</span>&gt; <span class="kw">with</span> <span class="tp">SingleTickerProviderStateMixin</span> {
+  <span class="kw">late</span> <span class="tp">AnimationController</span> _ctrl;
+  <span class="kw">late</span> <span class="tp">Animation</span>&lt;<span class="tp">double</span>&gt;  _rotation;
+  <span class="kw">late</span> <span class="tp">Animation</span>&lt;<span class="tp">double</span>&gt;  _scale;
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">initState</span>() {
+    <span class="kw">super</span>.<span class="fn">initState</span>();
+    _ctrl = <span class="tp">AnimationController</span>(vsync: <span class="kw">this</span>, duration: <span class="kw">const</span> <span class="tp">Duration</span>(seconds: <span class="nm">2</span>))
+      ..<span class="fn">repeat</span>(reverse: <span class="kw">true</span>);
+    _rotation = <span class="tp">Tween</span>(<span class="str">begin</span>: <span class="nm">0.0</span>, <span class="str">end</span>: <span class="nm">6.28</span>).<span class="fn">animate</span>(<span class="tp">CurvedAnimation</span>(parent: _ctrl, curve: <span class="tp">Curves</span>.linear));
+    _scale    = <span class="tp">Tween</span>(<span class="str">begin</span>: <span class="nm">0.8</span>, <span class="str">end</span>: <span class="nm">1.4</span>).<span class="fn">animate</span>(<span class="tp">CurvedAnimation</span>(parent: _ctrl, curve: <span class="tp">Curves</span>.easeInOut));
+  }
+
+  <span class="kw">@override</span>
+  <span class="kw">void</span> <span class="fn">dispose</span>() { _ctrl.<span class="fn">dispose</span>(); <span class="kw">super</span>.<span class="fn">dispose</span>(); }
+
+  <span class="kw">@override</span>
+  <span class="tp">Widget</span> <span class="fn">build</span>(<span class="tp">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="tp">AnimatedBuilder</span>(
+      animation: _ctrl,
+      builder: (_, child) => <span class="tp">Transform</span>.rotate(
+        angle: _rotation.value,
+        child: <span class="tp">Transform</span>.scale(scale: _scale.value, child: child),
+      ),
+      child: <span class="kw">const</span> <span class="tp">FlutterLogo</span>(size: <span class="nm">80</span>),
+    );
+  }
+}</pre>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Task</h3></div>
+      <div class="task-box">
+        <div class="task-title">Build: Custom Animated Loading Screen + Slide-in Cards</div>
+        <ul>
+          <li>Loading screen: pulsing circle (scale 0.8→1.2, repeating), "Loading..." text fades in after 1s</li>
+          <li>After 2 seconds: slide transition to main screen (use AnimatedBuilder + Transform.translate)</li>
+          <li><strong>Stretch:</strong> Card slides in from right when screen opens (SlideTransition)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Today:</strong> AnimationController, Tween, CurvedAnimation, AnimatedBuilder, dispose controller.<br><strong>Rule:</strong> AnimatedBuilder passes child separately so it doesn't rebuild with every animation frame — always put static content in child parameter.</div>
+        <div class="preview">Tomorrow → Hero animation + Custom page transitions</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="day">
+  <div class="day-header w7d3">
+    <div class="left"><div class="day-label">Week 7 · Day 3–5</div><h2>Hero Animations · CustomPainter · Responsive Design</h2></div>
+    <div class="right"><div class="duration">3 × 2 Hours</div><div class="week-tag">UI Polish</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Day 3: Hero Animations</h3></div>
+      <div class="theory-block">
+        <strong>Hero: same tag on both screens → Flutter animates the widget flying between them</strong>
+        <ul>
+          <li>Wrap widget in <code>Hero(tag: 'unique-tag')</code> on Screen A</li>
+          <li>Wrap widget in <code>Hero(tag: 'unique-tag')</code> on Screen B</li>
+          <li>Navigate normally — Flutter handles the flight animation automatically</li>
+          <li>Tag must be unique per item: use product ID in tag: <code>'product-${product.id}'</code></li>
+        </ul>
+      </div>
+      <div class="section">
+        <div class="section-label"><div class="icon ic-theory">📖</div><h3>Day 4: CustomPainter (brief)</h3></div>
+        <div class="theory-block">
+          <strong>CustomPainter for custom shapes + fl_chart for data charts</strong>
+          <ul>
+            <li>Add package: <code>fl_chart: ^0.66.0</code></li>
+            <li>Build: BarChart showing 5 months of mock sales data</li>
+            <li>Build: Custom circular progress indicator using Canvas.drawArc</li>
+          </ul>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-label"><div class="icon ic-theory">📖</div><h3>Day 5: Responsive Design + Dark Mode</h3></div>
+        <div class="code-title">Responsive + Theme</div>
+        <pre><span class="cm">// MediaQuery for breakpoints</span>
+<span class="kw">final</span> w = <span class="tp">MediaQuery</span>.of(context).size.width;
+<span class="kw">final</span> isPhone = w < <span class="nm">600</span>;
+
+<span class="cm">// LayoutBuilder for parent constraints</span>
+<span class="tp">LayoutBuilder</span>(builder: (_, constraints) {
+  <span class="kw">return</span> constraints.maxWidth < <span class="nm">600</span>
+    ? <span class="tp">ListView</span>( ... )
+    : <span class="tp">GridView</span>.count(crossAxisCount: <span class="nm">3</span>, ... );
+})
+
+<span class="cm">// ThemeData for dark/light mode — in MaterialApp</span>
+<span class="tp">MaterialApp</span>(
+  themeMode: themeProvider.mode,
+  theme:     <span class="tp">ThemeData</span>(colorScheme: <span class="tp">ColorScheme</span>.fromSeed(seedColor: <span class="tp">Colors</span>.indigo), useMaterial3: <span class="kw">true</span>),
+  darkTheme:  <span class="tp">ThemeData</span>(colorScheme: <span class="tp">ColorScheme</span>.fromSeed(seedColor: <span class="tp">Colors</span>.indigo, brightness: <span class="tp">Brightness</span>.dark), useMaterial3: <span class="kw">true</span>),
+)</pre>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Weekend Assignment: Animated Dashboard</h3></div>
+      <div class="task-box">
+        <div class="task-title">Build an Animated Stats Dashboard</div>
+        <ul>
+          <li>4 stat cards: animated numbers counting up from 0 to value (TweenAnimationBuilder)</li>
+          <li>BarChart using fl_chart (mock sales data)</li>
+          <li>Item list with Hero transition to detail screen</li>
+          <li>Responsive: 2 columns on phone, 3 on tablet</li>
+          <li>Dark/light mode toggle</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Week 7 Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Week 7 Complete:</strong> Implicit + explicit animations, Hero transitions, CustomPainter, fl_chart, responsive design with MediaQuery/LayoutBuilder, full dark/light mode theming.</div>
+        <div class="preview">Monday → Google Maps + Device Features (camera, notifications)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ WEEK 8 ══════════════════════ -->
+<div class="week-divider">▸ Week 8 — Device Features + Third-Party Integrations</div>
+
+<div class="day">
+  <div class="day-header w8d1">
+    <div class="left"><div class="day-label">Week 8 · Days 1–5</div><h2>Maps · Notifications · Camera · Payments · Offline</h2></div>
+    <div class="right"><div class="duration">5 × 2 Hours</div><div class="week-tag">Device Integration</div></div>
+  </div>
+  <div class="day-body">
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Day 1: Google Maps + Current Location</h3></div>
+      <div class="theory-block">
+        <strong>Packages: google_maps_flutter, geolocator. Setup: enable Maps SDK in Google Cloud Console, add API key.</strong>
+        <ul>
+          <li>Show map: GoogleMap widget with initialCameraPosition</li>
+          <li>Get current location: Geolocator.getCurrentPosition()</li>
+          <li>Drop marker at current location</li>
+          <li>Request location permission before accessing</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Day 2: Local Notifications</h3></div>
+      <div class="theory-block">
+        <strong>Package: flutter_local_notifications. Key concepts:</strong>
+        <ul>
+          <li>Initialize plugin in main() before runApp</li>
+          <li>Show immediate notification: <code>flutterLocalNotificationsPlugin.show(id, title, body, details)</code></li>
+          <li>Schedule future notification: zonedSchedule with TZDateTime</li>
+          <li>Cancel: <code>flutterLocalNotificationsPlugin.cancel(id)</code></li>
+          <li>Task: "Task Reminder" — user sets deadline, notification fires at deadline time</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Day 3: Camera + Image Picker</h3></div>
+      <div class="code-title">Image Picker</div>
+      <pre><span class="cm">// Package: image_picker</span>
+<span class="kw">final</span> picker = <span class="tp">ImagePicker</span>();
+
+<span class="cm">// Pick from gallery</span>
+<span class="kw">final</span> image = <span class="kw">await</span> picker.<span class="fn">pickImage</span>(source: <span class="tp">ImageSource</span>.gallery, imageQuality: <span class="nm">80</span>);
+
+<span class="cm">// Take a photo</span>
+<span class="kw">final</span> photo = <span class="kw">await</span> picker.<span class="fn">pickImage</span>(source: <span class="tp">ImageSource</span>.camera);
+
+<span class="kw">if</span> (image != <span class="kw">null</span>) {
+  <span class="fn">setState</span>(() => _imageFile = <span class="tp">File</span>(image.path));
+}</pre>
+      <div class="theory-block">
+        <strong>Also cover:</strong> permission_handler package to request permissions before using camera/gallery. Handle "permission denied" gracefully with a dialog explaining why the permission is needed.
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Day 4: Razorpay Payment Integration</h3></div>
+      <div class="theory-block">
+        <strong>Package: razorpay_flutter. Steps:</strong>
+        <ul>
+          <li>Create Razorpay account → get test API key</li>
+          <li>Create Razorpay instance, set handlers: onSuccess, onFailure, onWalletSelected</li>
+          <li>Open checkout with options: key, amount (in paise), currency, name, description</li>
+          <li>onSuccess: save order to Firestore with status "paid"</li>
+          <li>onFailure: show error dialog, DON'T save order</li>
+          <li>Dispose Razorpay in dispose()</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-theory">📖</div><h3>Day 5: Dio + Offline Mode</h3></div>
+      <div class="theory-block">
+        <strong>Package: dio. Why Dio over http:</strong>
+        <ul>
+          <li>Interceptors: add auth token to every request automatically</li>
+          <li>Retry on failure: RetryInterceptor for 3 automatic retries</li>
+          <li>Better error handling: DioException with types</li>
+        </ul>
+        <strong>Offline pattern:</strong> Load data → cache in SharedPreferences → if no network, show cached data with "last updated" timestamp.
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-task">📝</div><h3>Weekend Assignment: Food Delivery Tracker</h3></div>
+      <div class="task-box">
+        <div class="task-title">Build: Food Delivery Tracker App</div>
+        <ul>
+          <li>Restaurant list from a public food API or mock data</li>
+          <li>Add to cart (Provider)</li>
+          <li>Map screen showing restaurant location with marker</li>
+          <li>"Order Placed" fires a local notification</li>
+          <li>Offline: if no internet, show cached restaurant list with banner "Offline — showing cached data"</li>
+        </ul>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label"><div class="icon ic-wrap">🏁</div><h3>Week 8 Wrap-Up</h3></div>
+      <div class="wrap-box">
+        <div class="summary"><strong>Week 8 Complete:</strong> Google Maps, local notifications (immediate + scheduled), image_picker, permission_handler, Razorpay payment, Dio with interceptors, offline-first UX pattern.<br><strong>This is production-level integration work. Students who complete the Food Delivery Tracker are job-ready for Flutter internships.</strong></div>
+        <div class="preview">Monday → Testing, CI/CD, App performance, signed APK</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="background:#0f172a;padding:20px 40px;display:flex;justify-content:space-between;font-size:11px;color:#64748b;margin-top:20px;">
+  <span>Flutter Day-Wise Teaching Guide · Weeks 5–8 · Days 21–40</span>
+  <span>Continue: Week9-12_Days41-60.html →</span>
+</div>
+
+</body>
+</html>

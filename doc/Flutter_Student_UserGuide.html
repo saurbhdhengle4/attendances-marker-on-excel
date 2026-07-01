@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flutter & Dart — Student User Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    color: #1a1a2e;
+    background: #fff;
+    line-height: 1.6;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    page-break-after: always;
+    background: #0f172a;
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+  }
+  .cover .badge {
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+  }
+  .cover h1 {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .cover h1 span { color: #38bdf8; }
+  .cover .divider {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    border-radius: 2px;
+    margin: 20px auto;
+  }
+  .cover .meta {
+    font-size: 15px;
+    color: #94a3b8;
+    line-height: 2;
+    margin-bottom: 40px;
+  }
+  .cover .meta strong { color: #e2e8f0; }
+  .cover .info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    max-width: 700px;
+    margin-top: 20px;
+  }
+  .cover .info-box {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 16px 12px;
+  }
+  .cover .info-box .label { font-size: 10px; color: #64748b; text-transform: uppercase; letter-spacing: 1px; }
+  .cover .info-box .value { font-size: 16px; font-weight: 700; color: #38bdf8; margin-top: 4px; }
+
+  /* ── TOC ── */
+  .toc-page {
+    page-break-after: always;
+    padding: 60px 60px 40px;
+    min-height: 100vh;
+  }
+  .toc-page h2 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #0f172a;
+    border-left: 5px solid #38bdf8;
+    padding-left: 16px;
+    margin-bottom: 30px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border-left: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .toc-item:nth-child(odd) { background: #f8fafc; border-left-color: #38bdf8; }
+  .toc-item:nth-child(even) { background: #f1f5f9; border-left-color: #818cf8; }
+  .toc-num {
+    background: #0f172a;
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 700;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 14px;
+    flex-shrink: 0;
+  }
+  .toc-title { font-size: 14px; font-weight: 600; color: #1e293b; flex: 1; }
+  .toc-pg { font-size: 12px; color: #94a3b8; font-weight: 600; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    page-break-before: always;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff;
+    padding: 50px 60px;
+    margin-bottom: 0;
+  }
+  .section-header .part-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #38bdf8;
+    margin-bottom: 10px;
+  }
+  .section-header h2 {
+    font-size: 32px;
+    font-weight: 900;
+  }
+  .section-header p {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-top: 8px;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    padding: 40px 60px;
+  }
+
+  /* ── WEEK BLOCK ── */
+  .week-block {
+    margin-bottom: 40px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+    page-break-inside: avoid;
+  }
+  .week-header {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .week-header .week-num {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  .week-header h3 {
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .week-header .theme {
+    font-size: 11px;
+    font-style: italic;
+    opacity: 0.75;
+    text-align: right;
+  }
+
+  /* Week colors */
+  .wk1  { background: #0ea5e9; color: #fff; }
+  .wk2  { background: #6366f1; color: #fff; }
+  .wk3  { background: #10b981; color: #fff; }
+  .wk4  { background: #f59e0b; color: #fff; }
+  .wk5  { background: #8b5cf6; color: #fff; }
+  .wk6  { background: #ef4444; color: #fff; }
+  .wk7  { background: #06b6d4; color: #fff; }
+  .wk8  { background: #ec4899; color: #fff; }
+  .wk9  { background: #14532d; color: #fff; }
+  .wk10 { background: #1d4ed8; color: #fff; }
+  .wk11 { background: #9a3412; color: #fff; }
+  .wk12 { background: #7c3aed; color: #fff; }
+
+  .week-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+  }
+  .week-table th {
+    background: #1e293b;
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    text-align: left;
+  }
+  .week-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 12px;
+    vertical-align: top;
+  }
+  .week-table tr:last-child td { border-bottom: none; }
+  .week-table tr:hover td { background: #f8fafc; }
+  .week-table td:first-child {
+    font-weight: 700;
+    color: #0f172a;
+    width: 40px;
+    font-size: 13px;
+  }
+  .week-table td:nth-child(2) { width: 32%; color: #334155; }
+  .week-table td:nth-child(3) { width: 33%; color: #475569; }
+  .week-table td:nth-child(4) { width: 28%; color: #059669; font-style: italic; }
+
+  .weekend-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #10b981;
+    border-radius: 0 0 12px 12px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .weekend-box .assign { font-size: 12px; color: #14532d; flex: 1; }
+  .weekend-box .assign strong { font-size: 13px; color: #166534; display: block; margin-bottom: 4px; }
+  .weekend-box .skill-badge {
+    background: #166534;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    text-align: center;
+    min-width: 130px;
+  }
+
+  /* ── TIPS / CALLOUT BOXES ── */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .callout.info    { background: #eff6ff; border-left: 4px solid #3b82f6; }
+  .callout.warning { background: #fffbeb; border-left: 4px solid #f59e0b; }
+  .callout.danger  { background: #fef2f2; border-left: 4px solid #ef4444; }
+  .callout.success { background: #f0fdf4; border-left: 4px solid #22c55e; }
+  .callout-icon { font-size: 20px; flex-shrink: 0; }
+  .callout-body strong { font-size: 13px; display: block; margin-bottom: 4px; }
+  .callout-body p, .callout-body li { font-size: 12px; color: #475569; }
+  .callout-body ul { padding-left: 16px; }
+
+  /* ── PROJECT SECTION ── */
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .feature-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid #38bdf8;
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .feature-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 10px;
+  }
+  .feature-card ul { list-style: none; padding: 0; }
+  .feature-card ul li {
+    font-size: 11px;
+    color: #64748b;
+    padding: 3px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+  .feature-card ul li::before { content: "✓ "; color: #22c55e; font-weight: 700; }
+  .feature-card ul li:last-child { border-bottom: none; }
+
+  /* Sprint milestones */
+  .sprint-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .sprint-card {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .sprint-card .sprint-head {
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .sprint-card .sprint-body {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-top: none;
+    padding: 14px 16px;
+    font-size: 12px;
+    color: #475569;
+    border-radius: 0 0 10px 10px;
+  }
+  .sprint-card .sprint-body strong { color: #0f172a; display: block; margin-bottom: 6px; }
+  .sprint-card .sprint-body .deliverable {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #14532d;
+    margin-top: 8px;
+  }
+
+  /* Eval table */
+  .eval-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+  }
+  .eval-table th {
+    background: #1e293b;
+    color: #38bdf8;
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+  .eval-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 12px;
+  }
+  .eval-table td:first-child { font-weight: 700; color: #0f172a; }
+  .eval-table .pct {
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+
+  /* ── MISTAKES / TIPS ── */
+  .mistake-card {
+    background: #fff;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #ef4444;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .mistake-card h4 { font-size: 13px; font-weight: 700; color: #dc2626; margin-bottom: 4px; }
+  .mistake-card p  { font-size: 12px; color: #475569; }
+  .mistake-card p strong { color: #059669; }
+
+  /* ── SKILL BADGES ── */
+  .skill-section { margin-bottom: 28px; }
+  .skill-section h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  .skill-section ul { list-style: none; padding: 0; }
+  .skill-section ul li {
+    padding: 7px 0 7px 18px;
+    font-size: 12px;
+    color: #475569;
+    border-bottom: 1px solid #f8fafc;
+    position: relative;
+  }
+  .skill-section ul li::before {
+    content: "▸";
+    color: #38bdf8;
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  /* ── DAILY NOTES FORMAT ── */
+  .notes-template {
+    background: #fafafa;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    color: #334155;
+    line-height: 1.8;
+  }
+  .notes-template .nt-section {
+    background: #1e293b;
+    color: #38bdf8;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 8px;
+    margin-top: 14px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    letter-spacing: 1px;
+  }
+  .notes-template ul { padding-left: 20px; }
+
+  /* ── WEEK ASSIGNMENT TABLE ── */
+  .assign-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 24px;
+    font-size: 12px;
+  }
+  .assign-table th {
+    background: #1e293b;
+    color: #38bdf8;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .assign-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: top;
+  }
+  .assign-table tr:hover td { background: #f8fafc; }
+  .level-easy   { background:#dcfce7; color:#14532d; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+  .level-medium { background:#fef9c3; color:#713f12; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+  .level-hard   { background:#fee2e2; color:#7f1d1d; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+  .level-sprint { background:#dbeafe; color:#1e3a8a; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+  .level-final  { background:#ede9fe; color:#3b0764; font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; white-space:nowrap; }
+
+  /* Print */
+  @media print {
+    body { font-size: 11px; }
+    .cover { min-height: auto; padding: 40px; }
+    .cover h1 { font-size: 36px; }
+    .week-block { page-break-inside: avoid; }
+    .section-header { page-break-before: always; }
+    @page { margin: 15mm 12mm; size: A4; }
+  }
+
+  /* Footer */
+  .page-footer {
+    border-top: 1px solid #e2e8f0;
+    padding: 16px 60px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 40px;
+  }
+
+  h2.section-title {
+    font-size: 22px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #38bdf8;
+  }
+  h3.sub-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 24px 0 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ COVER ═══════════════════════════════════════ -->
+<div class="cover">
+  <div class="badge">Industrial Training Program 2025–26</div>
+  <h1>Mobile App Development<br><span>Flutter & Dart</span></h1>
+  <div class="divider"></div>
+  <div class="meta">
+    <strong>Student User Guide</strong> — Complete 12-Week Program<br>
+    From Zero to Deployable App · Diploma 3rd Year
+  </div>
+  <div class="info-grid">
+    <div class="info-box">
+      <div class="label">Duration</div>
+      <div class="value">12 Weeks</div>
+    </div>
+    <div class="info-box">
+      <div class="label">Sessions</div>
+      <div class="value">5/Week</div>
+    </div>
+    <div class="info-box">
+      <div class="label">Hours/Day</div>
+      <div class="value">2 Hrs</div>
+    </div>
+    <div class="info-box">
+      <div class="label">Mode</div>
+      <div class="value">Online</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ TOC ═══════════════════════════════════════ -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+  <div class="toc-item"><div class="toc-num">1</div><div class="toc-title">Getting Started — How to Use This Guide</div><div class="toc-pg">Pg 3</div></div>
+  <div class="toc-item"><div class="toc-num">2</div><div class="toc-title">Week-by-Week Syllabus (Weeks 1–12)</div><div class="toc-pg">Pg 4</div></div>
+  <div class="toc-item"><div class="toc-num">3</div><div class="toc-title">What Skills You Will Gain</div><div class="toc-pg">Pg 14</div></div>
+  <div class="toc-item"><div class="toc-num">4</div><div class="toc-title">Final Project — ShopEase E-Commerce App</div><div class="toc-pg">Pg 15</div></div>
+  <div class="toc-item"><div class="toc-num">5</div><div class="toc-title">Weekly Assignment Checklist</div><div class="toc-pg">Pg 17</div></div>
+  <div class="toc-item"><div class="toc-num">6</div><div class="toc-title">Common Mistakes to Avoid</div><div class="toc-pg">Pg 19</div></div>
+  <div class="toc-item"><div class="toc-num">7</div><div class="toc-title">Daily Revision Notes Format</div><div class="toc-pg">Pg 20</div></div>
+  <div class="toc-item"><div class="toc-num">8</div><div class="toc-title">Career Roadmap & Next Steps</div><div class="toc-pg">Pg 21</div></div>
+
+  <div style="margin-top:40px; background:#0f172a; border-radius:12px; padding:24px 30px; color:#fff;">
+    <div style="font-size:11px; color:#38bdf8; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px;">How to Use This Guide</div>
+    <p style="font-size:13px; color:#cbd5e1; line-height:1.7;">
+      This guide is your complete roadmap for the 12-week training program.
+      Read the weekly syllabus <strong style="color:#38bdf8;">before each week starts</strong> so you know
+      what's coming. Use the assignment checklist to track your progress.
+      The daily revision notes format helps you study after each session.
+      Keep this guide with you throughout the training.
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ SECTION 1: HOW TO START ═══════════════════════════════════════ -->
+<div class="section-header">
+  <div class="part-label">Section 1</div>
+  <h2>Getting Started</h2>
+  <p>Setup, tools, and what to expect on Day 1</p>
+</div>
+<div class="content">
+
+  <div class="callout info">
+    <div class="callout-icon">🎯</div>
+    <div class="callout-body">
+      <strong>Your Goal by Week 12</strong>
+      <p>You will build and deploy a real E-Commerce app called <strong>ShopEase</strong> to Android with Firebase backend, payment integration, and your own GitHub portfolio. This is a production-quality project you can show in job interviews.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Before Day 1 — Install These Tools</h3>
+  <table class="week-table" style="border-radius:10px; overflow:hidden; box-shadow: 0 2px 8px rgba(0,0,0,.07); margin-bottom:24px;">
+    <tr>
+      <th style="width:30%">Tool</th>
+      <th style="width:40%">What it is</th>
+      <th style="width:30%">Download</th>
+    </tr>
+    <tr><td>Flutter SDK</td><td>Main framework we will use to build apps</td><td>flutter.dev</td></tr>
+    <tr><td>Android Studio</td><td>IDE + Android emulator</td><td>developer.android.com</td></tr>
+    <tr><td>VS Code</td><td>Lighter code editor (alternative to Android Studio)</td><td>code.visualstudio.com</td></tr>
+    <tr><td>Git</td><td>Version control — required from Week 5 onward</td><td>git-scm.com</td></tr>
+    <tr><td>Postman</td><td>API testing tool used in Week 4</td><td>postman.com</td></tr>
+    <tr><td>DartPad</td><td>Browser-based Dart playground for Week 1–2 exercises</td><td>dartpad.dev</td></tr>
+  </table>
+
+  <div class="callout warning">
+    <div class="callout-icon">⚠️</div>
+    <div class="callout-body">
+      <strong>Run this command after installing Flutter</strong>
+      <p>Open terminal and type: <code style="background:#1e293b; color:#38bdf8; padding:2px 8px; border-radius:4px;">flutter doctor</code> — it will tell you if anything is missing. Fix all issues before Day 1.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">How Each 2-Hour Session is Structured</h3>
+  <table class="week-table" style="border-radius:10px; overflow:hidden; box-shadow: 0 2px 8px rgba(0,0,0,.07); margin-bottom:24px;">
+    <tr>
+      <th>Time</th><th>Activity</th><th>What you should do</th>
+    </tr>
+    <tr><td>0:00–0:10</td><td>Revision Quiz</td><td>Answer questions from the last session — camera ON, code editor open</td></tr>
+    <tr><td>0:10–0:30</td><td>Theory + Live Code</td><td>Watch the trainer code live — TYPE everything, don't copy-paste</td></tr>
+    <tr><td>0:30–0:55</td><td>Guided Practice</td><td>Code along step by step — pause and try each line yourself first</td></tr>
+    <tr><td>0:55–1:00</td><td>Break</td><td>Rest 5 minutes — check the group chat for tips</td></tr>
+    <tr><td>1:00–1:35</td><td>Independent Task</td><td>Build without help — attempt it yourself before asking</td></tr>
+    <tr><td>1:35–1:50</td><td>Demo Time</td><td>Be ready to screenshare — show your work confidently</td></tr>
+    <tr><td>1:50–2:00</td><td>Tomorrow's Preview</td><td>Note down what is coming — do optional pre-reading tonight</td></tr>
+  </table>
+
+  <div class="callout success">
+    <div class="callout-icon">✅</div>
+    <div class="callout-body">
+      <strong>Rule #1: Always type the code yourself</strong>
+      <p>Students who type every line learn 3× faster than students who copy-paste. Your fingers need to build muscle memory for the syntax. Even if you make a mistake — that mistake teaches you more than a correct paste.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ SECTION 2: SYLLABUS ═══════════════════════════════════════ -->
+<div class="section-header">
+  <div class="part-label">Section 2</div>
+  <h2>Week-by-Week Syllabus</h2>
+  <p>12 weeks · 60 sessions · One deployable real-world app</p>
+</div>
+<div class="content">
+
+  <!-- WEEK 1 -->
+  <div class="week-block">
+    <div class="week-header wk1">
+      <div><div class="week-num">Week 1</div><h3>Foundations of Dart & Flutter Setup</h3></div>
+      <div class="theme">Environment Setup + Dart Basics</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr>
+        <td>D1</td>
+        <td>Why Flutter? Flutter vs React Native vs Kotlin; Dart intro; Mobile dev landscape 2025</td>
+        <td>Install Flutter SDK, Android Studio/VS Code; run 'flutter doctor'; fix issues</td>
+        <td>Have a working Flutter environment; understand why Flutter is industry-preferred</td>
+      </tr>
+      <tr>
+        <td>D2</td>
+        <td>Dart variables, data types (int, double, String, bool, dynamic, var); type inference; null safety basics</td>
+        <td>Write 10 Dart programs in DartPad: type conversions, null-safe variables, string interpolation</td>
+        <td>Declare and use all core Dart types correctly with null safety</td>
+      </tr>
+      <tr>
+        <td>D3</td>
+        <td>Control flow: if/else, switch; Loops: for, while, do-while, forEach; break &amp; continue; logical operators</td>
+        <td>Build a console-based number guessing game using loops and conditionals</td>
+        <td>Implement logic-driven programs using all control structures</td>
+      </tr>
+      <tr>
+        <td>D4</td>
+        <td>Functions: named, anonymous, arrow; optional &amp; named parameters; higher-order functions; recursion basics</td>
+        <td>Build a mini calculator using functions; implement factorial recursively</td>
+        <td>Write reusable, modular Dart functions including higher-order patterns</td>
+      </tr>
+      <tr>
+        <td>D5</td>
+        <td>Collections: List, Map, Set; List methods (add, remove, where, map, reduce); spread operator; null-aware operators</td>
+        <td>Build a student mark-sheet manager using List and Map; filter top-scorers</td>
+        <td>Manipulate collections confidently using functional methods</td>
+      </tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Weekend Assignment</strong>Build a Dart console app: Student Report Card — takes name and marks in 5 subjects, calculates grade (A/B/C/F), uses functions, lists, and conditionals.</div>
+      <div class="skill-badge">Skill: Logical Thinking &amp; Problem Decomposition</div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-block">
+    <div class="week-header wk2">
+      <div><div class="week-num">Week 2</div><h3>Dart OOP + First Flutter Widget</h3></div>
+      <div class="theme">Object-Oriented Dart + Hello Flutter UI</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>OOP: classes, objects, constructors (default, named, factory); 'this' keyword; instance vs static</td><td>Model a 'BankAccount' class with deposit/withdraw methods; create 3 account objects</td><td>Design and instantiate real-world class models in Dart</td></tr>
+      <tr><td>D2</td><td>Inheritance, method overriding, abstract classes; Interfaces via 'implements'; Mixins; super keyword</td><td>Build Animal class hierarchy: Animal → Dog/Cat with speak() override</td><td>Understand IS-A relationships and implement polymorphism</td></tr>
+      <tr><td>D3</td><td>Exception handling: try-catch-finally, throw, custom exceptions; Dart file structure; pubspec.yaml</td><td>Add exception handling to BankAccount; intentionally trigger and catch custom errors</td><td>Write fault-tolerant Dart code with clean error propagation</td></tr>
+      <tr><td>D4</td><td>Flutter anatomy: lib/, main.dart, MaterialApp, Scaffold; Widget tree; Stateless widget; Hot reload vs hot restart</td><td>Build 'My Profile Card' app: display name, photo, bio using Text, Container, Column</td><td>Understand the Flutter widget tree and build a static screen</td></tr>
+      <tr><td>D5</td><td>Layout widgets: Row, Column, Stack, Expanded, Flexible, SizedBox, Padding, Center, Align; BoxDecoration; shadows</td><td>Recreate a Business Card layout using only layout widgets — no shortcuts</td><td>Translate a visual layout into a Flutter widget tree independently</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Weekend Assignment</strong>Build a Flutter 'Digital Resume' app — About Me, Skills, Projects sections using layout widgets. Match the provided mockup within 80%.</div>
+      <div class="skill-badge">Skill: UI/UX Translation &amp; OOP Thinking</div>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-block">
+    <div class="week-header wk3">
+      <div><div class="week-num">Week 3</div><h3>State Management & Core UI Widgets</h3></div>
+      <div class="theme">Stateful Widgets + Forms + Navigation</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>StatefulWidget; setState(); Widget lifecycle (initState, build, dispose); Stateless vs Stateful — when to use each</td><td>Build a live counter app and toggle-theme (light/dark) app demonstrating setState</td><td>Explain widget lifecycle and use setState to drive UI changes</td></tr>
+      <tr><td>D2</td><td>Forms: Form widget, TextFormField, GlobalKey, validation; TextEditingController; focus management</td><td>Build a Login/Registration form with email, password, confirm-password — full validation logic</td><td>Build production-ready forms with validation from scratch</td></tr>
+      <tr><td>D3</td><td>Navigation: Navigator.push/pop, named routes, route arguments; WillPopScope; back-press handling; AppBar actions</td><td>Build a 2-screen app: Product List → Product Detail with data passed via route arguments</td><td>Navigate between screens and pass data cleanly</td></tr>
+      <tr><td>D4</td><td>Lists: ListView, ListView.builder, GridView.builder, SingleChildScrollView; custom ListTile; RefreshIndicator</td><td>Build a scrollable contacts list with search filter; tap to open detail screen</td><td>Build efficient scrollable lists using ListView.builder pattern</td></tr>
+      <tr><td>D5</td><td>UI polish: SnackBar, AlertDialog, BottomSheet, Tooltip; CircularProgressIndicator; custom button styles; Theme basics</td><td>Add SnackBars, dialogs, and a bottom sheet to the contacts app</td><td>Use standard Material feedback components to improve UX</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Weekend Assignment</strong>Build a multi-screen Quiz App — 10 static questions, score tracking with setState, final result screen, 'Play Again' restart.</div>
+      <div class="skill-badge">Skill: State Management Thinking</div>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-block">
+    <div class="week-header wk4">
+      <div><div class="week-num">Week 4</div><h3>Async Dart + API Integration Basics</h3></div>
+      <div class="theme">Futures, Async/Await + HTTP Requests</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>Async Dart: Future, async/await, then/catchError; Event loop concept; Isolates intro; dart:async</td><td>Simulate async API delays using Future.delayed; build a 'loading then show data' pattern</td><td>Understand async execution and avoid blocking the UI thread</td></tr>
+      <tr><td>D2</td><td>HTTP in Flutter: http package; GET, POST requests; headers &amp; query params; status codes; network error handling</td><td>Fetch and display a list of users from JSONPlaceholder API</td><td>Make a live API call and render JSON data in a Flutter list</td></tr>
+      <tr><td>D3</td><td>JSON parsing: jsonDecode, jsonEncode; Model classes (fromJson, toJson); List of models; nested JSON; null safety</td><td>Create a model class for JSONPlaceholder Post; parse list of 100 posts into typed models</td><td>Create proper model classes and parse complex JSON safely</td></tr>
+      <tr><td>D4</td><td>FutureBuilder widget; StreamBuilder intro; error states; loading states; empty states; retry pattern</td><td>Refactor posts app to use FutureBuilder with proper loading/error/empty state UI</td><td>Handle all async UI states using FutureBuilder professionally</td></tr>
+      <tr><td>D5</td><td>Public APIs: OpenWeatherMap, REST Countries; API key best practices; Postman/Thunder Client intro</td><td>Build a Weather App: city search → fetch temperature, icon, description from OpenWeatherMap</td><td>Independently integrate a real public API end-to-end</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Weekend Assignment</strong>Build a 'REST Countries Explorer' — list all countries (flag, name, population), search by name, tap to view full details (capital, currency, language). Handle loading/error states.</div>
+      <div class="skill-badge">Skill: API Integration &amp; JSON Literacy</div>
+    </div>
+  </div>
+
+  <!-- WEEK 5 -->
+  <div class="week-block">
+    <div class="week-header wk5">
+      <div><div class="week-num">Week 5</div><h3>State Management — Provider & Architecture</h3></div>
+      <div class="theme">Provider Pattern + Clean Code Structure</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>Why setState breaks at scale; Provider package; ChangeNotifier; Consumer widget; context.watch / context.read</td><td>Refactor Week 3 counter app from setState to Provider; observe the structural difference</td><td>Explain limits of setState and implement Provider for app-wide state</td></tr>
+      <tr><td>D2</td><td>Multi-provider setup; ProxyProvider; scoped providers; Provider best practices; selector vs consumer performance</td><td>Build a shopping cart with Provider: product list + cart state + reactive total calculation</td><td>Manage multi-screen shared state cleanly with Provider</td></tr>
+      <tr><td>D3</td><td>Folder structure: feature-first vs layer-first; separation of UI / business logic / data; Repository pattern intro</td><td>Restructure Weather App into clean architecture: models/services/screens/providers</td><td>Organise a Flutter project following industry-standard folder conventions</td></tr>
+      <tr><td>D4</td><td>SharedPreferences: local key-value storage; saving theme preference, login state; Hive intro</td><td>Add 'Remember Me' (SharedPreferences) and dark/light mode persistence to any previous app</td><td>Persist user preferences across app restarts using local storage</td></tr>
+      <tr><td>D5</td><td>Debugging: Flutter DevTools, widget inspector, performance overlay; print vs debugPrint vs log; common errors &amp; fixes</td><td>Debug a deliberately broken Flutter project (5 intentional bugs); document each fix</td><td>Use Flutter DevTools to diagnose and fix real UI and logic bugs</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Weekend Assignment</strong>Build a 'Notes App' using Provider: add note, delete note, mark complete. Data persisted with SharedPreferences. Clean architecture folder structure required.</div>
+      <div class="skill-badge">Skill: Architecture &amp; Debugging</div>
+    </div>
+  </div>
+
+  <!-- WEEK 6 -->
+  <div class="week-block">
+    <div class="week-header wk6">
+      <div><div class="week-num">Week 6</div><h3>Firebase Integration & Authentication</h3></div>
+      <div class="theme">Backend as a Service — Firebase Core + Auth</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>Firebase ecosystem: Auth, Firestore, Storage, Hosting, Cloud Functions; Flutter Firebase setup; FlutterFire CLI</td><td>Create a Firebase project; connect Flutter app; verify initialization with a debug log</td><td>Have a working Firebase-connected Flutter project</td></tr>
+      <tr><td>D2</td><td>Firebase Auth: email/password sign-up and login; AuthStateChanges stream; User object; sign-out; auth error codes</td><td>Build a full Login / Register / Home flow with Firebase Auth; protect Home with auth guard</td><td>Implement real authentication and handle auth state</td></tr>
+      <tr><td>D3</td><td>Firestore: collections, documents, fields; CRUD (add, set, get, update, delete); where(), orderBy(), limit(); real-time listeners</td><td>Build a Firestore-backed Todo app: add tasks with timestamp, mark done, delete</td><td>Perform all Firestore CRUD operations and use real-time listeners</td></tr>
+      <tr><td>D4</td><td>Firestore data modelling: sub-collections; user-scoped data (userId in docs); security rules basics; batch writes</td><td>Scope Todo app to logged-in user — each user sees only their own todos; add security rules</td><td>Design per-user data architecture and secure Firestore with basic rules</td></tr>
+      <tr><td>D5</td><td>Firebase Storage: upload images; download URL; progress indicator; delete files; combining Storage + Firestore</td><td>Add profile picture upload: pick image → upload to Storage → save URL in Firestore → display</td><td>Handle full image upload flow integrating Storage and Firestore together</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Weekend Assignment</strong>Build a 'Community Forum' app: users register/login, post questions (title + body), view all posts in real-time, delete their own posts only.</div>
+      <div class="skill-badge">Skill: Backend Integration &amp; Real-Time Data</div>
+    </div>
+  </div>
+
+  <!-- WEEK 7 -->
+  <div class="week-block">
+    <div class="week-header wk7">
+      <div><div class="week-num">Week 7</div><h3>Advanced UI — Animations & Custom Widgets</h3></div>
+      <div class="theme">Flutter UI Mastery + Custom Painting</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>Implicit animations: AnimatedContainer, AnimatedOpacity, AnimatedCrossFade, AnimatedSwitcher, TweenAnimationBuilder; Duration &amp; curves</td><td>Build onboarding screen with animated transitions between 3 pages using implicit animations</td><td>Use implicit animations to add polished transitions without complex code</td></tr>
+      <tr><td>D2</td><td>Explicit animations: AnimationController, Tween, CurvedAnimation; AnimatedBuilder; sequence animations; Ticker basics</td><td>Build a bouncing/pulsing loader and a rotating logo animation using AnimationController</td><td>Implement custom animations with full lifecycle control</td></tr>
+      <tr><td>D3</td><td>Hero animations; PageRouteBuilder for custom page transitions; shared element transitions; coordinated animations</td><td>Add Hero transitions to the Countries app — flag image flies from list to detail</td><td>Add hero and custom route transitions to any multi-screen app</td></tr>
+      <tr><td>D4</td><td>CustomPainter &amp; Canvas: drawRect, drawCircle, drawPath, drawArc; Clipping; custom progress indicators; fl_chart package</td><td>Build a custom circular progress bar and a bar chart displaying mock sales data</td><td>Draw custom shapes and integrate chart libraries</td></tr>
+      <tr><td>D5</td><td>Responsive design: MediaQuery, LayoutBuilder, OrientationBuilder; adaptive layouts; ThemeData, ColorScheme, TextTheme; Dark mode</td><td>Make any existing app fully responsive and add proper dark/light mode support</td><td>Build apps that look correct on all screen sizes and support theming</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Weekend Assignment</strong>Build a fully animated Dashboard screen: animated stats cards, custom chart (fl_chart), hero-navigating item list — responsive on all screen sizes.</div>
+      <div class="skill-badge">Skill: UI/UX Quality &amp; Visual Polish</div>
+    </div>
+  </div>
+
+  <!-- WEEK 8 -->
+  <div class="week-block">
+    <div class="week-header wk8">
+      <div><div class="week-num">Week 8</div><h3>Advanced Features — Maps, Notifications & Payments</h3></div>
+      <div class="theme">Device Features + Third-Party Integrations</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>Google Maps Flutter: setup, API key, map types, markers, polylines, camera position; Location package; request permissions</td><td>Build a map screen that shows current user location, drops a marker, and displays coordinates</td><td>Integrate Google Maps and device location into a Flutter app</td></tr>
+      <tr><td>D2</td><td>Local notifications: flutter_local_notifications; scheduled notifications; notification channels (Android); foreground/background behavior</td><td>Build a 'Task Reminder' feature: schedule notification for task deadline, cancel on completion</td><td>Implement local notifications including scheduled and cancellable alerts</td></tr>
+      <tr><td>D3</td><td>Deep links &amp; URL launcher; Share plugin; Camera &amp; gallery: image_picker; File picker; permission_handler pattern</td><td>Build a photo-sharing mini app: pick image from gallery, add caption, display in grid</td><td>Handle device permissions and use camera/gallery/share native features</td></tr>
+      <tr><td>D4</td><td>Payment gateways: Razorpay Flutter integration; Order model; payment success/failure handling; RevenueCat intro</td><td>Integrate Razorpay test payment in a mock checkout screen; handle success/failure callbacks</td><td>Understand payment integration and implement test mode payment flow</td></tr>
+      <tr><td>D5</td><td>Connectivity check (connectivity_plus); offline mode UX; cache data; Dio package: interceptors, retry logic, auth token injection</td><td>Refactor Countries app to use Dio with retry logic and offline fallback to cached data</td><td>Build resilient apps that handle poor/no network gracefully</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Weekend Assignment</strong>Build a 'Food Delivery Tracker' app: restaurant list (API), add to cart, map showing delivery location, push notification when 'order placed'.</div>
+      <div class="skill-badge">Skill: Real-World Integrations</div>
+    </div>
+  </div>
+
+  <!-- WEEK 9 -->
+  <div class="week-block">
+    <div class="week-header wk9">
+      <div><div class="week-num">Week 9</div><h3>Testing, CI/CD & App Performance</h3></div>
+      <div class="theme">Production Readiness — Quality & Automation</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>Why testing matters; Unit tests (flutter_test); testing Dart functions and classes; mocking with mockito; test coverage</td><td>Write 10 unit tests for the Notes App (model logic, provider methods); target 80% coverage</td><td>Write meaningful unit tests and interpret test coverage reports</td></tr>
+      <tr><td>D2</td><td>Widget testing: pumpWidget, find, tap, enterText; testing forms, navigation; Golden tests intro</td><td>Write widget tests for the Login screen: test empty submission, invalid email, successful nav</td><td>Test UI behaviour using the widget testing framework</td></tr>
+      <tr><td>D3</td><td>Integration testing: flutter_driver / integration_test; end-to-end test flows; DevTools profiling: jank frames, memory leaks, rebuild counts</td><td>Profile the Week 7 Dashboard app; identify and fix 2 rebuild performance issues</td><td>Profile real app performance and apply const/key optimizations</td></tr>
+      <tr><td>D4</td><td>CI/CD: GitHub Actions basics; automated build &amp; test on push; Fastlane intro; Android keystore; AAB vs APK</td><td>Set up a GitHub Actions workflow that runs unit tests automatically on every push to main</td><td>Configure automated CI pipeline for a Flutter project on GitHub</td></tr>
+      <tr><td>D5</td><td>Play Store deployment: app icon, splash screen, permissions review, privacy policy, store listing; TestFlight intro; semver</td><td>Generate a signed APK for the Notes App; create a complete Play Store listing draft</td><td>Prepare and generate a signed production APK ready for store submission</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Weekend Assignment</strong>Write unit + widget tests for Week 6 Community Forum app; set up GitHub Actions; generate signed APK — submit all three as deliverables.</div>
+      <div class="skill-badge">Skill: Quality Mindset &amp; DevOps Basics</div>
+    </div>
+  </div>
+
+  <!-- WEEK 10 -->
+  <div class="week-block">
+    <div class="week-header wk10">
+      <div><div class="week-num">Week 10</div><h3>Final Project — Sprint 1 (Foundation)</h3></div>
+      <div class="theme">Planning + Core Architecture + Auth</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>Final project: 'ShopEase' E-Commerce App; requirements analysis; feature breakdown; user stories; wireframe review; tech stack decision</td><td>Create full project folder; set up Firebase; design all screen wireframes before writing code</td><td>Have complete project plan, folder structure, and all wireframes before writing code</td></tr>
+      <tr><td>D2</td><td>Architecture setup: feature-first folder structure; base classes; constants; themes; route names; app-level Provider setup</td><td>Build project skeleton: main.dart, routing, theme, splash screen, empty screen stubs</td><td>Set up a scalable Flutter project architecture from scratch</td></tr>
+      <tr><td>D3</td><td>Authentication module: register, login, forgot password screens; Firebase Auth; form validation; auth state routing</td><td>Implement full auth flow — register, login, persist auth state, route to home</td><td>Complete the authentication module with proper error handling</td></tr>
+      <tr><td>D4</td><td>Product model; Firestore product collection; ProductService; Product listing screen (GridView); Product detail screen</td><td>Fetch and display 10 Firestore products with image, name, price; tapping opens detail</td><td>Build the product catalog with real Firestore data</td></tr>
+      <tr><td>D5</td><td>Category filtering; search functionality; sort by price/rating; FutureBuilder or StreamBuilder implementation</td><td>Add category tabs, search bar, and sort dropdown to the product listing screen</td><td>Implement product discovery features that match real e-commerce expectations</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Sprint 1 Review</strong>Demo auth + product listing to trainer. Submit GitHub link with clean commit history. Document any blockers in writing.</div>
+      <div class="skill-badge">Skill: Project Planning &amp; Sprint Structure</div>
+    </div>
+  </div>
+
+  <!-- WEEK 11 -->
+  <div class="week-block">
+    <div class="week-header wk11">
+      <div><div class="week-num">Week 11</div><h3>Final Project — Sprint 2 (Core Features)</h3></div>
+      <div class="theme">Cart, Orders, Profile + Payments</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>Cart model &amp; Provider; add to cart, remove, update quantity; CartScreen UI; item count badge on AppBar icon</td><td>Build complete cart functionality with Provider; cart persists across screen navigations</td><td>Implement the core e-commerce cart flow with reactive Provider state</td></tr>
+      <tr><td>D2</td><td>Checkout flow: address form, order summary, place order; Order model; save order to Firestore under user sub-collection</td><td>Complete checkout → order placed → order saved to Firestore → confirmation screen with order ID</td><td>Implement end-to-end checkout and Firestore order persistence</td></tr>
+      <tr><td>D3</td><td>Razorpay payment integration; payment success → update order status in Firestore; payment failure handling; order status enum</td><td>Integrate test Razorpay payment; on success mark order as 'paid' in Firestore; show receipt</td><td>Implement real payment flow integrated with backend order management</td></tr>
+      <tr><td>D4</td><td>User profile screen: display name, email, profile photo (Firebase Storage); edit profile; Order history from Firestore; logout</td><td>Complete profile screen with photo upload and order history list sorted by date</td><td>Build a feature-complete user profile with order history</td></tr>
+      <tr><td>D5</td><td>Wishlist (SharedPreferences); local notifications for 'Order Confirmed'; Push notification intro (FCM); responsive layout checks</td><td>Add wishlist, order confirmation notification, fix all responsive issues</td><td>Complete all supporting features and ensure cross-device compatibility</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>Sprint 2 Review</strong>Demo cart → checkout → payment → order history flow. Submit GitHub with updated commits. UI must match wireframes.</div>
+      <div class="skill-badge">Skill: Full-Stack Mobile Thinking</div>
+    </div>
+  </div>
+
+  <!-- WEEK 12 -->
+  <div class="week-block">
+    <div class="week-header wk12">
+      <div><div class="week-num">Week 12</div><h3>Final Project — Sprint 3 (Polish + Deployment + Career)</h3></div>
+      <div class="theme">Production Finish + Presentation + Interview Prep</div>
+    </div>
+    <table class="week-table">
+      <tr><th>Day</th><th>Topics Covered</th><th>Hands-On Practice</th><th>You will be able to…</th></tr>
+      <tr><td>D1</td><td>UI/UX polish: animations, micro-interactions; shimmer loading; error states; empty states; accessibility basics</td><td>Add shimmer loading to product list; add empty state for cart and orders; hero transitions</td><td>Elevate app from functional to polished and production-quality</td></tr>
+      <tr><td>D2</td><td>Performance audit: DevTools profile; fix jank; minimize rebuilds; const widgets; Image caching (cached_network_image)</td><td>Run DevTools on ShopEase; identify and fix top 3 performance issues; measure before/after</td><td>Optimize a real app for production performance standards</td></tr>
+      <tr><td>D3</td><td>Unit tests for cart logic and auth service; widget tests; generate signed APK; final GitHub push with complete README</td><td>Complete test suite; generate signed APK; write README with screenshots, setup steps, tech stack</td><td>Have a deployable, tested, documented app ready for portfolio or store</td></tr>
+      <tr><td>D4</td><td>Interview prep: top 30 Flutter/Dart interview Q&amp;A; resume tips for freshers; GitHub portfolio checklist; LinkedIn basics; mock interview</td><td>Students present their app (5-min demo) to the group; receive peer and trainer feedback</td><td>Confidently demo your project and answer common technical interview questions</td></tr>
+      <tr><td>D5</td><td>Career paths: Flutter developer, full-stack mobile, freelance; salary benchmarks 2025; where to apply; certifications; what to learn next</td><td>Each student fills a 90-day personal learning roadmap; trainer reviews and approves</td><td>Leave with a clear career action plan and a deployable portfolio project</td></tr>
+    </table>
+    <div class="weekend-box">
+      <div class="assign"><strong>FINAL SUBMISSION</strong>ShopEase signed APK + GitHub Repo + 5-minute video demo + Resume with ShopEase project section highlighted.</div>
+      <div class="skill-badge">Skill: Interview Readiness &amp; Career Clarity</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════ SECTION 3: SKILLS ═══════════════════════════════════════ -->
+<div class="section-header">
+  <div class="part-label">Section 3</div>
+  <h2>What Skills You Will Gain</h2>
+  <p>Industry-relevant skills built week by week</p>
+</div>
+<div class="content">
+  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:20px;">
+    <div class="skill-section">
+      <h3>Logical Thinking & Problem Solving</h3>
+      <ul>
+        <li>Week 1: Decompose problems before coding (mark-sheet, number games)</li>
+        <li>Week 3: Design state logic for Quiz app before implementation</li>
+        <li>Weeks 10–12: Break project features into sprint tasks formally</li>
+        <li>Daily 15-min code challenge at session start</li>
+        <li>Week 5: Root-cause analysis on debugging exercises</li>
+      </ul>
+    </div>
+    <div class="skill-section">
+      <h3>UI/UX Design Basics</h3>
+      <ul>
+        <li>Week 2: Match given mockups — trains pixel awareness and layout reading</li>
+        <li>Week 7: Responsive design, animations, theming teach visual design principles</li>
+        <li>Week 10: Wireframing before coding — industry standard design-before-build</li>
+        <li>Learn spacing, contrast, feedback, empty states, loading UX by Week 7</li>
+        <li>Figma basics introduced informally in Week 10</li>
+      </ul>
+    </div>
+    <div class="skill-section">
+      <h3>Debugging Skills</h3>
+      <ul>
+        <li>Week 2: Hot reload vs hot restart — first debugging tool introduced</li>
+        <li>Week 5: Dedicated session with 5 intentional bugs in a broken project</li>
+        <li>Week 9: Flutter DevTools profiling — performance debugging</li>
+        <li>Every assignment submitted with known bug list (self-review habit)</li>
+        <li>Workflow: Reproduce → Isolate → Fix → Verify</li>
+      </ul>
+    </div>
+    <div class="skill-section">
+      <h3>API Integration</h3>
+      <ul>
+        <li>Week 4: Full lifecycle — Postman → http call → JSON model → FutureBuilder</li>
+        <li>Week 6: Firebase REST-equivalent understanding through Firestore SDK</li>
+        <li>Week 8: Advanced Dio with interceptors and retry — production patterns</li>
+        <li>Read API documentation independently (JSONPlaceholder, REST Countries)</li>
+        <li>Error handling: 4xx, 5xx, timeout, no-network covered explicitly</li>
+      </ul>
+    </div>
+    <div class="skill-section">
+      <h3>Real-World Project Exposure</h3>
+      <ul>
+        <li>Weeks 10–12: 3-sprint e-commerce project mirrors real startup sprint structure</li>
+        <li>GitHub commits required — version control habit from Week 10</li>
+        <li>Razorpay payment integration — rarely taught in college courses</li>
+        <li>Firebase security rules, user-scoped data — real production considerations</li>
+        <li>README writing, APK signing, Play Store listing — actual deployment</li>
+      </ul>
+    </div>
+    <div class="skill-section">
+      <h3>Additional Industry Skills</h3>
+      <ul>
+        <li>Git &amp; GitHub: Introduced in Week 5, used actively from Week 10</li>
+        <li>Postman / API testing: Week 4 — test APIs before writing Flutter code</li>
+        <li>Code review mindset: Live code review on Week 6 assignments</li>
+        <li>Communication: Sprint demos in Weeks 10, 11, 12 — builds confidence</li>
+        <li>Time management: Sprint deadlines simulate real IT company timelines</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ SECTION 4: PROJECT ═══════════════════════════════════════ -->
+<div class="section-header">
+  <div class="part-label">Section 4</div>
+  <h2>Final Project — ShopEase</h2>
+  <p>A fully functional e-commerce app you will build and deploy over Weeks 10–12</p>
+</div>
+<div class="content">
+
+  <div class="callout info">
+    <div class="callout-icon">📱</div>
+    <div class="callout-body">
+      <strong>Project Brief</strong>
+      <p>ShopEase is a fully functional mobile e-commerce application targeting the Indian market. You will build it from scratch using Flutter, Firebase (Auth + Firestore + Storage), Provider, Razorpay payments, and local notifications. The app will be deployed as a signed APK with a public GitHub repository.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Feature List</h3>
+  <div class="feature-grid">
+    <div class="feature-card" style="border-top-color:#3b82f6;">
+      <h4>Auth Module</h4>
+      <ul>
+        <li>Email/password registration &amp; login</li>
+        <li>Forgot password flow</li>
+        <li>Auth state persistence</li>
+        <li>Form validation with error messages</li>
+      </ul>
+    </div>
+    <div class="feature-card" style="border-top-color:#10b981;">
+      <h4>Product Catalog</h4>
+      <ul>
+        <li>Product listing (grid view)</li>
+        <li>Category filtering</li>
+        <li>Search by name</li>
+        <li>Sort by price/rating</li>
+        <li>Product detail screen with images</li>
+      </ul>
+    </div>
+    <div class="feature-card" style="border-top-color:#f59e0b;">
+      <h4>Cart & Checkout</h4>
+      <ul>
+        <li>Add/remove/update cart items</li>
+        <li>Persistent cart via Provider</li>
+        <li>Order summary screen</li>
+        <li>Address entry form</li>
+      </ul>
+    </div>
+    <div class="feature-card" style="border-top-color:#ef4444;">
+      <h4>Payment</h4>
+      <ul>
+        <li>Razorpay test integration</li>
+        <li>Payment success/failure handling</li>
+        <li>Order saved to Firestore on success</li>
+      </ul>
+    </div>
+    <div class="feature-card" style="border-top-color:#8b5cf6;">
+      <h4>User Profile</h4>
+      <ul>
+        <li>Profile photo upload (Firebase Storage)</li>
+        <li>Display name &amp; email edit</li>
+        <li>Order history list</li>
+        <li>Logout</li>
+      </ul>
+    </div>
+    <div class="feature-card" style="border-top-color:#06b6d4;">
+      <h4>Supporting Features</h4>
+      <ul>
+        <li>Wishlist (SharedPreferences)</li>
+        <li>Order confirmation notification</li>
+        <li>Shimmer loading states</li>
+        <li>Dark/light mode</li>
+        <li>Fully responsive layout</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Sprint Milestones</h3>
+  <div class="sprint-row">
+    <div class="sprint-card">
+      <div class="sprint-head" style="background:#1d4ed8;">Week 10 — Sprint 1: Foundation</div>
+      <div class="sprint-body">
+        <strong>Tech: Firebase Auth · Firestore read · Provider · Clean Architecture</strong>
+        Working app: register → login → product grid → product detail
+        <div class="deliverable">✓ GitHub link with clean commit history submitted</div>
+      </div>
+    </div>
+    <div class="sprint-card">
+      <div class="sprint-head" style="background:#9a3412;">Week 11 — Sprint 2: Core Features</div>
+      <div class="sprint-body">
+        <strong>Tech: Provider cart · Firestore write · Razorpay SDK · Firebase Storage</strong>
+        Complete purchase flow: browse → cart → pay → order saved → profile with history
+        <div class="deliverable">✓ Demo to trainer on Friday</div>
+      </div>
+    </div>
+    <div class="sprint-card">
+      <div class="sprint-head" style="background:#7c3aed;">Week 12 — Sprint 3: Polish + Deploy</div>
+      <div class="sprint-body">
+        <strong>Tech: Animations · DevTools profiling · Unit tests · GitHub Actions · Signed APK</strong>
+        Deployable signed APK + GitHub repo with README + video demo + Play Store draft listing
+        <div class="deliverable">✓ Final submission with video demo</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">How You Will Be Evaluated</h3>
+  <table class="eval-table" style="border-radius:10px; overflow:hidden;">
+    <tr><th>Criteria</th><th style="width:80px;">Weight</th><th>What the trainer looks for</th></tr>
+    <tr><td>Functionality</td><td><span class="pct">35%</span></td><td>All listed features working without crashes</td></tr>
+    <tr><td>Code Quality</td><td><span class="pct">20%</span></td><td>Clean architecture, no spaghetti code, meaningful variable names</td></tr>
+    <tr><td>UI/UX</td><td><span class="pct">15%</span></td><td>Responsive, proper loading/error/empty states, visual consistency</td></tr>
+    <tr><td>GitHub</td><td><span class="pct">15%</span></td><td>Clean commit history (min 20 commits), descriptive messages, proper README</td></tr>
+    <tr><td>Demo Presentation</td><td><span class="pct">15%</span></td><td>Student can explain every feature and answer 3 trainer questions</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════ SECTION 5: ASSIGNMENTS ═══════════════════════════════════════ -->
+<div class="section-header">
+  <div class="part-label">Section 5</div>
+  <h2>Weekly Assignment Checklist</h2>
+  <p>Complete every assignment to build your portfolio week by week</p>
+</div>
+<div class="content">
+  <table class="assign-table" style="border-radius:10px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.07);">
+    <tr>
+      <th style="width:40px;">Wk</th>
+      <th style="width:80px;">Level</th>
+      <th style="width:120px;">Type</th>
+      <th>Description &amp; What to Submit</th>
+      <th style="width:60px;">Done?</th>
+    </tr>
+    <tr><td>1</td><td><span class="level-easy">Easy</span></td><td>Dart Console App</td><td>Student Report Card — input 5 subject marks, calculate percentage and grade (A/B/C/F), formatted output. Use functions, lists, conditionals.</td><td>☐</td></tr>
+    <tr><td>2</td><td><span class="level-easy">Easy</span></td><td>Flutter Layout</td><td>Digital Resume App — About Me, Skills (chip widgets), Projects (ListTile) sections. Match the provided mockup within 80%. Create a Project class (OOP).</td><td>☐</td></tr>
+    <tr><td>3</td><td><span class="level-medium">Medium</span></td><td>State + Navigation</td><td>Multi-screen Quiz App — 10 static questions, state with setState, score tracking, timer (stretch goal), final result screen with retry button.</td><td>☐</td></tr>
+    <tr><td>4</td><td><span class="level-medium">Medium</span></td><td>API Integration</td><td>REST Countries Explorer — fetch all countries, display flag + name + population in ListView, search by name, tap to view detail screen. Handle loading/error states.</td><td>☐</td></tr>
+    <tr><td>5</td><td><span class="level-medium">Medium</span></td><td>Provider + Storage</td><td>Notes App with Provider — add, delete, mark complete; dark/light mode toggle; data persists via SharedPreferences. Clean architecture folder structure required.</td><td>☐</td></tr>
+    <tr><td>6</td><td><span class="level-hard">Hard</span></td><td>Firebase</td><td>Community Forum — register/login (Firebase Auth), post a question (Firestore), view all posts real-time (StreamBuilder), delete only own posts (security check).</td><td>☐</td></tr>
+    <tr><td>7</td><td><span class="level-hard">Hard</span></td><td>Advanced UI</td><td>Animated Dashboard — animated stats cards (AnimatedContainer), bar chart (fl_chart), hero-navigating item list, skeleton loader. Responsive on phone + tablet.</td><td>☐</td></tr>
+    <tr><td>8</td><td><span class="level-hard">Hard</span></td><td>Device Features</td><td>Food Delivery Tracker — restaurant list from a public API, add to cart, map screen with restaurant pin (Google Maps), 'Order Placed' local notification.</td><td>☐</td></tr>
+    <tr><td>9</td><td><span class="level-hard">Hard</span></td><td>Quality &amp; Deploy</td><td>Test + Deploy — unit tests (min 10) + widget tests (min 3) for Week 6 Forum app; set up GitHub Actions CI; generate and submit signed debug APK.</td><td>☐</td></tr>
+    <tr><td>10</td><td><span class="level-sprint">Sprint 1</span></td><td>ShopEase Sprint 1</td><td>Auth module + Product listing with search + Category filter. Submit GitHub link with clean commit history.</td><td>☐</td></tr>
+    <tr><td>11</td><td><span class="level-sprint">Sprint 2</span></td><td>ShopEase Sprint 2</td><td>Cart + Checkout + Razorpay payment + Order saved to Firestore + Profile screen. Demo flow to trainer on Friday.</td><td>☐</td></tr>
+    <tr><td>12</td><td><span class="level-final">Final</span></td><td>Final Submission</td><td>Signed APK + GitHub repo (README with screenshots) + 5-minute Loom/video demo + Resume with ShopEase project highlighted.</td><td>☐</td></tr>
+  </table>
+
+  <div class="callout warning" style="margin-top:20px;">
+    <div class="callout-icon">🐛</div>
+    <div class="callout-body">
+      <strong>Debugging Challenges (embedded in assignments from Week 3)</strong>
+      <ul>
+        <li>Week 3: A provided quiz app with a setState bug — find and fix it</li>
+        <li>Week 4: A broken API call with incorrect JSON model — debug the parsing</li>
+        <li>Week 5: A Provider app causing 'setState called after dispose' — diagnose and fix</li>
+        <li>Week 7: A layout with overflow and rebuild issues visible in DevTools — fix both</li>
+        <li>Week 9: A unit test file with 3 failing tests — make all tests pass without changing test logic</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ SECTION 6: MISTAKES ═══════════════════════════════════════ -->
+<div class="section-header">
+  <div class="part-label">Section 6</div>
+  <h2>Common Mistakes to Avoid</h2>
+  <p>Learn from others — these are the most common student mistakes in this program</p>
+</div>
+<div class="content">
+  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px;">
+    <div class="mistake-card">
+      <h4>Copy-Pasting Code</h4>
+      <p>Students copy from the internet without reading the code. <strong>Fix: Explain every line to yourself before running it. If you can't explain it, you haven't learned it.</strong></p>
+    </div>
+    <div class="mistake-card">
+      <h4>Skipping Error Messages</h4>
+      <p>Students see red text and panic or restart. <strong>Fix: Read the error message. The answer is almost always on line 1 of the stack trace. Errors are your best teachers.</strong></p>
+    </div>
+    <div class="mistake-card">
+      <h4>Building Without Planning</h4>
+      <p>Jumping straight to code without wireframing. <strong>Fix: Spend 10 minutes sketching your screens on paper before writing a single line of code for any new feature.</strong></p>
+    </div>
+    <div class="mistake-card">
+      <h4>Over-Engineering Early</h4>
+      <p>Trying to apply patterns you Googled before basics are solid. <strong>Fix: Master the basics first. Advanced patterns (BLoC, Riverpod) will be natural after you understand Provider in Week 5.</strong></p>
+    </div>
+    <div class="mistake-card">
+      <h4>Not Committing to GitHub</h4>
+      <p>Forgetting version control until the last minute. <strong>Fix: Commit after every working feature, no matter how small. 'Added login button' is a valid commit message.</strong></p>
+    </div>
+    <div class="mistake-card">
+      <h4>Giving Up on Bugs</h4>
+      <p>Closing the app when it breaks or asking for help too quickly. <strong>Fix: Follow this loop every time: Reproduce → Isolate → Fix → Verify. Spend at least 15 minutes debugging before asking.</strong></p>
+    </div>
+    <div class="mistake-card">
+      <h4>Passive Learning</h4>
+      <p>Watching the trainer without typing. <strong>Fix: Camera on, code editor open, type every line the trainer types. Your fingers must build the muscle memory.</strong></p>
+    </div>
+    <div class="mistake-card">
+      <h4>setState After Dispose</h4>
+      <p>Calling setState() after the widget is removed from the tree. <strong>Fix: Always check <code style="background:#fef2f2;padding:1px 5px;border-radius:3px;">if (mounted)</code> before calling setState() in async callbacks.</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ SECTION 7: REVISION NOTES ═══════════════════════════════════════ -->
+<div class="section-header">
+  <div class="part-label">Section 7</div>
+  <h2>Daily Revision Notes Format</h2>
+  <p>How to write and use your daily notes after every session</p>
+</div>
+<div class="content">
+
+  <div class="callout info">
+    <div class="callout-icon">📝</div>
+    <div class="callout-body">
+      <strong>Why revision notes matter</strong>
+      <p>After each session, write your notes in this format. It should take 10 minutes and should be scannable in under 5 minutes later. Focus on what you DID — not what was explained.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Template — Copy This After Every Session</h3>
+  <div class="notes-template">
+<div class="nt-section">SESSION INFO</div><br>
+Date: _____________  |  Week __  Day __  |  Topic: ______________________<br><br>
+
+<div class="nt-section">TODAY I LEARNED (max 5 bullets)</div>
+<ul>
+  <li>_______________________________________________</li>
+  <li>_______________________________________________</li>
+  <li>_______________________________________________</li>
+</ul>
+<br>
+<div class="nt-section">KEY CODE SNIPPET (1 snippet only, under 20 lines)</div><br>
+<span style="color:#64748b;">// Paste the single most important pattern from today's session here</span><br>
+...<br><br>
+
+<div class="nt-section">MISTAKES I SAW / MADE TODAY</div>
+<ul>
+  <li>Mistake: _________________________  |  Fix: _________________________</li>
+  <li>Mistake: _________________________  |  Fix: _________________________</li>
+</ul>
+<br>
+<div class="nt-section">TONIGHT'S PRACTICE TASK (15–20 min)</div><br>
+Task: ________________________________________________________________<br><br>
+
+<div class="nt-section">ONE RESOURCE</div><br>
+Link or doc: ___________________________________________________________<br><br>
+
+<div class="nt-section">TOMORROW'S PREVIEW</div><br>
+Tomorrow we will cover: ________________________________________________
+  </div>
+
+  <h3 class="sub-title">Quality Check — Before You Save Your Notes</h3>
+  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:12px;">
+    <div class="callout success"><div class="callout-icon">✅</div><div class="callout-body"><p>Can someone who missed the session understand what was covered from these notes alone?</p></div></div>
+    <div class="callout success"><div class="callout-icon">✅</div><div class="callout-body"><p>Is there exactly ONE code snippet (not zero, not three)?</p></div></div>
+    <div class="callout success"><div class="callout-icon">✅</div><div class="callout-body"><p>Is the practice task doable in 20 minutes or less without watching anything?</p></div></div>
+    <div class="callout success"><div class="callout-icon">✅</div><div class="callout-body"><p>Are there zero paragraphs? (Only bullets and code blocks)</p></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ SECTION 8: CAREER ═══════════════════════════════════════ -->
+<div class="section-header">
+  <div class="part-label">Section 8</div>
+  <h2>Career Roadmap & Next Steps</h2>
+  <p>Where this training takes you — and what to do after Week 12</p>
+</div>
+<div class="content">
+
+  <h3 class="sub-title">Career Paths After This Training</h3>
+  <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:28px;">
+    <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:10px; padding:18px;">
+      <div style="font-size:24px; margin-bottom:8px;">👨‍💼</div>
+      <div style="font-weight:700; color:#1e3a8a; margin-bottom:6px;">Flutter Developer</div>
+      <div style="font-size:11px; color:#3b82f6;">Entry-level at startup or software company. Average fresher CTC: ₹3–6 LPA</div>
+    </div>
+    <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:18px;">
+      <div style="font-size:24px; margin-bottom:8px;">🚀</div>
+      <div style="font-weight:700; color:#14532d; margin-bottom:6px;">Full-Stack Mobile Dev</div>
+      <div style="font-size:11px; color:#16a34a;">Flutter + Node/Firebase + REST APIs. Higher value, more opportunities</div>
+    </div>
+    <div style="background:#fdf4ff; border:1px solid #e9d5ff; border-radius:10px; padding:18px;">
+      <div style="font-size:24px; margin-bottom:8px;">💼</div>
+      <div style="font-weight:700; color:#581c87; margin-bottom:6px;">Freelance Developer</div>
+      <div style="font-size:11px; color:#7c3aed;">Build apps for clients on Upwork/Fiverr. ₹2,000–15,000 per small project</div>
+    </div>
+  </div>
+
+  <h3 class="sub-title">Your 90-Day Plan After Week 12</h3>
+  <table class="week-table" style="border-radius:10px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,.07); margin-bottom:24px;">
+    <tr><th>Days</th><th>Goal</th><th>Actions</th></tr>
+    <tr><td>Days 1–30</td><td>Polish portfolio &amp; apply for jobs</td><td>Update resume with ShopEase; create LinkedIn; apply to 5 companies/week; clean up GitHub README</td></tr>
+    <tr><td>Days 31–60</td><td>Learn one more skill</td><td>Pick one: GetX / Riverpod / BLoC state management OR Flutter Web OR automated testing with integration_test</td></tr>
+    <tr><td>Days 61–90</td><td>Build a second portfolio project</td><td>Build a different app (fitness tracker, chat app, news app) — all from scratch without following tutorials</td></tr>
+  </table>
+
+  <h3 class="sub-title">What to Learn After This Program</h3>
+  <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:24px;">
+    <div class="callout info">
+      <div class="callout-icon">📚</div>
+      <div class="callout-body">
+        <strong>State Management (Pick One)</strong>
+        <ul>
+          <li>BLoC / Cubit — most popular in enterprise</li>
+          <li>Riverpod — modern, type-safe Provider alternative</li>
+          <li>GetX — simple, fast, good for solo projects</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout info">
+      <div class="callout-icon">🔧</div>
+      <div class="callout-body">
+        <strong>Advanced Topics</strong>
+        <ul>
+          <li>Flutter Web &amp; Desktop deployment</li>
+          <li>Platform channels (native Android/iOS code)</li>
+          <li>Push notifications with FCM (advanced)</li>
+          <li>App performance monitoring (Crashlytics)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout success">
+    <div class="callout-icon">🎓</div>
+    <div class="callout-body">
+      <strong>Hiring Manager Tip (from industry)</strong>
+      <p>A GitHub profile with <strong>3 well-documented projects with proper READMEs and 20+ commits each</strong> is worth more than 50 repositories with no README. Quality over quantity. Your ShopEase project should be your best-looking repository.</p>
+    </div>
+  </div>
+
+  <div style="background:#0f172a; border-radius:12px; padding:30px; margin-top:30px; text-align:center; color:#fff;">
+    <div style="font-size:28px; margin-bottom:12px;">🚀</div>
+    <div style="font-size:18px; font-weight:800; margin-bottom:8px;">You Have Everything You Need</div>
+    <div style="font-size:13px; color:#94a3b8; max-width:500px; margin:0 auto; line-height:1.8;">
+      This 12-week program gives you the exact skills that companies hire for.
+      The only thing between you and your first Flutter job is
+      <strong style="color:#38bdf8;">consistent practice and a completed portfolio project.</strong>
+      Start today, commit every day, and deploy ShopEase by Week 12.
+    </div>
+  </div>
+</div>
+
+<div class="page-footer">
+  <span>Flutter &amp; Dart Mobile App Development — Student User Guide v1.0 · 2025–26</span>
+  <span>Industrial Training Program · Confidential</span>
+</div>
+
+</body>
+</html>

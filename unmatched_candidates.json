@@ -1,0 +1,290 @@
+[
+  {
+    "date": "Thu 11-Jun-26",
+    "name": "Redmi 9A",
+    "mins": 115,
+    "suggestion": null
+  },
+  {
+    "date": "Thu 11-Jun-26",
+    "name": "vivo V2506",
+    "mins": 85,
+    "suggestion": null
+  },
+  {
+    "date": "Fri 12-Jun-26",
+    "name": "jaydeep jadhav",
+    "mins": 31,
+    "suggestion": {
+      "name": "Jadhav jaydeep",
+      "enroll": "24610930183"
+    }
+  },
+  {
+    "date": "Fri 12-Jun-26",
+    "name": "Aarya Ravindra Pawar (Aarya Pawar)",
+    "mins": 104,
+    "suggestion": {
+      "name": "Arya Ravindra Pawar",
+      "enroll": "24610930121"
+    }
+  },
+  {
+    "date": "Fri 12-Jun-26",
+    "name": "Trupti Ganesh waghmode",
+    "mins": 105,
+    "suggestion": {
+      "name": "Trupti Ganesh Waghmode",
+      "enroll": "24610930308"
+    }
+  },
+  {
+    "date": "Fri 12-Jun-26",
+    "name": "vedarth vaidya (vivo V2506)",
+    "mins": 51,
+    "suggestion": {
+      "name": "VAIDYA VEDARTH SANTOSH",
+      "enroll": "24610930301"
+    }
+  },
+  {
+    "date": "Fri 12-Jun-26",
+    "name": "Tanishka Kakade",
+    "mins": 116,
+    "suggestion": {
+      "name": "Kakade Tanishka Dharmendra",
+      "enroll": "24610930193"
+    }
+  },
+  {
+    "date": "Mon 15-Jun-26",
+    "name": "Akshada Adhav",
+    "mins": 45,
+    "suggestion": {
+      "name": "Akshada Navnath Adhav",
+      "enroll": "24610930112"
+    }
+  },
+  {
+    "date": "Mon 15-Jun-26",
+    "name": "Note Maker",
+    "mins": 124,
+    "suggestion": {
+      "name": "Nighote Mayuri Arun",
+      "enroll": "24610930242"
+    }
+  },
+  {
+    "date": "Mon 15-Jun-26",
+    "name": "Ajinkya Misal",
+    "mins": 91,
+    "suggestion": {
+      "name": "Misal Ajinkya Babasaheb",
+      "enroll": "24610930314"
+    }
+  },
+  {
+    "date": "Mon 15-Jun-26",
+    "name": "Sahil khoche",
+    "mins": 121,
+    "suggestion": {
+      "name": "Sahil Naresh Khoche",
+      "enroll": "23610930202"
+    }
+  },
+  {
+    "date": "Mon 15-Jun-26",
+    "name": "Aarya Ravindra Pawar",
+    "mins": 80,
+    "suggestion": {
+      "name": "Arya Ravindra Pawar",
+      "enroll": "24610930121"
+    }
+  },
+  {
+    "date": "Mon 15-Jun-26",
+    "name": "Shreya Mohan Valekar",
+    "mins": 121,
+    "suggestion": {
+      "name": "Shreya Mohan Valekar",
+      "enroll": "24610930302"
+    }
+  },
+  {
+    "date": "Mon 15-Jun-26",
+    "name": "Atharav Deepak Mhaske",
+    "mins": 57,
+    "suggestion": {
+      "name": "Darshan Prakash Mhaise",
+      "enroll": "25610930119"
+    }
+  },
+  {
+    "date": "Tue 16-Jun-26",
+    "name": "vivo V2506",
+    "mins": 59,
+    "suggestion": null
+  },
+  {
+    "date": "Tue 16-Jun-26",
+    "name": "Atharav Mhaske",
+    "mins": 117,
+    "suggestion": {
+      "name": "Atharva Rajesh Ashtekar",
+      "enroll": "24610930123"
+    }
+  },
+  {
+    "date": "Tue 16-Jun-26",
+    "name": "vedarth vaidya",
+    "mins": 49,
+    "suggestion": {
+      "name": "VAIDYA VEDARTH SANTOSH",
+      "enroll": "24610930301"
+    }
+  },
+  {
+    "date": "Wed 17-Jun-26",
+    "name": "Aher Rutusha",
+    "mins": 123,
+    "suggestion": {
+      "name": "Rutusha Prashant Aher",
+      "enroll": "24610930114"
+    }
+  },
+  {
+    "date": "Sat 20-Jun-26",
+    "name": "Shelke Ritesh",
+    "mins": 121,
+    "suggestion": {
+      "name": "Shelke Ritesh Ramesh",
+      "enroll": "24610930275"
+    }
+  },
+  {
+    "date": "Sat 20-Jun-26",
+    "name": "Dhongade Shweta",
+    "mins": 82,
+    "suggestion": {
+      "name": "Dhongade Shweta Shashikant",
+      "enroll": "24610930159"
+    }
+  },
+  {
+    "date": "Mon 22-Jun-26",
+    "name": "vaibhavi",
+    "mins": 100,
+    "suggestion": {
+      "name": "Vaibhavi vilas chine",
+      "enroll": "24610930146"
+    }
+  },
+  {
+    "date": "Mon 22-Jun-26",
+    "name": "Bhagwat Siddhi",
+    "mins": 116,
+    "suggestion": {
+      "name": "Bhagwat Siddhi Babasaheb",
+      "enroll": "24610930133"
+    }
+  },
+  {
+    "date": "Mon 22-Jun-26",
+    "name": "Aditya Meherkhamb",
+    "mins": 78,
+    "suggestion": {
+      "name": "Aditya Rajendra Meherkhamb",
+      "enroll": "25610930118"
+    }
+  },
+  {
+    "date": "Mon 22-Jun-26",
+    "name": "Balasaheb jadhav",
+    "mins": 70,
+    "suggestion": {
+      "name": "Atharv Balasaheb Rokade",
+      "enroll": "24610930313"
+    }
+  },
+  {
+    "date": "Sun 21-Jun-26",
+    "name": "Atharv Balasaheb Rokade",
+    "mins": 113,
+    "suggestion": {
+      "name": "Atharv Balasaheb Rokade",
+      "enroll": "24610930313"
+    }
+  },
+  {
+    "date": "Wed 24-Jun-26",
+    "name": "Vaishnavi pawar",
+    "mins": 118,
+    "suggestion": {
+      "name": "Pawar Vaishnavi Sandip",
+      "enroll": "24610930255"
+    }
+  },
+  {
+    "date": "Wed 24-Jun-26",
+    "name": "Dr Doom",
+    "mins": 56,
+    "suggestion": null
+  },
+  {
+    "date": "Thu 25-Jun-26",
+    "name": "Pawar shruti kishor (pawar shruti kishor)",
+    "mins": 103,
+    "suggestion": {
+      "name": "Pawar shruti kishor",
+      "enroll": "24610930254"
+    }
+  },
+  {
+    "date": "Thu 25-Jun-26",
+    "name": "admin",
+    "mins": 104,
+    "suggestion": null
+  },
+  {
+    "date": "Fri 26-Jun-26",
+    "name": "Gaurav mohare\ud83d\udd25\ud83d\udd25\ud83d\udd25",
+    "mins": 86,
+    "suggestion": {
+      "name": "Gaurav Omprakash mohare",
+      "enroll": "24610930231"
+    }
+  },
+  {
+    "date": "Fri 26-Jun-26",
+    "name": "Jay Kumar",
+    "mins": 98,
+    "suggestion": null
+  },
+  {
+    "date": "Fri 26-Jun-26",
+    "name": "Jadhav Om",
+    "mins": 122,
+    "suggestion": {
+      "name": "Jadhav jaydeep",
+      "enroll": "24610930183"
+    }
+  },
+  {
+    "date": "Mon 29-Jun-26",
+    "name": "Ankit's Fathom Notetaker",
+    "mins": 115,
+    "suggestion": null
+  },
+  {
+    "date": "Mon 29-Jun-26",
+    "name": "\ud835\udc40\ud835\udcb6\ud835\udcc9\ud835\udcc8\ud835\udcb6\ud835\udc54\ud835\udcb6\ud835\udcc7 \ud835\udc9c\ud835\udcc3\ud835\udcc0\ud835\udcbe\ud835\udcc9 (Ankit Matsagar)",
+    "mins": 69,
+    "suggestion": null
+  },
+  {
+    "date": "Tue 30-Jun-26",
+    "name": "Ankit's Fathom Notetaker",
+    "mins": 112,
+    "suggestion": null
+  }
+]
