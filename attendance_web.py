@@ -788,9 +788,12 @@ def report_data():
         if pct<75:  at_risk.append(e)
         if pct==100: perfect.append(e)
     avg_pct=round(sum(all_pcts)/len(all_pcts)) if all_pcts else 0
+    WEEKS_TARGET=12
+    weeks_completed=min((len(date_cols)+6)//7, WEEKS_TARGET)
     return jsonify({"sessions":sessions,"holidays":[hdrs[i] for i in holiday_cols],
                     "total_students":len(all_pcts),"total_sessions":len(session_cols),
                     "total_holidays":len(holiday_cols),"avg_pct":avg_pct,
+                    "weeks_completed":weeks_completed,"weeks_target":WEEKS_TARGET,
                     "at_risk":sorted(at_risk,key=lambda x:x["pct"]),"perfect":perfect})
 
 @app.route("/download/<kind>")
@@ -1033,10 +1036,7 @@ table#at thead tr th{
   background:#1a2744;color:#94a3b8;font-size:11px;font-weight:700;
   text-transform:uppercase;padding:10px 14px;text-align:center;
   border-bottom:2px solid #334155;white-space:nowrap;position:sticky;z-index:10}
-table#at thead tr.wk-row th{
-  top:0;height:22px;box-sizing:border-box;padding:4px 14px;font-size:10px;
-  color:#60a5fa;border-bottom:1px solid #334155;background:#16213a}
-table#at thead tr.col-row th{top:23px}
+table#at thead tr.col-row th{top:0}
 table#at tbody tr:hover td{background:rgba(255,255,255,.03)!important}
 table#at td{padding:8px 14px;border-bottom:1px solid #1e293b;font-size:12px;
             text-align:center;white-space:nowrap}
@@ -1664,28 +1664,7 @@ function renderTable(rows){
     else if(i>=3 && v && !['Sr.No','Full Name','Enrollment No'].includes(v)) dateCols.add(i);
   });
 
-  // Week row: group date columns into sequential 7-column blocks ("Week 1", "Week 2", ...)
-  const dateColOrder=[...dateCols];
-  const WEEK_SIZE=7;
-  const weekOf={};
-  dateColOrder.forEach((ci,pos)=>{ weekOf[ci]=Math.floor(pos/WEEK_SIZE)+1; });
-
-  let weekHtml=`<tr class="wk-row">`;
-  for(let i=0;i<h.length;){
-    if(dateCols.has(i)){
-      const wk=weekOf[i];
-      let span=0,j=i;
-      while(j<h.length && dateCols.has(j) && weekOf[j]===wk){ span++; j++; }
-      weekHtml+=`<th colspan="${span}">Week ${wk}</th>`;
-      i=j;
-    } else {
-      weekHtml+=`<th></th>`;
-      i++;
-    }
-  }
-  weekHtml+=`</tr>`;
-
-  let html=`<thead>${weekHtml}<tr class="col-row">`;
+  let html=`<thead><tr class="col-row">`;
   h.forEach((v,i)=>{
     if(dateCols.has(i)){
       html+=`<th style="position:relative;padding-bottom:18px">
@@ -2151,6 +2130,13 @@ function renderReport(d) {
     <div class="rep-card"><div class="rep-card-val" style="color:#7dd3fc">${d.total_holidays}</div><div class="rep-card-lbl">Holidays</div></div>
     <div class="rep-card"><div class="rep-card-val" style="color:#f87171">${d.at_risk.length}</div><div class="rep-card-lbl">At-Risk &lt;75%</div></div>
     <div class="rep-card"><div class="rep-card-val" style="color:#4ade80">${d.perfect.length}</div><div class="rep-card-lbl">Perfect 100%</div></div>
+    <div class="rep-card" style="min-width:120px">
+      <div class="rep-card-val" style="color:#c084fc">${d.weeks_completed} / ${d.weeks_target}</div>
+      <div class="rep-card-lbl">Weeks Completed</div>
+      <div style="background:#0f172a;border-radius:99px;height:4px;margin-top:6px;overflow:hidden">
+        <div style="width:${Math.round(d.weeks_completed/d.weeks_target*100)}%;height:100%;background:#c084fc;border-radius:99px;transition:width .5s"></div>
+      </div>
+    </div>
   </div>
 
   <div class="rep-grid">

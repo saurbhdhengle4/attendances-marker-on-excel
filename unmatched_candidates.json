@@ -286,5 +286,92 @@
     "name": "Ankit's Fathom Notetaker",
     "mins": 112,
     "suggestion": null
+  },
+  {
+    "date": "Thu 02-Jul-26",
+    "name": "Gaurav mohare\ud83d\udd25",
+    "mins": 34,
+    "suggestion": {
+      "name": "Gaurav Omprakash mohare",
+      "enroll": "24610930231"
+    }
+  },
+  {
+    "date": "Thu 02-Jul-26",
+    "name": "Sajeri Barguje",
+    "mins": 40,
+    "suggestion": {
+      "name": "Barguje Sajeri Krushna",
+      "enroll": "24610930130"
+    }
+  },
+  {
+    "date": "Mon 06-Jul-26",
+    "name": "Daulatrao Ahire",
+    "mins": 80,
+    "suggestion": {
+      "name": "Ahire Daulatrao Pandharinath",
+      "enroll": "24610930116"
+    }
+  },
+  {
+    "date": "Mon 06-Jul-26",
+    "name": "Mohsin",
+    "mins": 60,
+    "suggestion": null
+  },
+  {
+    "date": "Fri 10-Jul-26",
+    "name": "Shravani Paithnakar",
+    "mins": 100,
+    "suggestion": {
+      "name": "Suryavanshi Dipali Digambar",
+      "enroll": "24610930288"
+    }
+  },
+  {
+    "date": "Sat 11-Jul-26",
+    "name": "Paithankar Shravani",
+    "mins": 120,
+    "suggestion": {
+      "name": "Paithankar Shravani Jagdish",
+      "enroll": "24610930246"
+    }
+  },
+  {
+    "date": "Mon 13-Jul-26",
+    "name": "Zoom user",
+    "mins": 73,
+    "suggestion": null
+  },
+  {
+    "date": "Mon 13-Jul-26",
+    "name": "Chaitanya's F15",
+    "mins": 98,
+    "suggestion": null
+  },
+  {
+    "date": "Fri 24-Jul-26",
+    "name": "Aher Prashant Rutusha",
+    "mins": 116,
+    "suggestion": {
+      "name": "Rutusha Prashant Aher",
+      "enroll": "24610930114"
+    }
+  },
+  {
+    "date": "Tue 28-Jul-26",
+    "name": "Aher  Rutusha",
+    "mins": 110,
+    "suggestion": {
+      "name": "Rutusha Prashant Aher",
+      "enroll": "24610930114"
+    }
+  },
+  {
+    "date": "Wed 29-Jul-26",
+    "name": "Mohsin",
+    "mins": 54,
+    "suggestion": null
   }
 ]
